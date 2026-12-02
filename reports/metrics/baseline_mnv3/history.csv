@@ -1,0 +1,2 @@
+epoch,phase,lr,seconds,train_loss,train_accuracy,train_f1_macro,train_macro_avg_accuracy,train_top3_accuracy,valid_loss,valid_accuracy,valid_f1_macro,valid_macro_avg_accuracy,valid_top3_accuracy
+1,head,0.0,4027.7,1.2266744543086818,0.8518391652613828,0.8056597398611083,0.7829539650671988,0.9522554806070826,1.007928783723558,0.9339634221185713,0.9184340410113625,0.9117380916250362,0.9882165214189272

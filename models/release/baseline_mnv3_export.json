@@ -1,0 +1,16 @@
+{
+  "checkpoint": "models/checkpoints/baseline_mnv3/best.pt",
+  "arch": "mobilenet_v3_large",
+  "input": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "input_range": "RGB float in [0, 1], resize short side to 256 then center crop 224",
+  "output": "logits",
+  "files": {
+    "fp32": "baseline_mnv3_fp32.pte",
+    "int8": "baseline_mnv3_int8.pte"
+  }
+}

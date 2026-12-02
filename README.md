@@ -41,7 +41,7 @@ Las plagas y enfermedades causan pérdidas de entre 17 y 30 % en cultivos básic
 
 ## Estado actual
 
-Actualizado el 2026-12-01. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
+Actualizado el 2026-12-02. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 
 - ✅ Pipeline completo en `src/`: descarga, particiones, entrenamiento, evaluación, exportación a ExecuTorch, benchmark, segmentación clásica, PlantDoc.
 - ✅ Particiones fijas en `splits/` y 38 clases en español con recomendaciones en `labels/classes.json`.
@@ -55,17 +55,19 @@ Se llenan a medida que terminan los experimentos ([docs/EXPERIMENTOS.md](docs/EX
 
 | Modelo | F1-macro valid | F1-macro prueba | Exactitud prueba | Top-3 prueba |
 | --- | --- | --- | --- | --- |
-| Línea base (MobileNetV3, solo cabeza, CPU) | ver EXPERIMENTOS | | | |
+| Línea base (MobileNetV3, solo cabeza, 1 época en CPU) | 0,918 | 0,914 | 0,937 | 0,993 |
 | E1: MobileNetV3 + CE smoothing | | | | |
 
 **ExecuTorch frente a PyTorch** (misma CPU, 1 imagen por llamada, 200 inferencias):
 
 | Métrica | PyTorch | ExecuTorch FP32 | ExecuTorch INT8 |
 | --- | --- | --- | --- |
-| Tamaño (MB) | | | |
-| Memoria pico (MB) | | | |
-| Latencia media (ms) | | | |
-| F1-macro en prueba | | | |
+| Tamaño (MB) | 16,4 | 16,2 | 4,3 |
+| Memoria pico (MB) | 52,1 | 34,7 | 12,7 |
+| Latencia media (ms) | 53,7 ± 17,9 | 20,0 ± 5,3 | 14,0 ± 3,2 |
+| F1-macro (1.000 imágenes de prueba) | 0,912 | 0,912 | 0,850 |
+
+Línea base medida en un portátil con Windows (CPU). Se repetirá con el modelo final.
 
 ## Cómo reproducir
 

@@ -1,0 +1,386 @@
+{
+  "descripcion": "Clases de PlantVillage (orden = salida del modelo). Las recomendaciones son orientativas y no reemplazan a un agrónomo.",
+  "aviso": "Resultado orientativo. Confirma el diagnóstico con un agrónomo o con el ICA antes de aplicar cualquier producto.",
+  "classes": [
+    {
+      "id": "Apple___Apple_scab",
+      "index": 0,
+      "cultivo": "Manzano",
+      "enfermedad": "Sarna del manzano",
+      "nombre": "Manzano: Sarna del manzano",
+      "sana": false,
+      "agente": "Hongo (Venturia inaequalis)",
+      "recomendacion": "Retira y destruye hojas y frutos afectados, poda para airear la copa y evita el riego por aspersión. Consulta a un agrónomo por fungicidas preventivos en temporada de lluvias."
+    },
+    {
+      "id": "Apple___Black_rot",
+      "index": 1,
+      "cultivo": "Manzano",
+      "enfermedad": "Podredumbre negra",
+      "nombre": "Manzano: Podredumbre negra",
+      "sana": false,
+      "agente": "Hongo (Botryosphaeria obtusa)",
+      "recomendacion": "Elimina ramas con cancros, frutos momificados y restos de poda. Desinfecta herramientas entre cortes."
+    },
+    {
+      "id": "Apple___Cedar_apple_rust",
+      "index": 2,
+      "cultivo": "Manzano",
+      "enfermedad": "Roya del manzano y el cedro",
+      "nombre": "Manzano: Roya del manzano y el cedro",
+      "sana": false,
+      "agente": "Hongo (Gymnosporangium juniperi-virginianae)",
+      "recomendacion": "Elimina enebros o cedros cercanos que sirven de hospedero alterno y usa variedades resistentes. Consulta por fungicidas en brotación."
+    },
+    {
+      "id": "Apple___healthy",
+      "index": 3,
+      "cultivo": "Manzano",
+      "enfermedad": "Sana",
+      "nombre": "Manzano: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Blueberry___healthy",
+      "index": 4,
+      "cultivo": "Arándano",
+      "enfermedad": "Sana",
+      "nombre": "Arándano: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Cherry_(including_sour)___Powdery_mildew",
+      "index": 5,
+      "cultivo": "Cerezo",
+      "enfermedad": "Oídio",
+      "nombre": "Cerezo: Oídio",
+      "sana": false,
+      "agente": "Hongo (Podosphaera clandestina)",
+      "recomendacion": "Poda para mejorar la ventilación, retira brotes muy afectados y evita exceso de nitrógeno."
+    },
+    {
+      "id": "Cherry_(including_sour)___healthy",
+      "index": 6,
+      "cultivo": "Cerezo",
+      "enfermedad": "Sana",
+      "nombre": "Cerezo: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "index": 7,
+      "cultivo": "Maíz",
+      "enfermedad": "Mancha gris de la hoja",
+      "nombre": "Maíz: Mancha gris de la hoja",
+      "sana": false,
+      "agente": "Hongo (Cercospora zeae-maydis)",
+      "recomendacion": "Rota cultivos, incorpora o retira rastrojos y usa híbridos tolerantes. Vigila después de periodos húmedos."
+    },
+    {
+      "id": "Corn_(maize)___Common_rust_",
+      "index": 8,
+      "cultivo": "Maíz",
+      "enfermedad": "Roya común",
+      "nombre": "Maíz: Roya común",
+      "sana": false,
+      "agente": "Hongo (Puccinia sorghi)",
+      "recomendacion": "Usa híbridos resistentes y siembra en la época recomendada. Si avanza antes de la floración, consulta a un agrónomo."
+    },
+    {
+      "id": "Corn_(maize)___Northern_Leaf_Blight",
+      "index": 9,
+      "cultivo": "Maíz",
+      "enfermedad": "Tizón foliar del norte",
+      "nombre": "Maíz: Tizón foliar del norte",
+      "sana": false,
+      "agente": "Hongo (Exserohilum turcicum)",
+      "recomendacion": "Rota con cultivos que no sean gramíneas, maneja rastrojos y usa híbridos resistentes."
+    },
+    {
+      "id": "Corn_(maize)___healthy",
+      "index": 10,
+      "cultivo": "Maíz",
+      "enfermedad": "Sana",
+      "nombre": "Maíz: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Grape___Black_rot",
+      "index": 11,
+      "cultivo": "Vid",
+      "enfermedad": "Podredumbre negra",
+      "nombre": "Vid: Podredumbre negra",
+      "sana": false,
+      "agente": "Hongo (Guignardia bidwellii)",
+      "recomendacion": "Retira racimos momificados y hojas afectadas, poda para airear y protege en floración."
+    },
+    {
+      "id": "Grape___Esca_(Black_Measles)",
+      "index": 12,
+      "cultivo": "Vid",
+      "enfermedad": "Yesca (sarampión negro)",
+      "nombre": "Vid: Yesca (sarampión negro)",
+      "sana": false,
+      "agente": "Complejo de hongos de la madera",
+      "recomendacion": "Poda en tiempo seco, protege los cortes y elimina la madera enferma. Marca las plantas afectadas para seguimiento."
+    },
+    {
+      "id": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "index": 13,
+      "cultivo": "Vid",
+      "enfermedad": "Tizón de la hoja (Isariopsis)",
+      "nombre": "Vid: Tizón de la hoja (Isariopsis)",
+      "sana": false,
+      "agente": "Hongo (Pseudocercospora vitis)",
+      "recomendacion": "Retira hojas afectadas, mejora la ventilación del follaje y evita mojar las hojas."
+    },
+    {
+      "id": "Grape___healthy",
+      "index": 14,
+      "cultivo": "Vid",
+      "enfermedad": "Sana",
+      "nombre": "Vid: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Orange___Haunglongbing_(Citrus_greening)",
+      "index": 15,
+      "cultivo": "Naranjo",
+      "enfermedad": "Huanglongbing (enverdecimiento de los cítricos)",
+      "nombre": "Naranjo: Huanglongbing (enverdecimiento de los cítricos)",
+      "sana": false,
+      "agente": "Bacteria (Candidatus Liberibacter) transmitida por el psílido",
+      "recomendacion": "Enfermedad de control oficial y sin cura: reporta el caso al ICA, controla el psílido y usa material vegetal certificado."
+    },
+    {
+      "id": "Peach___Bacterial_spot",
+      "index": 16,
+      "cultivo": "Durazno",
+      "enfermedad": "Mancha bacteriana",
+      "nombre": "Durazno: Mancha bacteriana",
+      "sana": false,
+      "agente": "Bacteria (Xanthomonas arboricola pv. pruni)",
+      "recomendacion": "Evita heridas y riego por aspersión, poda en tiempo seco y usa variedades tolerantes."
+    },
+    {
+      "id": "Peach___healthy",
+      "index": 17,
+      "cultivo": "Durazno",
+      "enfermedad": "Sana",
+      "nombre": "Durazno: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Pepper,_bell___Bacterial_spot",
+      "index": 18,
+      "cultivo": "Pimentón",
+      "enfermedad": "Mancha bacteriana",
+      "nombre": "Pimentón: Mancha bacteriana",
+      "sana": false,
+      "agente": "Bacteria (Xanthomonas spp.)",
+      "recomendacion": "Usa semilla sana, rota cultivos, evita trabajar con plantas mojadas y retira plantas muy afectadas."
+    },
+    {
+      "id": "Pepper,_bell___healthy",
+      "index": 19,
+      "cultivo": "Pimentón",
+      "enfermedad": "Sana",
+      "nombre": "Pimentón: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Potato___Early_blight",
+      "index": 20,
+      "cultivo": "Papa",
+      "enfermedad": "Tizón temprano",
+      "nombre": "Papa: Tizón temprano",
+      "sana": false,
+      "agente": "Hongo (Alternaria solani)",
+      "recomendacion": "Rota cultivos, retira hojas bajas afectadas y mantén buena fertilización. Consulta por fungicidas protectores."
+    },
+    {
+      "id": "Potato___Late_blight",
+      "index": 21,
+      "cultivo": "Papa",
+      "enfermedad": "Gota o tizón tardío",
+      "nombre": "Papa: Gota o tizón tardío",
+      "sana": false,
+      "agente": "Oomiceto (Phytophthora infestans)",
+      "recomendacion": "Avanza muy rápido en clima frío y húmedo: retira y destruye plantas afectadas, aporca bien y consulta pronto a un agrónomo por un plan de control."
+    },
+    {
+      "id": "Potato___healthy",
+      "index": 22,
+      "cultivo": "Papa",
+      "enfermedad": "Sana",
+      "nombre": "Papa: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Raspberry___healthy",
+      "index": 23,
+      "cultivo": "Frambuesa",
+      "enfermedad": "Sana",
+      "nombre": "Frambuesa: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Soybean___healthy",
+      "index": 24,
+      "cultivo": "Soya",
+      "enfermedad": "Sana",
+      "nombre": "Soya: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Squash___Powdery_mildew",
+      "index": 25,
+      "cultivo": "Calabaza",
+      "enfermedad": "Oídio",
+      "nombre": "Calabaza: Oídio",
+      "sana": false,
+      "agente": "Hongo (Podosphaera xanthii, Erysiphe cichoracearum)",
+      "recomendacion": "Retira hojas muy afectadas, mejora la ventilación y evita el exceso de nitrógeno."
+    },
+    {
+      "id": "Strawberry___Leaf_scorch",
+      "index": 26,
+      "cultivo": "Fresa",
+      "enfermedad": "Quemadura de la hoja",
+      "nombre": "Fresa: Quemadura de la hoja",
+      "sana": false,
+      "agente": "Hongo (Diplocarpon earlianae)",
+      "recomendacion": "Retira hojas afectadas, evita el riego por aspersión y renueva plantaciones viejas."
+    },
+    {
+      "id": "Strawberry___healthy",
+      "index": 27,
+      "cultivo": "Fresa",
+      "enfermedad": "Sana",
+      "nombre": "Fresa: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    },
+    {
+      "id": "Tomato___Bacterial_spot",
+      "index": 28,
+      "cultivo": "Tomate",
+      "enfermedad": "Mancha bacteriana",
+      "nombre": "Tomate: Mancha bacteriana",
+      "sana": false,
+      "agente": "Bacteria (Xanthomonas spp.)",
+      "recomendacion": "Usa semilla y plántulas sanas, evita mojar el follaje, rota cultivos y desinfecta herramientas."
+    },
+    {
+      "id": "Tomato___Early_blight",
+      "index": 29,
+      "cultivo": "Tomate",
+      "enfermedad": "Tizón temprano",
+      "nombre": "Tomate: Tizón temprano",
+      "sana": false,
+      "agente": "Hongo (Alternaria solani)",
+      "recomendacion": "Retira hojas bajas afectadas, usa acolchado para evitar salpicaduras y rota cultivos."
+    },
+    {
+      "id": "Tomato___Late_blight",
+      "index": 30,
+      "cultivo": "Tomate",
+      "enfermedad": "Tizón tardío",
+      "nombre": "Tomate: Tizón tardío",
+      "sana": false,
+      "agente": "Oomiceto (Phytophthora infestans)",
+      "recomendacion": "Avanza muy rápido con humedad: retira y destruye plantas afectadas, mejora la ventilación y consulta pronto a un agrónomo."
+    },
+    {
+      "id": "Tomato___Leaf_Mold",
+      "index": 31,
+      "cultivo": "Tomate",
+      "enfermedad": "Moho de la hoja",
+      "nombre": "Tomate: Moho de la hoja",
+      "sana": false,
+      "agente": "Hongo (Passalora fulva)",
+      "recomendacion": "Baja la humedad del invernadero, ventila, poda hojas bajas y evita mojar el follaje."
+    },
+    {
+      "id": "Tomato___Septoria_leaf_spot",
+      "index": 32,
+      "cultivo": "Tomate",
+      "enfermedad": "Mancha foliar por Septoria",
+      "nombre": "Tomate: Mancha foliar por Septoria",
+      "sana": false,
+      "agente": "Hongo (Septoria lycopersici)",
+      "recomendacion": "Retira hojas afectadas, evita salpicaduras de riego y elimina malezas de la familia del tomate."
+    },
+    {
+      "id": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "index": 33,
+      "cultivo": "Tomate",
+      "enfermedad": "Ácaro de dos manchas (arañita roja)",
+      "nombre": "Tomate: Ácaro de dos manchas (arañita roja)",
+      "sana": false,
+      "agente": "Ácaro (Tetranychus urticae)",
+      "recomendacion": "Revisa el envés de las hojas, evita el estrés hídrico y el polvo; considera control biológico con ácaros depredadores."
+    },
+    {
+      "id": "Tomato___Target_Spot",
+      "index": 34,
+      "cultivo": "Tomate",
+      "enfermedad": "Mancha de diana",
+      "nombre": "Tomate: Mancha de diana",
+      "sana": false,
+      "agente": "Hongo (Corynespora cassiicola)",
+      "recomendacion": "Retira hojas afectadas, mejora la ventilación y rota cultivos."
+    },
+    {
+      "id": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "index": 35,
+      "cultivo": "Tomate",
+      "enfermedad": "Virus del rizado amarillo (TYLCV)",
+      "nombre": "Tomate: Virus del rizado amarillo (TYLCV)",
+      "sana": false,
+      "agente": "Virus transmitido por mosca blanca",
+      "recomendacion": "No tiene cura: arranca plantas afectadas, controla la mosca blanca y usa mallas y variedades tolerantes."
+    },
+    {
+      "id": "Tomato___Tomato_mosaic_virus",
+      "index": 36,
+      "cultivo": "Tomate",
+      "enfermedad": "Virus del mosaico del tomate",
+      "nombre": "Tomate: Virus del mosaico del tomate",
+      "sana": false,
+      "agente": "Virus (ToMV)",
+      "recomendacion": "No tiene cura: retira plantas afectadas, lávate las manos y desinfecta herramientas; usa semilla certificada."
+    },
+    {
+      "id": "Tomato___healthy",
+      "index": 37,
+      "cultivo": "Tomate",
+      "enfermedad": "Sana",
+      "nombre": "Tomate: sana",
+      "sana": true,
+      "agente": null,
+      "recomendacion": "Hoja sin síntomas visibles. Mantén el monitoreo semanal, buena nutrición y riego sin mojar el follaje."
+    }
+  ]
+}

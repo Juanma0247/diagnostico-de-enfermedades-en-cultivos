@@ -75,6 +75,10 @@ def latency(engine, warmup=10, runs=200):
 
 
 def worker(kind, path, warmup, runs):
+  if kind == "pte":
+    import executorch.runtime  # noqa: F401
+  else:
+    from . import models  # noqa: F401
   base = current_rss_mb()
   engine = make_engine(kind, path)
   mean, std = latency(engine, warmup, runs)

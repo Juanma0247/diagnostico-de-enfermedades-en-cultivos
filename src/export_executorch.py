@@ -10,6 +10,7 @@ Usage:
   python -m src.export_executorch --checkpoint ... --int8 --calibration 256
 """
 import argparse
+import os
 import shutil
 from pathlib import Path
 
@@ -23,7 +24,18 @@ from .utils import file_size_mb, log, save_json
 EXAMPLE_INPUT = (torch.rand(1, 3, IMG_SIZE, IMG_SIZE),)
 
 
+def ensure_flatc():
+  """The Windows wheel ships flatc.exe but ExecuTorch looks for 'flatc'; point it to the .exe."""
+  if os.environ.get("FLATC_EXECUTABLE") or os.name != "nt":
+    return
+  import executorch.data.bin as bin_pkg
+  exe = Path(bin_pkg.__file__).parent / "flatc.exe"
+  if exe.exists():
+    os.environ["FLATC_EXECUTABLE"] = str(exe)
+
+
 def lower_to_pte(exported, path: Path):
+  ensure_flatc()
   from executorch.backends.xnnpack.partition.xnnpack_partitioner import XnnpackPartitioner
   from executorch.exir import to_edge_transform_and_lower
 

@@ -21,8 +21,9 @@
 \large Propuesta, alcance y avance del proyecto final}
 \author{Universidad Nacional de Colombia, Sede Manizales\\
 Procesamiento Digital de Imágenes, Prof. Lucas Iturriago\\[6pt]
-George Lee Yucra Castro \quad Juan Pablo Ocampo Santana \quad Tomás Rocha Castaño \quad Juan Manuel Díaz Gómez\\
-Grupo 4\\[4pt]
+George Lee Yucra Castro \qquad Juan Pablo Ocampo Santana\\
+Tomás Rocha Castaño \qquad Juan Manuel Díaz Gómez\\[2pt]
+\textbf{Grupo 4}\\[4pt]
 \small Repositorio: \url{https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos}}
 \date{Diciembre de 2026}
 
@@ -182,13 +183,13 @@ Usamos ExecuTorch 1.5.1 tanto en Python como en la librería de Android, para qu
 \toprule
 \textbf{Métrica} & \textbf{PyTorch} & \textbf{ExecuTorch FP32} & \textbf{ExecuTorch INT8}$^*$ \\
 \midrule
-Tamaño del archivo (MB) & \pendiente & \pendiente & \pendiente \\
-Memoria pico en inferencia (MB) & \pendiente & \pendiente & \pendiente \\
-Latencia media en CPU (ms) & \pendiente & \pendiente & \pendiente \\
+Tamaño del archivo (MB) & 16,4 & 16,2 & 4,3 \\
+Memoria pico en inferencia (MB) & 52,1 & 34,7 & 12,7 \\
+Latencia media en CPU (ms) & 53,7 $\pm$ 17,9 & 20,0 $\pm$ 5,3 & 14,0 $\pm$ 3,2 \\
 Latencia en celular (ms) & n/a & \pendiente & \pendiente \\
-F1-macro en prueba & \pendiente & \pendiente & \pendiente \\
+F1-macro en prueba$^\dagger$ & 0,912 & 0,912 & 0,850 \\
 \bottomrule
-\multicolumn{4}{@{}l}{\footnotesize $^*$Opcional (experimento E6).}
+\multicolumn{4}{@{}l}{\footnotesize $^*$Opcional (experimento E6). $^\dagger$Línea base, 1.000 imágenes de prueba; se actualiza con el modelo final.}
 \end{tabular}
 \end{table}
 
@@ -297,7 +298,7 @@ La app Android no alcanza a estar lista. & Es valor agregado; el Space cubre la 
 \section{Avance y resultados}
 \label{sec:avance}
 
-\paragraph{Estado al 1 de diciembre de 2026.} Repositorio con el pipeline completo (descarga, particiones, entrenamiento, evaluación, exportación, benchmark, Space y app Android), particiones agrupadas por hoja y una línea base entrenada en CPU y exportada a \texttt{.pte}. Los resultados de cada experimento se registran en \texttt{docs/EXPERIMENTOS.md} y se trasladan aquí.
+\paragraph{Estado al 2 de diciembre de 2026.} Repositorio con el pipeline completo (descarga, particiones, entrenamiento, evaluación, exportación, benchmark, Space y app Android). PlantVillage quedó con 54.305 imágenes, 14 cultivos y 38 clases, con un desbalance de 36 a 1 (152 imágenes de papa sana frente a 5.507 de HLB en naranjo). Una línea base que solo entrena la cabeza de MobileNetV3 durante una época en CPU ya logra F1-macro de 0,914 en prueba (top-3 de 0,993). Exportada con ExecuTorch FP32 da las mismas predicciones que PyTorch, 2,7 veces más rápido y con un tercio menos de memoria pico; la versión INT8 pesa una cuarta parte pero pierde 6 puntos de F1 con la calibración actual. Los resultados de cada experimento se registran en \texttt{docs/EXPERIMENTOS.md} y se trasladan aquí.
 
 \begin{table}[h]
 \centering
@@ -306,7 +307,7 @@ La app Android no alcanza a estar lista. & Es valor agregado; el Space cubre la 
 \toprule
 \textbf{ID} & \textbf{Configuración} & \textbf{Validación} & \textbf{Prueba} & \textbf{Exactitud prueba} \\
 \midrule
-Base & MobileNetV3, solo cabeza, 1 época (CPU) & \pendiente & \pendiente & \pendiente \\
+Base & MobileNetV3, solo cabeza, 1 época (CPU) & 0,918 & 0,914 & 0,937 \\
 E1 & MobileNetV3 + CE smoothing & \pendiente & \pendiente & \pendiente \\
 E2 & MobileNetV2 + CE smoothing & \pendiente & \pendiente & \pendiente \\
 E2 & ResNet-18 + CE smoothing & \pendiente & \pendiente & \pendiente \\

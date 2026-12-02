@@ -22,6 +22,7 @@ Configuración común salvo que se indique: 3 épocas de cabeza (lr 1e-3) + hast
 
 | Fecha | ID | Quién | Épocas (mejor) | F1 valid | F1 prueba | Exactitud prueba | Exactitud por clase | Top-3 | Tiempo | Archivos |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 | Base | Juanma | 1 (1) | 0,9184 | 0,9140 | 0,9367 | 0,9095 | 0,9935 | 67 min (CPU i-series, sin GPU) | `reports/metrics/baseline_mnv3/`, `models/release/baseline_mnv3.pt` |
 
 ## ExecuTorch frente a PyTorch (Tabla 4)
 
@@ -29,6 +30,11 @@ Protocolo: misma máquina, 1x3x224x224, 10 calentamientos, media y desviación d
 
 | Fecha | Modelo | Máquina | Versión | Tamaño (MB) | Memoria pico (MB) | Latencia (ms) | F1 prueba | Concordancia |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-02 | Base | Laptop Juanma (CPU, Windows) | PyTorch | 16,40 | 52,1 | 53,7 ± 17,9 | 0,9117* | 1,000 |
+| 2026-12-02 | Base | Laptop Juanma (CPU, Windows) | ExecuTorch FP32 | 16,23 | 34,7 | 20,0 ± 5,3 | 0,9117* | 1,000 |
+| 2026-12-02 | Base | Laptop Juanma (CPU, Windows) | ExecuTorch INT8 | 4,34 | 12,7 | 14,0 ± 3,2 | 0,8503* | 0,914 |
+
+\* F1 sobre 1.000 imágenes de prueba (muestra aleatoria, semilla 0). Archivo: `reports/benchmark/baseline_mnv3.json`.
 
 ## Latencia en celulares (app Android)
 
@@ -36,3 +42,7 @@ Protocolo: misma máquina, 1x3x224x224, 10 calentamientos, media y desviación d
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Notas
+
+- **2026-12-01, línea base:** una sola época entrenando solo la cabeza ya da F1-macro 0,914 en prueba; el top-3 (0,993) muestra que casi siempre la clase correcta está entre las tres primeras. Falta afinar toda la red (E1) para llegar a ≥ 0,95.
+- **2026-12-02, ExecuTorch:** FP32 da exactamente las mismas predicciones que PyTorch y es unas 2,7 veces más rápido, con 33 % menos memoria pico. INT8 reduce el archivo a una cuarta parte, pero con 128 imágenes de calibración pierde 6 puntos de F1: Lee debe probar más calibración (512 o más, todas las clases) antes de usarlo en la app. Por ahora `android.pte` es la versión FP32.
+- **2026-12-01, particiones:** la agrupación por hoja (`leaf_group`) casi no agrupa (54.129 grupos para 54.305 imágenes), porque los nombres de PlantVillage casi nunca repiten el identificador de la hoja. La revisión con pHash (`src/dedup.py`) es la que realmente detecta casi duplicados. Tarea de Tomás.

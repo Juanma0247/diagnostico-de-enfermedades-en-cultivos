@@ -1,0 +1,45 @@
+{
+  "pytorch": {
+    "file_mb": 16.40296459197998,
+    "latency_ms_mean": 53.70164349442348,
+    "latency_ms_std": 17.944691517255322,
+    "peak_memory_mb": 52.1328125,
+    "accuracy": 0.936,
+    "f1_macro": 0.9117420287767019,
+    "macro_avg_accuracy": 0.9102351777308757,
+    "top3_accuracy": 0.995,
+    "agreement_with_pytorch": 1.0,
+    "max_abs_prob_diff": 0.0
+  },
+  "baseline_mnv3_fp32": {
+    "file_mb": 16.231468200683594,
+    "latency_ms_mean": 19.99977550294716,
+    "latency_ms_std": 5.295651724456768,
+    "peak_memory_mb": 34.68359375,
+    "accuracy": 0.936,
+    "f1_macro": 0.9117420287767019,
+    "macro_avg_accuracy": 0.9102351777308757,
+    "top3_accuracy": 0.995,
+    "agreement_with_pytorch": 1.0,
+    "max_abs_prob_diff": 7.033348083496094e-06
+  },
+  "baseline_mnv3_int8": {
+    "file_mb": 4.343528747558594,
+    "latency_ms_mean": 14.02068600000348,
+    "latency_ms_std": 3.216998162663261,
+    "peak_memory_mb": 12.6796875,
+    "accuracy": 0.9,
+    "f1_macro": 0.8503124530245664,
+    "macro_avg_accuracy": 0.8537402584050613,
+    "top3_accuracy": 0.986,
+    "agreement_with_pytorch": 0.914,
+    "max_abs_prob_diff": 0.7278192043304443
+  },
+  "_agreement_images": 1000,
+  "_machine": {
+    "platform": "win32",
+    "torch": "2.15.0+cpu",
+    "threads": 4,
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel"
+  }
+}

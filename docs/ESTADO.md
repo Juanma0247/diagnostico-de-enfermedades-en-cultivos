@@ -1,7 +1,7 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-01, Juanma.
-**Entrega y sustentación:** viernes 11 de diciembre de 2026 (faltan 10 días).
+**Última actualización:** 2026-12-02, Juanma.
+**Entrega y sustentación:** viernes 11 de diciembre de 2026 (faltan 9 días).
 
 Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En curso" al final de la sesión (ver `AGENTS.md`, sección 4). El detalle de cada tarea está en `GUIA.md`.
 
@@ -9,10 +9,10 @@ Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En cur
 
 | Entregable | Responsable | Estado |
 | --- | --- | --- |
-| a) Modelo entrenado con curvas train/valid | Juan Pablo | 🟡 Línea base en CPU lista; falta E1 en GPU |
+| a) Modelo entrenado con curvas train/valid | Juan Pablo | 🟡 Línea base en CPU: F1 prueba 0,914; falta E1 en GPU |
 | b) Justificación de arquitectura, pérdida y métrica | Juan Pablo | 🟡 Argumentos escritos (informe); faltan números de E2 y E3 |
 | c) Rendimiento en prueba | Juan Pablo | 🟡 Script listo y probado con la línea base |
-| d) Modelo exportado con ExecuTorch | Lee | 🟡 Línea base exportada (FP32 e INT8) |
+| d) Modelo exportado con ExecuTorch | Lee | 🟡 Línea base exportada y medida: FP32 2,7x más rápido que PyTorch; INT8 pierde F1 |
 | e) Hugging Face Space | Lee | 🟡 App lista y probada en local; falta publicarla |
 | f) Repositorio con README | Juanma | 🟢 Estructura y documentación iniciales |
 | g) Presentación | Juanma (todos) | ⚪ Guion en `docs/presentacion/GUION.md` |
@@ -23,7 +23,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
-| App Android beta sin conexión | Juanma | 🟡 Compila y corre la línea base; falta probar en celulares |
+| App Android beta sin conexión | Juanma | 🟡 Compila con la línea base FP32 dentro; falta probar en un celular |
 | E4: sesgo de fondo | Tomás + Juan Pablo | ⚪ Código listo (`src/segment.py`, `--segmented`) |
 | E5: PlantDoc | Tomás + Juan Pablo | ⚪ Código listo (`src/plantdoc.py`) |
 | E6: cuantización INT8 | Lee | 🟡 Probada con la línea base |
@@ -31,9 +31,9 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## En curso
 
-- **Tomás:** revisar particiones y EDA (`notebooks/01_datos_eda.ipynb`).
+- **Tomás:** revisar particiones y EDA; correr `src.dedup` (la agrupación por hoja casi no agrupa, ver EXPERIMENTOS).
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
-- **Lee:** crear cuenta de Hugging Face y publicar el Space con la línea base.
+- **Lee:** crear cuenta de Hugging Face y publicar el Space con la línea base; mejorar la calibración INT8.
 - **Juanma:** probar la app en un celular; mantener la documentación.
 
 ## Bloqueos

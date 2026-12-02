@@ -1,0 +1,23 @@
+{
+  "images": 54305,
+  "classes": 38,
+  "crops": 14,
+  "leaves": 54129,
+  "per_split": {
+    "train": 38010,
+    "test": 8148,
+    "valid": 8147
+  },
+  "smallest_class": [
+    "Potato___healthy",
+    152
+  ],
+  "largest_class": [
+    "Orange___Haunglongbing_(Citrus_greening)",
+    5507
+  ],
+  "imbalance_ratio": 36.23026315789474,
+  "image_sizes_sample": {
+    "256x256": 500
+  }
+}
