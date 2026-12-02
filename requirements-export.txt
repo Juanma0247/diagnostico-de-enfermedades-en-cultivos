@@ -1,0 +1,5 @@
+# Exportación, benchmark y Space. Misma versión que org.pytorch:executorch-android en la app.
+-r requirements.txt
+executorch==1.5.1
+gradio
+huggingface_hub

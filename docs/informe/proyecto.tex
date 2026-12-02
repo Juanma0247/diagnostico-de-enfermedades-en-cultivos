@@ -1,0 +1,361 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage[hidelinks,colorlinks=true,linkcolor=black,citecolor=green!50!black,urlcolor=blue!70!black]{hyperref}
+\usepackage{url}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\pendiente}{\textcolor{gray}{--}}
+
+\title{\textbf{Diagnóstico de enfermedades en hojas de cultivo mediante clasificación de imágenes y despliegue en el borde}\\[4pt]
+\large Propuesta, alcance y avance del proyecto final}
+\author{Universidad Nacional de Colombia, Sede Manizales\\
+Procesamiento Digital de Imágenes, Prof. Lucas Iturriago\\[6pt]
+George Lee Yucra Castro \quad Juan Pablo Ocampo Santana \quad Tomás Rocha Castaño \quad Juan Manuel Díaz Gómez\\
+Grupo 4\\[4pt]
+\small Repositorio: \url{https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos}}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Proponemos un sistema que identifica, a partir de una foto de una hoja, el cultivo y la enfermedad que la afecta (o si está sana). Entrenamos una red convolucional ligera (MobileNetV3) con transferencia de aprendizaje sobre el conjunto PlantVillage (38 clases, más de 54.000 imágenes), la exportamos con ExecuTorch para ejecutarla sin conexión en un celular y la publicamos en un Hugging Face Space. Además del pipeline exigido, el proyecto aborda dos debilidades conocidas de PlantVillage: el sesgo del fondo de las fotos y la caída de rendimiento en imágenes tomadas en campo. Este documento fija el problema, los datos, la metodología, los entregables, el reparto de trabajo y el cronograma hasta la sustentación del 11 de diciembre, y se actualiza con los resultados a medida que avanzan los experimentos (sección~\ref{sec:avance}).
+\end{abstract}
+
+\section{Planteamiento del problema}
+
+Las plagas y enfermedades reducen de forma considerable la producción de alimentos. Savary et al.~\cite{savary} estimaron pérdidas globales de rendimiento del 21,5\,\% en trigo, 30,0\,\% en arroz, 22,5\,\% en maíz, 17,2\,\% en papa y 21,4\,\% en soya, con las pérdidas más altas en regiones con déficit de alimentos.
+
+En Colombia, el cultivo de papa lo trabajan cerca de 100.000 familias, en su mayoría pequeños productores, en unos 10 departamentos y 283 municipios~\cite{ica}. Para estos productores, el diagnóstico temprano depende de que un agrónomo visite la finca o de que se envíen muestras a un laboratorio. Ambas opciones son lentas o costosas, y en zonas rurales la conectividad a internet suele ser limitada.
+
+Un modelo de visión por computador que corra \emph{dentro del celular}, sin conexión, permitiría que el productor tome una foto de una hoja sospechosa y reciba en segundos una primera orientación sobre qué enfermedad podría ser. Esa es la motivación del proyecto, y también la razón por la que el despliegue con ExecuTorch es central y no un trámite.
+
+\paragraph{Pregunta de trabajo.} ¿Puede un modelo ligero, ejecutado en el dispositivo, clasificar correctamente el cultivo y la enfermedad a partir de la foto de una hoja, y qué tanto se mantiene ese rendimiento fuera de las condiciones de laboratorio?
+
+\section{Objetivos}
+
+\textbf{General.} Desarrollar y desplegar un clasificador de enfermedades foliares que funcione en la nube (Hugging Face Space) y en un celular sin conexión (ExecuTorch).
+
+\textbf{Específicos.}
+\begin{enumerate}
+  \item Entrenar un clasificador sobre PlantVillage con F1-macro $\geq 0{,}95$ en el conjunto de prueba.
+  \item Justificar la arquitectura, la función de pérdida y las métricas comparando al menos dos alternativas de cada una.
+  \item Medir cuánto depende el modelo del fondo de la imagen y cuánto cae su rendimiento en fotos de campo (PlantDoc).
+  \item Exportar el modelo con ExecuTorch y cuantificar la reducción de memoria y de tiempo de inferencia frente al modelo original en PyTorch.
+  \item Publicar una demo interactiva en Hugging Face Spaces y una app Android que ejecute el modelo sin conexión.
+\end{enumerate}
+
+\section{Justificación de la tarea de visión}
+
+Elegimos \textbf{clasificación de imágenes} por tres razones:
+\begin{itemize}
+  \item \textbf{Se ajusta al uso real.} El productor fotografía una hoja y necesita saber \emph{qué tiene}. No necesita la ubicación exacta de cada lesión (detección) ni su contorno píxel a píxel (segmentación).
+  \item \textbf{Hay datos etiquetados suficientes.} PlantVillage tiene etiquetas por imagen para 38 clases. No existe un conjunto comparable con cajas o máscaras por lesión.
+  \item \textbf{Es viable en el celular.} Un clasificador ligero ocupa pocos megabytes y no requiere posprocesamiento (como NMS en detección), lo que simplifica la exportación con ExecuTorch y la app Android.
+\end{itemize}
+La segmentación clásica de la Unidad 1 sí se usa, pero como herramienta de preprocesamiento para aislar la hoja del fondo (sección~\ref{sec:limitaciones}).
+
+\section{Datos}
+
+\begin{table}[h]
+\centering
+\caption{Conjuntos de datos considerados.}
+\begin{tabularx}{\textwidth}{@{}lrlL@{}}
+\toprule
+\textbf{Conjunto} & \textbf{Imágenes} & \textbf{Clases} & \textbf{Uso en el proyecto} \\
+\midrule
+PlantVillage~\cite{hughes,mohanty} & 54.305 & 38 & Principal: entrenamiento, validación y prueba. Fotos de laboratorio, fondo uniforme. \\
+PlantDoc~\cite{plantdoc} & 2.598 & 27 & Evaluación fuera de dominio: fotos de campo e internet, fondos reales. Solo clases compartidas con PlantVillage. \\
+RoCoLe~\cite{rocole} & 1.560 & sana / roya / ácaro & Extensión opcional: hojas de café robusta en condiciones reales. Relevante para el Eje Cafetero. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{PlantVillage (conjunto principal)}
+
+Contiene 54.305 imágenes de hojas de 14 cultivos (tomate, papa, maíz, manzana, uva, entre otros) y 26 enfermedades, organizadas en 38 clases cultivo--condición~\cite{mohanty}. Se publica en tres versiones: color, escala de grises y segmentada (hoja sin fondo). Usamos la versión a color como base y la segmentada en el experimento de sesgo. La descargamos del repositorio oficial de los autores con \texttt{python -m src.download\_data}.
+
+Las clases están desbalanceadas: algunas tienen pocos cientos de imágenes y otras varios miles. Lo cuantificamos en el análisis exploratorio y lo tenemos en cuenta al elegir la pérdida y las métricas.
+
+\subsection{Partición de los datos}
+\begin{itemize}
+  \item División estratificada 70\,/\,15\,/\,15 (entrenamiento\,/\,validación\,/\,prueba) con semilla fija (42).
+  \item PlantVillage incluye varias fotos y aumentos de la misma hoja. La partición es \emph{agrupada por hoja} (\texttt{StratifiedGroupKFold}): todas las fotos de una hoja quedan en la misma partición, para que la métrica de prueba no quede inflada. Además revisamos casi-duplicados entre particiones con un hash perceptual.
+  \item La lista de archivos de cada partición se guarda en el repositorio (\texttt{splits/*.csv}) para que el resultado sea reproducible.
+  \item El conjunto de prueba se publica aparte como dataset de Hugging Face para que el profesor pueda elegir muestras al azar durante la evaluación en vivo.
+\end{itemize}
+
+\subsection{Limitaciones conocidas y cómo las abordamos}
+\label{sec:limitaciones}
+\begin{itemize}
+  \item \textbf{Sesgo de fondo.} Noyan~\cite{noyan} entrenó un modelo usando solo 8 píxeles del \emph{fondo} de las imágenes de PlantVillage y obtuvo 49,0\,\% de exactitud, frente a 2,6\,\% del azar. Es decir, el fondo filtra información sobre la etiqueta. Para medirlo, comparamos el modelo entrenado con fondo contra uno entrenado con la hoja segmentada (versión segmentada oficial y nuestra propia segmentación por color en HSV + Otsu + morfología, vistas en las clases 3 y 4).
+  \item \textbf{Brecha de dominio.} Mohanty et al.~\cite{mohanty} reportaron 99,35\,\% de exactitud en la prueba de PlantVillage, pero solo 31,4\,\% en imágenes tomadas en otras condiciones. Evaluamos nuestro modelo en las clases compartidas de PlantDoc para reportar esta caída con honestidad y probar si el aumento de datos la reduce.
+\end{itemize}
+
+\section{Metodología}
+
+\subsection{Preprocesamiento y aumento de datos}
+
+Redimensionamiento del lado corto a 256, recorte central de $224 \times 224$ y normalización con media y desviación de ImageNet, como en las clases 6 y 9. La normalización es la primera capa del modelo, de modo que el Space y la app entregan RGB en $[0,1]$ y no pueden desalinearse del entrenamiento. Para entrenamiento: recorte aleatorio, volteo horizontal y vertical, rotación, variación de brillo, contraste, saturación y tono, y desenfoque gaussiano ocasional. Estas variaciones buscan que el modelo dependa menos de las condiciones de luz del laboratorio.
+
+\subsection{Arquitectura}
+
+\begin{table}[h]
+\centering
+\caption{Arquitecturas a comparar (todas preentrenadas en ImageNet).}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\textbf{Modelo} & \textbf{Rol y justificación} \\
+\midrule
+MobileNetV3-Large~\cite{mobilenetv3} & \textbf{Modelo principal.} Diseñado para CPU de celular. Según sus autores, es 3,2\,\% más exacto en ImageNet que MobileNetV2 con 15\,\% menos latencia. \\
+MobileNetV2 & Referencia: es el modelo que se exporta con ExecuTorch en la clase 12, así que su exportación ya está probada. \\
+ResNet-18~\cite{resnet} & Referencia más pesada, usada en la clase 6. Permite medir cuánta exactitud se sacrifica a cambio de ligereza. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estrategia de transferencia de aprendizaje: primero se entrena solo el clasificador final con el resto congelado; después se descongela la red completa con una tasa de aprendizaje menor.
+
+\subsection{Función de pérdida}
+\begin{itemize}
+  \item \textbf{Principal: entropía cruzada con \emph{label smoothing}} ($\varepsilon = 0{,}1$). Es la pérdida estándar para clasificación multiclase con una sola etiqueta por imagen. El suavizado reduce la sobreconfianza, algo útil porque el modelo se usará en fotos distintas a las de entrenamiento.
+  \item \textbf{Alternativas a comparar:} entropía cruzada ponderada por frecuencia de clase y \emph{Focal Loss}~\cite{focal} (implementada en la clase 9), que dan más peso a las clases minoritarias y a los ejemplos difíciles.
+\end{itemize}
+
+\subsection{Métricas}
+\begin{itemize}
+  \item \textbf{F1-macro (métrica principal):} promedia el F1 de las 38 clases con el mismo peso, de modo que una clase pequeña mal clasificada sí se nota. La exactitud global puede ser alta aunque falle en clases minoritarias.
+  \item \textbf{Exactitud global y exactitud promedio por clase} (\emph{macro average accuracy}, como en la clase 9).
+  \item \textbf{Exactitud top-3:} útil en la app, que muestra las tres enfermedades más probables.
+  \item \textbf{Matriz de confusión:} para identificar qué enfermedades se confunden entre sí (por ejemplo, distintas manchas foliares del tomate).
+\end{itemize}
+
+\subsection{Entrenamiento}
+
+Optimizador AdamW con programación coseno de la tasa de aprendizaje: 3 épocas solo de cabeza y hasta 15 de la red completa, con parada temprana según F1-macro de validación. En cada época se registran pérdida y F1 de entrenamiento y validación para generar las curvas exigidas. Como Colab gratuito se desconecta, el mejor modelo y el estado del entrenamiento se guardan en Google Drive al final de cada época y el entrenamiento se puede reanudar.
+
+\subsection{Experimentos planeados}
+
+\begin{table}[h]
+\centering
+\caption{Matriz de experimentos (obligatorios en negrita).}
+\begin{tabularx}{\textwidth}{@{}lLL@{}}
+\toprule
+\textbf{ID} & \textbf{Configuración} & \textbf{Pregunta que responde} \\
+\midrule
+\textbf{E1} & \textbf{MobileNetV3, entropía cruzada + smoothing} & \textbf{Modelo principal} \\
+\textbf{E2} & \textbf{ResNet-18 y MobileNetV2, misma pérdida} & \textbf{¿Qué arquitectura conviene?} \\
+\textbf{E3} & \textbf{MobileNetV3 con Focal Loss y con CE ponderada} & \textbf{¿Qué pérdida conviene?} \\
+E4 & Entrenado con hoja segmentada (sin fondo) & ¿Cuánto depende el modelo del fondo? \\
+E5 & Evaluación de E1 y E4 en PlantDoc & ¿Cuánto cae en fotos de campo? \\
+E6 & Cuantización INT8 al exportar & ¿Cuánto más se gana en tamaño y latencia? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Exportación con ExecuTorch}
+
+Seguimos el flujo de la clase 12~\cite{executorch}:
+\begin{enumerate}
+  \item \texttt{torch.export} captura el grafo del modelo.
+  \item \texttt{to\_edge\_transform\_and\_lower} lo transforma y lo delega al backend XNNPACK (CPU).
+  \item \texttt{to\_executorch} lo serializa en un archivo \texttt{.pte}.
+\end{enumerate}
+Usamos ExecuTorch 1.5.1 tanto en Python como en la librería de Android, para que el mismo \texttt{.pte} sirva en el Space y en el celular. La versión INT8 se obtiene con cuantización posentrenamiento (\texttt{XNNPACKQuantizer}) calibrada con 256 imágenes de entrenamiento.
+
+\begin{table}[h]
+\centering
+\caption{Comparación PyTorch vs ExecuTorch (se llena con los resultados).}
+\label{tab:benchmark}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Métrica} & \textbf{PyTorch} & \textbf{ExecuTorch FP32} & \textbf{ExecuTorch INT8}$^*$ \\
+\midrule
+Tamaño del archivo (MB) & \pendiente & \pendiente & \pendiente \\
+Memoria pico en inferencia (MB) & \pendiente & \pendiente & \pendiente \\
+Latencia media en CPU (ms) & \pendiente & \pendiente & \pendiente \\
+Latencia en celular (ms) & n/a & \pendiente & \pendiente \\
+F1-macro en prueba & \pendiente & \pendiente & \pendiente \\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize $^*$Opcional (experimento E6).}
+\end{tabular}
+\end{table}
+
+\paragraph{Protocolo de medición.} Misma máquina y una sola imagen por llamada ($1 \times 3 \times 224 \times 224$); 10 inferencias de calentamiento y luego el promedio y la desviación de 200 inferencias. La memoria pico se mide en un proceso independiente por motor. También comprobamos que las predicciones del \texttt{.pte} coinciden con las del modelo original en todo el conjunto de prueba.
+
+\section{Despliegue}
+
+\subsection{Hugging Face Space}
+
+Aplicación en Gradio que carga el \texttt{.pte} con \texttt{executorch.runtime.Runtime}, siguiendo la plantilla de la clase 12. Entrada: imagen subida o tomada con la cámara. Salida: las tres clases más probables con su confianza, el nombre de la enfermedad en español, su agente causal y una recomendación corta. Incluye ejemplos del conjunto de prueba para la evaluación en vivo.
+
+\subsection{App Android (sin conexión)}
+
+App en Kotlin con Jetpack Compose que usa la librería oficial \texttt{org.pytorch:executorch-android}~\cite{executorch-android}. El \texttt{.pte} viaja dentro de la app; la foto se toma con la cámara o se elige de la galería, se preprocesa igual que en el entrenamiento y se clasifica en el dispositivo, sin enviar datos a internet. La app muestra el diagnóstico, la confianza, las alternativas, la recomendación y el tiempo de inferencia. Es un valor agregado: si no queda lista, los entregables exigidos no se ven afectados.
+
+\section{Relación con los contenidos del curso}
+
+\begin{table}[h]
+\centering
+\caption{Qué usamos de cada clase del curso~\cite{curso}.}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\textbf{Clase} & \textbf{Uso en el proyecto} \\
+\midrule
+1--2 & Python, NumPy y Matplotlib para análisis exploratorio, curvas y matriz de confusión. \\
+3 & OpenCV y espacios de color (HSV, LAB). Segmentación por color en HSV y umbral de Otsu para aislar la hoja (experimento E4). \\
+4 & Morfología (apertura y cierre) para limpiar la máscara de la hoja. Filtros de suavizado como parte del aumento de datos. \\
+5 & Perceptrón y MLP: base de la cabeza de clasificación. \\
+6 & CNN, ResNet, transferencia de aprendizaje; pérdidas (CE, CE ponderada, Focal, label smoothing) y métricas (matriz de confusión, F1, top-k). \\
+7 y 9 & Comparación entre clasificación, detección y segmentación para justificar la tarea. Ciclo de entrenamiento con Focal Loss y exactitud promedio por clase (notebook \emph{Clase 9 - Class}). \\
+12 & Exportación a \texttt{.pte} con XNNPACK y despliegue en Hugging Face Spaces con Gradio y el runtime de ExecuTorch. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Alcance}
+
+\textbf{Incluido (comprometido):} modelo entrenado con curvas; justificación de arquitectura, pérdida y métricas; reporte en prueba; exportación ExecuTorch con comparación de memoria y latencia; Hugging Face Space; repositorio con README; presentación.
+
+\textbf{Valor agregado (si el tiempo alcanza):} app Android sin conexión (beta para celulares de gama media); experimento de sesgo de fondo; evaluación en PlantDoc; cuantización INT8; extensión a café con RoCoLe.
+
+\textbf{Fuera de alcance:}
+\begin{itemize}
+  \item Reemplazar el diagnóstico de un agrónomo. La app es una orientación inicial y lo dice explícitamente.
+  \item Cultivos o enfermedades que no estén en los datos. Una foto de otro cultivo recibirá igualmente una de las 38 clases; lo advertimos en la demo.
+  \item Localizar varias hojas o lesiones en una misma foto (eso sería detección).
+  \item App para iOS.
+\end{itemize}
+
+La proyección del producto después del curso (robustez en campo, cultivos colombianos como café, papa, plátano y cacao, recomendaciones validadas por agrónomos y lanzamiento) está en \texttt{ROADMAP.md}.
+
+\section{Organización del equipo}
+
+\begin{table}[h]
+\centering
+\caption{Responsabilidades. Todos participan en la presentación y en este informe.}
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+\textbf{Rol} & \textbf{Integrante} & \textbf{Responsabilidades} \\
+\midrule
+Datos & Tomás Rocha Castaño & Descarga, particiones, análisis exploratorio, revisión de duplicados, segmentación HSV (E4), preparación de PlantDoc (E5). \\
+Modelado & Juan Pablo Ocampo Santana & Entrenamiento de E1--E3, curvas, matriz de confusión, reporte en prueba, selección del modelo final. \\
+Exportación y nube & George Lee Yucra Castro & ExecuTorch, benchmark de memoria y latencia, cuantización (E6), Hugging Face Space. \\
+Móvil y documentación & Juan Manuel Díaz Gómez & App Android, README, estructura del repositorio, integración de la presentación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cronograma}
+
+\begin{table}[h]
+\centering
+\caption{Plan de trabajo hasta la sustentación.}
+\begin{tabularx}{\textwidth}{@{}lLL@{}}
+\toprule
+\textbf{Fechas} & \textbf{Actividades} & \textbf{Resultado esperado} \\
+\midrule
+28 nov -- 1 dic & Repositorio, descarga de datos, particiones, análisis exploratorio, primer entrenamiento (línea base). Exportación de un modelo de prueba a \texttt{.pte}. & Modelo base y pipeline de exportación funcionando. \textbf{Listo para la revisión en clase.} \\
+2 -- 5 dic & Experimentos E1--E4. Space en Gradio con el modelo base. App Android con el modelo base. & Modelo final elegido; Space público. \\
+6 -- 8 dic & Exportación del modelo final, benchmark, E5 y E6. App Android con el modelo final. & Tablas de resultados completas. \\
+9 -- 10 dic & README, presentación, ensayo con muestras aleatorias del conjunto de prueba. & Entregables finales. \\
+11 dic & Sustentación. & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Riesgos}
+
+\begin{table}[h]
+\centering
+\caption{Riesgos principales y cómo los mitigamos.}
+\begin{tabularx}{\textwidth}{@{}LL@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Mitigación} \\
+\midrule
+Colab gratuito se desconecta o agota la GPU. & Puntos de control en Drive cada época y reanudación con \texttt{--resume}; varias cuentas del grupo. \\
+Alguna operación del modelo no exporta a ExecuTorch. & Exportación probada desde el primer día con la línea base; MobileNetV2 (probado en la clase 12) como respaldo. \\
+Métrica inflada por casi-duplicados entre particiones. & Partición agrupada por hoja y revisión con hash perceptual. \\
+Diferencia de preprocesamiento entre entrenamiento, Space y app. & Normalización dentro del modelo, mismo recorte en los tres lugares y prueba que compara predicciones entre PyTorch y \texttt{.pte}. \\
+Versión del \texttt{.pte} incompatible con la librería de Android. & ExecuTorch 1.5.1 fijado en Python y en la app. \\
+La app Android no alcanza a estar lista. & Es valor agregado; el Space cubre la demo exigida. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Avance y resultados}
+\label{sec:avance}
+
+\paragraph{Estado al 1 de diciembre de 2026.} Repositorio con el pipeline completo (descarga, particiones, entrenamiento, evaluación, exportación, benchmark, Space y app Android), particiones agrupadas por hoja y una línea base entrenada en CPU y exportada a \texttt{.pte}. Los resultados de cada experimento se registran en \texttt{docs/EXPERIMENTOS.md} y se trasladan aquí.
+
+\begin{table}[h]
+\centering
+\caption{Resultados por experimento (F1-macro).}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{ID} & \textbf{Configuración} & \textbf{Validación} & \textbf{Prueba} & \textbf{Exactitud prueba} \\
+\midrule
+Base & MobileNetV3, solo cabeza, 1 época (CPU) & \pendiente & \pendiente & \pendiente \\
+E1 & MobileNetV3 + CE smoothing & \pendiente & \pendiente & \pendiente \\
+E2 & MobileNetV2 + CE smoothing & \pendiente & \pendiente & \pendiente \\
+E2 & ResNet-18 + CE smoothing & \pendiente & \pendiente & \pendiente \\
+E3 & MobileNetV3 + Focal & \pendiente & \pendiente & \pendiente \\
+E3 & MobileNetV3 + CE ponderada & \pendiente & \pendiente & \pendiente \\
+E4 & MobileNetV3 sin fondo & \pendiente & \pendiente & \pendiente \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Estructura del repositorio}
+
+\begin{verbatim}
+diagnostico-de-enfermedades-en-cultivos/
+|-- README.md, GUIA.md, ROADMAP.md, AGENTS.md
+|-- requirements.txt, requirements-export.txt
+|-- labels/classes.json   # 38 clases: nombre, agente y recomendacion
+|-- splits/               # CSV de train/valid/test (reproducibilidad)
+|-- notebooks/            # Colab: 01 datos, 02 entrenamiento, 03 exportacion
+|-- src/
+|   |-- download_data.py  # PlantVillage por git sparse checkout
+|   |-- data.py           # particiones, dataset, transformaciones
+|   |-- models.py         # MobileNetV3, MobileNetV2, ResNet-18
+|   |-- losses.py         # CE + smoothing, CE ponderada, Focal
+|   |-- train.py, evaluate.py, metrics.py, plots.py
+|   |-- eda.py, dedup.py, segment.py, plantdoc.py
+|   |-- export_executorch.py
+|   `-- benchmark.py      # memoria y latencia PyTorch vs .pte
+|-- space/                # app.py de Gradio + despliegue
+|-- android/              # app Kotlin + Compose con executorch-android
+|-- models/release/       # modelos publicados (.pt y .pte)
+|-- reports/              # curvas, tablas, figuras
+`-- docs/                 # este informe, estado, bitacoras, presentacion
+\end{verbatim}
+
+\begin{thebibliography}{99}
+\bibitem{savary} S. Savary, L. Willocquet, S. J. Pethybridge, P. Esker, N. McRoberts y A. Nelson, ``The global burden of pathogens and pests on major food crops,'' \emph{Nature Ecology \& Evolution}, vol. 3, pp. 430--439, 2019. \url{https://www.nature.com/articles/s41559-018-0793-y}
+\bibitem{ica} Instituto Colombiano Agropecuario (ICA), ``ICA participó en comité regional de la cadena de papa,'' 2022. \url{https://www.ica.gov.co/noticias/ica-participo-comite-regional-cadena-regional-papa}
+\bibitem{hughes} D. P. Hughes y M. Salathé, ``An open access repository of images on plant health to enable the development of mobile disease diagnostics,'' arXiv:1511.08060, 2015. \url{https://arxiv.org/abs/1511.08060}
+\bibitem{mohanty} S. P. Mohanty, D. P. Hughes y M. Salathé, ``Using deep learning for image-based plant disease detection,'' \emph{Frontiers in Plant Science}, vol. 7, art. 1419, 2016. \url{https://arxiv.org/abs/1604.03169}
+\bibitem{plantdoc} D. Singh, N. Jain, P. Jain, P. Kayal, S. Kumawat y N. Batra, ``PlantDoc: A dataset for visual plant disease detection,'' en \emph{Proc. CoDS-COMAD}, 2020. \url{https://arxiv.org/abs/1911.10317}
+\bibitem{rocole} J. Parraga-Alava, K. Cusme, A. Loor y E. Santander, ``RoCoLe: A robusta coffee leaf images dataset for evaluation of machine learning based methods in plant diseases recognition,'' \emph{Data in Brief}, vol. 25, 2019.
+\bibitem{noyan} M. A. Noyan, ``Uncovering bias in the PlantVillage dataset,'' arXiv:2206.04374, 2022. \url{https://arxiv.org/abs/2206.04374}
+\bibitem{mobilenetv3} A. Howard et al., ``Searching for MobileNetV3,'' en \emph{Proc. IEEE/CVF ICCV}, 2019. \url{https://arxiv.org/abs/1905.02244}
+\bibitem{resnet} K. He, X. Zhang, S. Ren y J. Sun, ``Deep residual learning for image recognition,'' en \emph{Proc. IEEE CVPR}, 2016.
+\bibitem{focal} T.-Y. Lin, P. Goyal, R. Girshick, K. He y P. Dollár, ``Focal loss for dense object detection,'' en \emph{Proc. IEEE ICCV}, 2017.
+\bibitem{executorch} PyTorch, \emph{ExecuTorch documentation}. \url{https://docs.pytorch.org/executorch/stable/}
+\bibitem{executorch-android} PyTorch, ``Using ExecuTorch on Android.'' \url{https://docs.pytorch.org/executorch/stable/using-executorch-android.html}
+\bibitem{curso} L. Iturriago, \emph{Procesamiento Digital de Imágenes}, material del curso, UNAL Manizales, 2026. \url{https://github.com/UN-GCPDS/ProcesamientoDigitalImagenes}
+\end{thebibliography}
+
+\end{document}

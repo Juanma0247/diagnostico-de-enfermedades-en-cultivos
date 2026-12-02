@@ -1,0 +1,4 @@
+-keep class org.pytorch.executorch.** { *; }
+-keep class com.facebook.jni.** { *; }
+-keep class com.facebook.soloader.** { *; }
+-dontwarn com.facebook.**

@@ -1,0 +1,45 @@
+# Datos descargados (se regeneran con python -m src.download_data)
+data/
+
+# Checkpoints de entrenamiento (pesados). Los modelos publicados van en models/release/
+models/checkpoints/
+
+# Entornos y cachés
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.gradio/
+f.otf
+
+# Space: se arma con space/deploy.py
+space/model.pte
+space/classes.json
+space/examples/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+android/app/src/main/assets/
+*.apk
+!releases/*.apk
+.idea/
+*.iml
+
+# LaTeX
+docs/informe/*.aux
+docs/informe/*.log
+docs/informe/*.out
+docs/informe/*.toc
+docs/informe/*.synctex.gz
+docs/informe/*.fls
+docs/informe/*.fdb_latexmk
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

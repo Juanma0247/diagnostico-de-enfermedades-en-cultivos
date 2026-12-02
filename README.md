@@ -1,0 +1,128 @@
+# Diagnóstico de enfermedades en hojas de cultivo
+
+Clasificación de imágenes con despliegue en el borde: a partir de la foto de una hoja, el sistema identifica el cultivo y la enfermedad que la afecta (o si está sana), en la nube (Hugging Face Space) y **sin conexión en un celular Android** con ExecuTorch.
+
+Proyecto final de Procesamiento Digital de Imágenes, Universidad Nacional de Colombia, Sede Manizales. Prof. Lucas Iturriago. **Grupo 4.** Sustentación: 11 de diciembre de 2026.
+
+| Integrante | Rol |
+| --- | --- |
+| Tomás Rocha Castaño | Datos |
+| Juan Pablo Ocampo Santana | Modelado |
+| George Lee Yucra Castro | Exportación y nube |
+| Juan Manuel Díaz Gómez | Móvil y documentación |
+
+## Enlaces
+
+| Qué | Dónde |
+| --- | --- |
+| Propuesta y avance (PDF) | [docs/informe/proyecto.pdf](docs/informe/proyecto.pdf) |
+| Demo en Hugging Face Space | _pendiente (Lee)_ |
+| Conjunto de prueba en Hugging Face | _pendiente (Tomás)_ |
+| App Android beta (APK) | _pendiente (Juanma, página de Releases)_ |
+| Guía de trabajo por integrante | [GUIA.md](GUIA.md) |
+| Estado y pendientes | [docs/ESTADO.md](docs/ESTADO.md) |
+| Resultados de experimentos | [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) |
+| Proyección del producto | [ROADMAP.md](ROADMAP.md) |
+
+## El problema
+
+Las plagas y enfermedades causan pérdidas de entre 17 y 30 % en cultivos básicos como papa, maíz y arroz (Savary et al., 2019). En Colombia, unas 100.000 familias, la mayoría pequeños productores, viven del cultivo de papa. Para ellos, el diagnóstico depende de la visita de un agrónomo o de enviar muestras a un laboratorio, algo lento, costoso y difícil en zonas rurales con poca conectividad. Un modelo que corra dentro del celular, sin internet, puede dar en segundos una primera orientación sobre qué enfermedad podría ser y qué hacer.
+
+**Pregunta de trabajo:** ¿puede un modelo ligero, ejecutado en el dispositivo, clasificar correctamente el cultivo y la enfermedad a partir de la foto de una hoja, y qué tanto se mantiene ese rendimiento fuera de las condiciones de laboratorio?
+
+## Enfoque
+
+- **Tarea:** clasificación de imágenes (el productor necesita saber *qué tiene* la hoja, no dónde está cada lesión). La segmentación clásica (HSV + Otsu + morfología) se usa como preprocesamiento en el experimento de sesgo de fondo.
+- **Datos:** [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset), 54.305 imágenes, 14 cultivos, 38 clases. Partición 70/15/15 estratificada y **agrupada por hoja** (las fotos de una misma hoja no se reparten entre entrenamiento y prueba). [PlantDoc](https://github.com/pratikkayal/PlantDoc-Dataset) para medir el rendimiento en fotos de campo.
+- **Modelo:** MobileNetV3-Large preentrenado en ImageNet (comparado con MobileNetV2 y ResNet-18), transferencia de aprendizaje en dos fases.
+- **Pérdida:** entropía cruzada con label smoothing 0,1 (comparada con Focal Loss y entropía cruzada ponderada).
+- **Métricas:** F1-macro (principal), exactitud, exactitud promedio por clase, top-3 y matriz de confusión.
+- **Despliegue:** ExecuTorch 1.5.1 con backend XNNPACK (FP32 e INT8) en un Space de Gradio y en una app Android en Kotlin.
+
+## Estado actual
+
+Actualizado el 2026-12-01. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
+
+- ✅ Pipeline completo en `src/`: descarga, particiones, entrenamiento, evaluación, exportación a ExecuTorch, benchmark, segmentación clásica, PlantDoc.
+- ✅ Particiones fijas en `splits/` y 38 clases en español con recomendaciones en `labels/classes.json`.
+- ✅ Línea base (MobileNetV3, solo cabeza, entrenada en CPU) exportada a `.pte` en `models/release/`.
+- ✅ Space de Gradio probado en local y app Android que compila con el modelo empaquetado.
+- 🔜 Experimentos E1 a E3 en GPU (Colab), modelo final, benchmark, Space público, pruebas de la app en celulares.
+
+## Resultados
+
+Se llenan a medida que terminan los experimentos ([docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md)).
+
+| Modelo | F1-macro valid | F1-macro prueba | Exactitud prueba | Top-3 prueba |
+| --- | --- | --- | --- | --- |
+| Línea base (MobileNetV3, solo cabeza, CPU) | ver EXPERIMENTOS | | | |
+| E1: MobileNetV3 + CE smoothing | | | | |
+
+**ExecuTorch frente a PyTorch** (misma CPU, 1 imagen por llamada, 200 inferencias):
+
+| Métrica | PyTorch | ExecuTorch FP32 | ExecuTorch INT8 |
+| --- | --- | --- | --- |
+| Tamaño (MB) | | | |
+| Memoria pico (MB) | | | |
+| Latencia media (ms) | | | |
+| F1-macro en prueba | | | |
+
+## Cómo reproducir
+
+```bash
+git clone https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos.git
+cd diagnostico-de-enfermedades-en-cultivos
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements-export.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+python -m src.download_data                              # PlantVillage (~1 GB)
+python -m src.train --name e1_mnv3_ce                    # entrenamiento (GPU recomendada)
+python -m src.evaluate --checkpoint models/checkpoints/e1_mnv3_ce/best.pt
+python -m src.export_executorch --checkpoint models/checkpoints/e1_mnv3_ce/best.pt --int8
+python -m src.benchmark --checkpoint models/release/e1_mnv3_ce.pt \
+  --pte models/release/e1_mnv3_ce_fp32.pte models/release/e1_mnv3_ce_int8.pte --agreement 0
+```
+
+Para entrenar en Google Colab con GPU: [notebooks/02_entrenamiento.ipynb](notebooks/02_entrenamiento.ipynb). Las particiones ya vienen en `splits/`; no hace falta regenerarlas.
+
+**Usar el modelo ya entrenado:**
+
+```bash
+python -m src.predict --model models/release/baseline_mnv3_fp32.pte mi_hoja.jpg
+python space/deploy.py --pte models/release/baseline_mnv3_fp32.pte --prepare-only && python space/app.py
+```
+
+**App Android:** `cd android && ./gradlew installDebug` (Android SDK y JDK 17). La compilación copia `models/release/android.pte` y `labels/classes.json` a la app.
+
+## Estructura
+
+```
+labels/classes.json   38 clases: nombre en español, agente causal y recomendación
+splits/               Particiones fijas train/valid/test (CSV)
+src/                  Código: datos, modelos, pérdidas, entrenamiento, evaluación, exportación, benchmark
+notebooks/            Colab por rol: 01 datos, 02 entrenamiento, 03 exportación y Space
+space/                App de Gradio para Hugging Face Spaces y script de despliegue
+android/              App Android (Kotlin + Compose + executorch-android)
+models/release/       Modelos publicados (.pt y .pte)
+reports/              Figuras, métricas y benchmarks
+docs/                 Informe LaTeX, estado, experimentos, decisiones, bitácoras, guion de la presentación
+```
+
+## Cómo trabajamos
+
+Todos suben directo a `main`. Cada sesión queda registrada en la bitácora del integrante (`docs/bitacora/`) y en `docs/ESTADO.md`. Las reglas para los agentes de IA que usa cada integrante están en [AGENTS.md](AGENTS.md).
+
+## Aviso
+
+El diagnóstico es una orientación inicial y **no reemplaza** a un agrónomo. El modelo solo conoce 38 combinaciones de cultivo y enfermedad de PlantVillage, tomadas en laboratorio; una foto de otro cultivo recibirá igualmente una de esas clases.
+
+## Referencias
+
+- Hughes y Salathé (2015). An open access repository of images on plant health to enable the development of mobile disease diagnostics. arXiv:1511.08060.
+- Mohanty, Hughes y Salathé (2016). Using deep learning for image-based plant disease detection. Frontiers in Plant Science 7:1419.
+- Singh et al. (2020). PlantDoc: A dataset for visual plant disease detection. CoDS-COMAD.
+- Noyan (2022). Uncovering bias in the PlantVillage dataset. arXiv:2206.04374.
+- Howard et al. (2019). Searching for MobileNetV3. ICCV.
+- Savary et al. (2019). The global burden of pathogens and pests on major food crops. Nature Ecology & Evolution 3:430-439.
+- Documentación de ExecuTorch: https://docs.pytorch.org/executorch/stable/
+- Material del curso: https://github.com/UN-GCPDS/ProcesamientoDigitalImagenes

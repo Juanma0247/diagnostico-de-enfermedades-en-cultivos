@@ -1,0 +1,17 @@
+# Bitácora de Juan Manuel Díaz Gómez
+
+- GitHub: `Juanma0247`
+- Rol: **Móvil y documentación**
+- Responsabilidades: app Android, README, estructura del repositorio, informe LaTeX, integración de la presentación, proyección del producto.
+- Tareas detalladas: [GUIA.md](../../GUIA.md).
+
+Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más reciente primero), con el formato de `AGENTS.md`, sección 4.
+
+## Entradas
+
+### 2026-12-01 · Estructura inicial del repositorio
+- Hecho: estructura completa del repositorio con Claude Code: código de datos, entrenamiento, evaluación, exportación y benchmark en `src/`; notebooks de Colab por rol; Space de Gradio; app Android (Kotlin + Compose + executorch-android 1.5.1); documentación (README, GUIA, AGENTS, ROADMAP, estado, decisiones, bitácoras, guion de la presentación) e informe LaTeX con la propuesta.
+- Archivos: todo el repositorio.
+- Resultados: particiones generadas, línea base entrenada en CPU y exportada a `.pte` (ver `docs/EXPERIMENTOS.md`); la app compila con `./gradlew assembleDebug`.
+- Problemas: la descarga de PlantVillage por git sparse tarda (unos 1,3 GB); en Colab conviene descargar en `/content` y no en Drive.
+- Siguiente: probar la app en un celular con la línea base; esperar el modelo E1 de Juan Pablo.

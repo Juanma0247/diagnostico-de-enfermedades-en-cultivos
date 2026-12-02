@@ -1,0 +1,11 @@
+# Datos, entrenamiento y evaluación (Colab ya trae torch y torchvision)
+torch
+torchvision
+scikit-learn
+pandas
+matplotlib
+tqdm
+pillow
+opencv-python-headless
+imagehash
+psutil
