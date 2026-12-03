@@ -9,6 +9,18 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-02 · EDA para la presentación
+- Hecho: regeneré el análisis exploratorio con `python -m src.eda` sobre las particiones ya confirmadas, revisé las dos figuras y saqué las conclusiones para el punto 3 de la presentación (descripción de los datos).
+- Archivos: `reports/eda/class_distribution.png` (desbalance por partición), `reports/eda/samples.png` (una foto por clase), `reports/eda/class_counts.csv`, `reports/eda/summary.json`.
+- Resultados / conclusiones (números verificados):
+  1. **Tamaño y estructura:** 54.305 imágenes, 38 clases, 14 cultivos. 12 clases son hojas sanas y 26 son enfermedades; las sanas son el 27,8 % de las fotos. Todas las imágenes son 256x256.
+  2. **Desbalance fuerte:** la clase más grande (naranja HLB, 5.507) es 36,2x la más pequeña (papa sana, 152). Solo las 3 clases más grandes (naranja HLB, tomate TYLCV, soya sana) ya son el 29 % del dataset. Por eso la métrica principal es **F1-macro** (pesa igual cada clase) y se prueban pérdidas para minoritarias (Focal, CE ponderada, E3).
+  3. **Dominan unos pocos cultivos:** tomate solo tiene 18.160 fotos (un tercio del total, 10 de las 38 clases); frambuesa apenas 371. El modelo verá mucho más tomate que frambuesa.
+  4. **Sesgo de fondo (limitación clave):** en `samples.png` casi todas las hojas están sobre el mismo fondo gris de laboratorio, recortadas igual. El modelo puede aprender el fondo en vez de la hoja. Esto motiva E4 (segmentar la hoja) y E5 (evaluar en PlantDoc, fotos de campo con fondo real).
+  5. **Particiones sanas:** la figura de distribución muestra que train/valid/test mantienen la proporción 70/15/15 en cada clase (estratificación correcta).
+- Problemas: ninguno. La figura de muestras pesa ~5 MB; está bien para el repo (muy por debajo del límite de 50 MB de AGENTS.md).
+- Siguiente: segmentación clásica E4 (`python -m src.segment --demo 10`) y luego PlantDoc E5. Las conclusiones 1-4 van a las diapositivas de datos.
+
 ### 2026-12-02 · Revisión de particiones y casi duplicados (dedup corregido)
 - Hecho: revisé las particiones y corregí `src/dedup.py`. El script original solo comparaba fotos cuyos primeros 16 bits del pHash coincidían (`h[:4]`) y solo dentro de la misma clase, así que podía reportar "0 duplicados" sin comparar de verdad. Lo reescribí para que compare **todos** los pares de cada clase con NumPy (distancia de Hamming fila por fila) usando un pHash de 256 bits (`--hash-size 16`), y agregué una segunda pasada que busca la misma foto con dos etiquetas distintas (ruido de etiqueta). Corrí también un barrido de umbrales.
 - Archivos: `src/dedup.py`, `reports/eda/near_duplicates.csv`, `reports/eda/near_duplicates_summary.json`, `reports/eda/label_noise.csv`, `reports/eda/dedup_threshold_scan.csv`.

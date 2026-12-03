@@ -31,7 +31,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## En curso
 
-- **Tomás:** particiones revisadas (70/15/15, 38 clases, 0 fuga por hoja) y `src.dedup` corregido y corrido: **0 casi duplicados entre train y test** (ver EXPERIMENTOS y bitácora). Sigue EDA para la presentación.
+- **Tomás:** particiones revisadas (70/15/15, 38 clases, 0 fuga por hoja), `src.dedup` corregido (0 casi duplicados train/test) y EDA listo para la presentación (ver `reports/eda/` y bitácora). Sigue segmentación E4.
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
 - **Lee:** crear cuenta de Hugging Face y publicar el Space con la línea base; mejorar la calibración INT8.
 - **Juanma:** probar la app en un celular; mantener la documentación.
