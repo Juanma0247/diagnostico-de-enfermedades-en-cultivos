@@ -9,6 +9,20 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-02 · Segmentación clásica E4: mejora de leaf_mask
+- Hecho: corrí la demo de segmentación (`python -m src.segment --demo 12`), detecté dos fallos en `leaf_mask` y los corregí. Agregué un modo `--eval` que mide el IoU contra la segmentación oficial de PlantVillage para tener un número objetivo.
+- Archivos: `src/segment.py` (nueva `leaf_mask` + función `evaluate` y flag `--eval`), `reports/eda/segmentation_demo.png`.
+- Resultados (muestra estratificada, 2 imágenes por clase, 73 con oficial):
+  | Versión | IoU medio vs oficial | Recall de la hoja | IoU < 0,8 |
+  | --- | --- | --- | --- |
+  | Antes (solo saturación + Otsu) | 0,72 | 0,75 | 45 % |
+  | Después (saturación ∪ ExG ∪ tono cálido) | **0,88** | **0,98** | 20 % |
+  - El problema del original: Otsu solo sobre la saturación mandaba al fondo las lesiones secas (marrón/amarillo, poca saturación) y las hojas pálidas. Justo las zonas enfermas que hay que conservar.
+  - La `leaf_mask` nueva une tres señales antes de la morfología: Otsu sobre saturación, exceso de verde (ExG = 2g−r−b) para hojas verdes, y una máscara de tono cálido para lesiones secas.
+  - Efecto secundario menor: a veces entra algo de sombra en el borde. Intercambio aceptable (recall 0,98) frente a perder la lesión.
+- Problemas: ninguno que bloquee. La demo usa la versión oficial descargada con `python -m src.download_data --segmented`.
+- Siguiente: **ojo, aclaración importante** → el experimento E4 que entrena Juan Pablo usa la segmentación **oficial** de PlantVillage (`--segmented`), ya descargada. Nuestra segmentación HSV es valor agregado para la presentación (técnicas clásicas de PDI) y para esta comparación; no alimenta el entrenamiento salvo que el grupo decida lo contrario. Sigue PlantDoc (E5).
+
 ### 2026-12-02 · EDA para la presentación
 - Hecho: regeneré el análisis exploratorio con `python -m src.eda` sobre las particiones ya confirmadas, revisé las dos figuras y saqué las conclusiones para el punto 3 de la presentación (descripción de los datos).
 - Archivos: `reports/eda/class_distribution.png` (desbalance por partición), `reports/eda/samples.png` (una foto por clase), `reports/eda/class_counts.csv`, `reports/eda/summary.json`.

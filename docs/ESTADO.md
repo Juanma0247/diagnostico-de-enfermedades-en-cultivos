@@ -24,14 +24,14 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
 | App Android beta sin conexión | Juanma | 🟡 Compila con la línea base FP32 dentro; falta probar en un celular |
-| E4: sesgo de fondo | Tomás + Juan Pablo | ⚪ Código listo (`src/segment.py`, `--segmented`) |
+| E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
 | E5: PlantDoc | Tomás + Juan Pablo | ⚪ Código listo (`src/plantdoc.py`) |
 | E6: cuantización INT8 | Lee | 🟡 Probada con la línea base |
 | Dataset de prueba en Hugging Face | Tomás | ⚪ Script listo (`src/publish_test_set.py`) |
 
 ## En curso
 
-- **Tomás:** particiones revisadas (70/15/15, 38 clases, 0 fuga por hoja), `src.dedup` corregido (0 casi duplicados train/test) y EDA listo para la presentación (ver `reports/eda/` y bitácora). Sigue segmentación E4.
+- **Tomás:** particiones revisadas, `src.dedup` corregido (0 casi duplicados), EDA listo y segmentación clásica E4 mejorada (IoU 0,88 vs oficial). Sigue PlantDoc E5.
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
 - **Lee:** crear cuenta de Hugging Face y publicar el Space con la línea base; mejorar la calibración INT8.
 - **Juanma:** probar la app en un celular; mantener la documentación.
