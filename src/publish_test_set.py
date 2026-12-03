@@ -33,7 +33,7 @@ def main(repo_id: str):
       "Fuente: PlantVillage (Hughes y Salathé, 2015).\n", encoding="utf-8")
     api = HfApi()
     api.create_repo(repo_id, repo_type="dataset", exist_ok=True)
-    api.upload_large_folder(folder_path=str(root), repo_id=repo_id, repo_type="dataset")
+    api.upload_folder(folder_path=str(root), repo_id=repo_id, repo_type="dataset")
   log(f"https://huggingface.co/datasets/{repo_id}")
 
 

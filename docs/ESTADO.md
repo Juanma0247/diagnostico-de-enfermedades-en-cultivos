@@ -27,11 +27,11 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
 | E5: PlantDoc | Tomás + Juan Pablo | 🟡 Descargado y mapeo verificado (test: 236 img, 27/38 clases); falta que Juan Pablo evalúe E1 con `--checkpoint` |
 | E6: cuantización INT8 | Lee | 🟡 Probada con la línea base |
-| Dataset de prueba en Hugging Face | Tomás | ⚪ Script listo (`src/publish_test_set.py`) |
+| Dataset de prueba en Hugging Face | Tomás | 🟢 Publicado: [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) (8.148 imágenes) |
 
 ## En curso
 
-- **Tomás:** particiones, dedup, EDA, segmentación E4 y PlantDoc E5 (descargado, mapeo verificado: 27/38 clases en test) listos. Sigue publicar el test en Hugging Face y las diapositivas de datos.
+- **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
 - **Lee:** crear cuenta de Hugging Face y publicar el Space con la línea base; mejorar la calibración INT8.
 - **Juanma:** probar la app en un celular; mantener la documentación.

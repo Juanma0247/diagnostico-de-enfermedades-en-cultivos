@@ -17,7 +17,7 @@ Proyecto final de Procesamiento Digital de Imágenes, Universidad Nacional de Co
 | --- | --- |
 | Propuesta y avance (PDF) | [docs/informe/proyecto.pdf](docs/informe/proyecto.pdf) |
 | Demo en Hugging Face Space | _pendiente (Lee)_ |
-| Conjunto de prueba en Hugging Face | _pendiente (Tomás)_ |
+| Conjunto de prueba en Hugging Face | [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) |
 | App Android beta (APK) | _pendiente (Juanma, página de Releases)_ |
 | Guía de trabajo por integrante | [GUIA.md](GUIA.md) |
 | Estado y pendientes | [docs/ESTADO.md](docs/ESTADO.md) |

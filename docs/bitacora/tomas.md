@@ -9,6 +9,16 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-02 · Conjunto de prueba publicado en Hugging Face
+- Hecho: publiqué la partición de prueba como dataset de Hugging Face para la evaluación en vivo del profesor. Corregí `src/publish_test_set.py`: la versión nueva de `huggingface_hub` (2.5.0) quitó `upload_large_folder`, lo cambié por `upload_folder` (estándar y suficiente para ~125 MB).
+- Archivos: `src/publish_test_set.py` (fix), `README.md` (enlace del dataset).
+- Resultados:
+  - Dataset: **https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4**
+  - 8.148 imágenes de test organizadas por clase (formato imagefolder) + `classes.json` + `test.csv` + `README`. 8.151 archivos en total, ~125 MB.
+  - Login con `hf auth login` (el `huggingface-cli login` de la guía ya no existe en esta versión).
+- Problemas: ninguno tras el fix. El script usa carpeta temporal, así que no deja copias en disco.
+- Siguiente: pasar el enlace a Juanma (README, ya hecho) y a Lee (para probar el Space con estas imágenes). De mi rol solo quedan las diapositivas de datos.
+
 ### 2026-12-02 · PlantDoc E5: descarga y verificación del mapeo
 - Hecho: descargué PlantDoc (`python -m src.plantdoc --download`, ~1,9 GB, git clone público) y verifiqué que el diccionario `TO_PLANTVILLAGE` coincide con las carpetas reales del dataset, en train y en test.
 - Archivos: ninguno modificado (el mapeo ya estaba correcto); dataset en `data/plantdoc/` (no se sube, va en `.gitignore` bajo `data/`).
