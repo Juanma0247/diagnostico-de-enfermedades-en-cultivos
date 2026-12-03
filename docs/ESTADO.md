@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02, Juanma.
+**Última actualización:** 2026-12-02, Tomás.
 **Entrega y sustentación:** viernes 11 de diciembre de 2026 (faltan 9 días).
 
 Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En curso" al final de la sesión (ver `AGENTS.md`, sección 4). El detalle de cada tarea está en `GUIA.md`.
@@ -31,7 +31,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## En curso
 
-- **Tomás:** revisar particiones y EDA; correr `src.dedup` (la agrupación por hoja casi no agrupa, ver EXPERIMENTOS).
+- **Tomás:** particiones revisadas (70/15/15, 38 clases, 0 fuga por hoja) y `src.dedup` corregido y corrido: **0 casi duplicados entre train y test** (ver EXPERIMENTOS y bitácora). Sigue EDA para la presentación.
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
 - **Lee:** crear cuenta de Hugging Face y publicar el Space con la línea base; mejorar la calibración INT8.
 - **Juanma:** probar la app en un celular; mantener la documentación.

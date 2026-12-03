@@ -1,0 +1,10 @@
+{
+  "threshold": 8,
+  "hash_size": 16,
+  "cross_split_pairs": 0,
+  "pairs_involving_test": 0,
+  "test_images_with_duplicate": 0,
+  "test_total": 8148,
+  "most_affected_classes": {},
+  "label_noise_pairs": 0
+}

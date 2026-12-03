@@ -1,0 +1,9 @@
+threshold_bits,cross_split_pairs,test_images_affected
+0,0,0
+2,0,0
+4,0,0
+8,0,0
+12,0,0
+16,0,0
+20,1,1
+24,2,1
