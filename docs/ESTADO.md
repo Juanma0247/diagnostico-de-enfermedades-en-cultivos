@@ -25,13 +25,13 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 | --- | --- | --- |
 | App Android beta sin conexión | Juanma | 🟡 Compila con la línea base FP32 dentro; falta probar en un celular |
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
-| E5: PlantDoc | Tomás + Juan Pablo | ⚪ Código listo (`src/plantdoc.py`) |
+| E5: PlantDoc | Tomás + Juan Pablo | 🟡 Descargado y mapeo verificado (test: 236 img, 27/38 clases); falta que Juan Pablo evalúe E1 con `--checkpoint` |
 | E6: cuantización INT8 | Lee | 🟡 Probada con la línea base |
 | Dataset de prueba en Hugging Face | Tomás | ⚪ Script listo (`src/publish_test_set.py`) |
 
 ## En curso
 
-- **Tomás:** particiones revisadas, `src.dedup` corregido (0 casi duplicados), EDA listo y segmentación clásica E4 mejorada (IoU 0,88 vs oficial). Sigue PlantDoc E5.
+- **Tomás:** particiones, dedup, EDA, segmentación E4 y PlantDoc E5 (descargado, mapeo verificado: 27/38 clases en test) listos. Sigue publicar el test en Hugging Face y las diapositivas de datos.
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
 - **Lee:** crear cuenta de Hugging Face y publicar el Space con la línea base; mejorar la calibración INT8.
 - **Juanma:** probar la app en un celular; mantener la documentación.

@@ -9,6 +9,17 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-02 · PlantDoc E5: descarga y verificación del mapeo
+- Hecho: descargué PlantDoc (`python -m src.plantdoc --download`, ~1,9 GB, git clone público) y verifiqué que el diccionario `TO_PLANTVILLAGE` coincide con las carpetas reales del dataset, en train y en test.
+- Archivos: ninguno modificado (el mapeo ya estaba correcto); dataset en `data/plantdoc/` (no se sube, va en `.gitignore` bajo `data/`).
+- Resultados:
+  - **Mapeo correcto:** todas las carpetas que existen están bien mapeadas y todos los destinos existen en `labels/classes.json`. No hubo errores de nombre.
+  - **test:** 236 imágenes de campo, cubren **27 de las 38 clases** de PlantVillage.
+  - **train:** 2.342 imágenes, cubren 28 clases.
+  - Inconsistencia del dataset (no del mapeo): la carpeta `Tomato two spotted spider mites leaf` existe en train pero **no en test**. Por eso test cubre 27 y train 28. `evaluate()` corre sobre test por defecto, así que esa clase de araña roja no se mide a menos que se use `--split train`.
+- Problemas / limitación a mencionar en la presentación: varias carpetas "sanas" de PlantDoc (`Apple leaf`, `Tomato leaf`, `grape leaf`...) se mapean a la clase `___healthy`, pero una hoja de campo puede estar enferma y aun así contar como sana. El número de PlantDoc hay que leerlo como "qué tan bien generaliza fuera del fondo de laboratorio", no como una métrica limpia por clase.
+- Siguiente: Juan Pablo corre `python -m src.plantdoc --checkpoint <best.pt>` cuando tenga E1 entrenado (E5 depende de su modelo). De mi lado queda publicar el conjunto de prueba en Hugging Face y las diapositivas de datos.
+
 ### 2026-12-02 · Segmentación clásica E4: mejora de leaf_mask
 - Hecho: corrí la demo de segmentación (`python -m src.segment --demo 12`), detecté dos fallos en `leaf_mask` y los corregí. Agregué un modo `--eval` que mide el IoU contra la segmentación oficial de PlantVillage para tener un número objetivo.
 - Archivos: `src/segment.py` (nueva `leaf_mask` + función `evaluate` y flag `--eval`), `reports/eda/segmentation_demo.png`.
