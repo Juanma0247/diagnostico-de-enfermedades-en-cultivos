@@ -16,7 +16,8 @@ Proyecto final de Procesamiento Digital de Imágenes, Universidad Nacional de Co
 | Qué | Dónde |
 | --- | --- |
 | Propuesta y avance (PDF) | [docs/informe/proyecto.pdf](docs/informe/proyecto.pdf) |
-| Demo en Hugging Face Space | _pendiente (Lee)_ |
+| Espacio de trabajo en Hugging Face | [GL33/diagnostico-cultivos-proyecto](https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto) (Static Space) |
+| Demo de inferencia online | _pendiente (Lee)_ |
 | Conjunto de prueba en Hugging Face | [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) |
 | App Android beta (APK) | _pendiente (Juanma, página de Releases)_ |
 | Guía de trabajo por integrante | [GUIA.md](GUIA.md) |
@@ -37,17 +38,19 @@ Las plagas y enfermedades causan pérdidas de entre 17 y 30 % en cultivos básic
 - **Modelo:** MobileNetV3-Large preentrenado en ImageNet (comparado con MobileNetV2 y ResNet-18), transferencia de aprendizaje en dos fases.
 - **Pérdida:** entropía cruzada con label smoothing 0,1 (comparada con Focal Loss y entropía cruzada ponderada).
 - **Métricas:** F1-macro (principal), exactitud, exactitud promedio por clase, top-3 y matriz de confusión.
-- **Despliegue:** ExecuTorch 1.5.1 con backend XNNPACK (FP32 e INT8) en un Space de Gradio y en una app Android en Kotlin.
+- **Despliegue objetivo:** ExecuTorch 1.5.1 con backend XNNPACK (FP32 e INT8) en una aplicación web de Gradio y en una app Android en Kotlin. El alojamiento actual en Hugging Face es un Static Space; la inferencia online sigue pendiente.
 
 ## Estado actual
 
-Actualizado el 2026-12-02. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
+Actualizado el 2026-12-03. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 
 - ✅ Pipeline completo en `src/`: descarga, particiones, entrenamiento, evaluación, exportación a ExecuTorch, benchmark, segmentación clásica, PlantDoc.
 - ✅ Particiones fijas en `splits/` y 38 clases en español con recomendaciones en `labels/classes.json`.
 - ✅ Línea base (MobileNetV3, solo cabeza, entrenada en CPU) exportada a `.pte` en `models/release/`.
-- ✅ Space de Gradio probado en local y app Android que compila con el modelo empaquetado.
-- 🔜 Experimentos E1 a E3 en GPU (Colab), modelo final, benchmark, Space público, pruebas de la app en celulares.
+- ✅ Aplicación Gradio probada en local y app Android que compila con el modelo empaquetado.
+- ✅ Entornos Windows y Google Colab validados con ExecuTorch 1.5.1.
+- ✅ Static Space público creado como espacio de trabajo en Hugging Face.
+- 🔜 Experimentos E1 a E3 en GPU (Colab), modelo final, benchmark, solución de inferencia online y pruebas de la app en celulares.
 
 ## Resultados
 

@@ -36,6 +36,46 @@ Protocolo: misma máquina, 1x3x224x224, 10 calentamientos, media y desviación d
 
 \* F1 sobre 1.000 imágenes de prueba (muestra aleatoria, semilla 0). Archivo: `reports/benchmark/baseline_mnv3.json`.
 
+## Validaciones técnicas preliminares
+
+Fecha: 2026-12-03. Responsable: Lee.
+Objetivo: verificar la reproducibilidad de la línea base en Windows y Google Colab antes de la exportación definitiva.
+
+| Verificación | Windows | Google Colab |
+| --- | --- | --- |
+| Python | 3.10.11 | 3.13.18 |
+| ExecuTorch | 1.5.1 | 1.5.1 |
+| Dependencias importadas | 10/10 | 10/10 |
+| Conflictos según pip check | 0 | 0 |
+| Archivos con SHA-256 coincidente entre entornos | 4/4 | 4/4 |
+| Modelos PTE ejecutados | 3/3 | 3/3 |
+| Dimensión de salida | 1 x 38 | 1 x 38 |
+| Valores de salida finitos | Sí | Sí |
+
+### Tamaño de los archivos existentes
+
+| Archivo | Bytes | MiB |
+| --- | --- | --- |
+| `models/release/baseline_mnv3.pt` | 17199755 | 16,4030 |
+| `models/release/baseline_mnv3_fp32.pte` | 17019928 | 16,2315 |
+| `models/release/baseline_mnv3_int8.pte` | 4554520 | 4,3435 |
+| `models/release/android.pte` | 17019928 | 16,2315 |
+
+- Reducción de tamaño INT8 frente a FP32: 73,24 %.
+- Factor de compresión: 3,74x.
+- `android.pte` y `baseline_mnv3_fp32.pte` tienen el mismo SHA-256.
+
+### Procedimiento de validación
+
+- Instalación: `pip install -r requirements-export.txt --extra-index-url https://download.pytorch.org/whl/cpu`.
+- Dependencias: `python -m pip check` e importación de los paquetes principales.
+- Integridad: cálculo SHA-256 mediante `hashlib.sha256`.
+- Inferencia: ExecuTorch Runtime, `torch.manual_seed(42)`, `torch.set_num_threads(2)` y entrada sintética `torch.rand(1,3,224,224)`.
+- FP32 y android.pte predijeron la clase 24; INT8 predijo la clase 37 en ambos entornos.
+- Aplicación local: `python space/app.py`, utilizando el modelo FP32 de línea base y las 38 etiquetas originales.
+
+Limitaciones: las pruebas sintéticas verifican funcionamiento y reproducibilidad, no exactitud diagnóstica. No sustituyen el benchmark de la Tabla 4 ni la evaluación sobre el conjunto de prueba. No se realizó una nueva exportación durante esta validación.
+
 ## Latencia en celulares (app Android)
 
 | Fecha | Celular | Procesador | RAM | Modelo | Latencia (ms) | Quién |

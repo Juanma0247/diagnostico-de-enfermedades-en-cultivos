@@ -2,6 +2,14 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-03 · Lee · Espacio de trabajo en Hugging Face
+- Decisión: utilizar inicialmente el Static Space público `GL33/diagnostico-cultivos-proyecto` como espacio de trabajo y alojamiento de contenido estático del proyecto.
+- Ubicación: https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto
+- Por qué: la creación de un Space Gradio con CPU Basic desde la cuenta personal devolvió un error HTTP 402 debido a la restricción de suscripción PRO. El alojamiento estático permite disponer de un repositorio remoto sin contratar servicios de pago.
+- Alcance: se mantienen MobileNetV3, ExecuTorch 1.5.1, XNNPACK y los modelos `.pte`. La aplicación Gradio ha sido validada localmente en Windows.
+- Limitación: el Static Space no ejecuta directamente el runtime nativo de ExecuTorch. La solución para la inferencia online queda pendiente de evaluación y acuerdo del grupo.
+- Afecta: Lee (exportación y nube), Juanma (documentación y presentación) y la demostración online del proyecto.
+
 ### 2026-12-01 · Juanma · ExecuTorch 1.5.1 en todo el proyecto
 - Decisión: exportar con `executorch==1.5.1` (Python) y usar `org.pytorch:executorch-android:1.5.1` en la app.
 - Por qué: es la última versión de la librería de Android en Maven Central; un `.pte` exportado con una versión más nueva (pip ya tiene la 1.6.0) puede no cargar en el celular.
