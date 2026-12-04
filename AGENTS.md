@@ -94,7 +94,7 @@ requirements*.txt    Dependencias (entrenamiento / exportación y Space)
 labels/classes.json  38 clases con nombre en español, agente causal y recomendación
 splits/              Particiones fijas (CSV)
 src/                 Todo el código Python (datos, modelos, entrenamiento, evaluación, exportación)
-notebooks/           Notebooks de Colab por rol (01 datos, 02 entrenamiento, 03 exportación y Space)
+notebooks/           00 presentación de todo el proyecto; notebooks de Colab por rol (01 datos, 02 entrenamiento, 03 exportación y Space)
 space/               App de Gradio para Hugging Face Spaces y script de despliegue
 android/             App Android en Kotlin + Compose con executorch-android
 models/release/      Modelos publicados (.pt y .pte)

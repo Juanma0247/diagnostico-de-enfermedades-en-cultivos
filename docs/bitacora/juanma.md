@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-03 · Notebook de presentación de todo el proyecto
+- Hecho: `notebooks/00_presentacion.ipynb`, ejecutado y con salidas guardadas, que recorre las 12 etapas: problema, dataset y particiones (sin fuga, 0 casi duplicados), preprocesamiento y aumento con ejemplo visual, arquitectura (dónde se define en `src/models.py`, código de `build_model`, cabeza, parámetros por fase y comparación con MobileNetV2 y ResNet-18), pérdidas y métricas, entrenamiento en dos fases con curvas, rendimiento en prueba (F1 por clase, matriz de confusión, confusiones), elección de tecnologías, exportación ExecuTorch con comprobación en vivo PyTorch vs `.pte`, benchmark con gráficas, Space y app (capturas) y reproducibilidad. Solo llama a `src/` y lee `reports/`; cambiar `EXPERIMENT` lo actualiza con E1.
+- Archivos: `notebooks/00_presentacion.ipynb`, `reports/figures/app_inicio.png`, `reports/figures/app_ajustes.png`, `README.md`, `AGENTS.md`, `docs/ESTADO.md`.
+- Resultados: se ejecuta en CPU en menos de 1 minuto; 2,9 MB con las figuras comprimidas. Comprobación en vivo: diferencia máxima PyTorch vs `.pte` de 7,8e-7.
+- Problemas: para ejecutarlo en local hacen falta `nbclient` e `ipykernel` en el entorno (instalados en `.venv`).
+- Siguiente: volver a ejecutarlo con `EXPERIMENT = "e1_mnv3_ce"` cuando Juan Pablo y Lee suban E1 y su benchmark.
+
 ### 2026-12-03 · Guía al día con el trabajo de datos
 - Hecho: revisión de lo que subió Tomás (particiones, dedup corregido, EDA, segmentación, PlantDoc y test en Hugging Face). Guía actualizada: tarea de publicar el test marcada y `huggingface-cli login` cambiado por `hf auth login`, también en el docstring de `space/deploy.py`.
 - Archivos: `GUIA.md`, `space/deploy.py`.

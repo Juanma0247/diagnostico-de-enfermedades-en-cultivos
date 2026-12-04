@@ -87,6 +87,8 @@ python -m src.benchmark --checkpoint models/release/e1_mnv3_ce.pt \
 
 Para entrenar en Google Colab con GPU: [notebooks/02_entrenamiento.ipynb](notebooks/02_entrenamiento.ipynb). Las particiones ya vienen en `splits/`; no hace falta regenerarlas.
 
+Para ver todo el proyecto etapa por etapa (datos, preprocesamiento, modelo, entrenamiento, prueba, tecnologías, exportación y benchmark) sin ejecutar nada: [notebooks/00_presentacion.ipynb](notebooks/00_presentacion.ipynb). Para regenerarlo con otro experimento, cambia `EXPERIMENT` en su primera celda de código y ejecútalo con el entorno de `requirements-export.txt`.
+
 **Usar el modelo ya entrenado:**
 
 ```bash
@@ -102,7 +104,7 @@ python space/deploy.py --pte models/release/baseline_mnv3_fp32.pte --prepare-onl
 labels/classes.json   38 clases: nombre en español, agente causal y recomendación
 splits/               Particiones fijas train/valid/test (CSV)
 src/                  Código: datos, modelos, pérdidas, entrenamiento, evaluación, exportación, benchmark
-notebooks/            Colab por rol: 01 datos, 02 entrenamiento, 03 exportación y Space
+notebooks/            00 presentación de todo el proyecto (ejecutado, se lee sin correr nada); Colab por rol: 01 datos, 02 entrenamiento, 03 exportación y Space
 space/                App de Gradio para Hugging Face Spaces y script de despliegue
 android/              App Android (Kotlin + Compose + executorch-android)
 models/release/       Modelos publicados (.pt y .pte)

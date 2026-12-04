@@ -15,7 +15,7 @@ Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En cur
 | d) Modelo exportado con ExecuTorch | Lee | 🟡 Línea base exportada y medida: FP32 2,7x más rápido que PyTorch; INT8 pierde F1 |
 | e) Hugging Face Space | Lee | 🟡 App lista y probada en local; falta publicarla |
 | f) Repositorio con README | Juanma | 🟢 Estructura y documentación iniciales |
-| g) Presentación | Juanma (todos) | ⚪ Guion en `docs/presentacion/GUION.md` |
+| g) Presentación | Juanma (todos) | 🟡 Guion en `docs/presentacion/GUION.md`; notebook `notebooks/00_presentacion.ipynb` con todas las etapas (se actualiza con E1) |
 
 Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
