@@ -1,6 +1,6 @@
 """Package and upload the Space: model.pte + classes.json + test examples + app files.
 
-Usage (from the repo root, after `huggingface-cli login` or with HF_TOKEN set):
+Usage (from the repo root, after `hf auth login` or with HF_TOKEN set):
   python space/deploy.py --pte models/release/e1_mnv3_ce_fp32.pte --examples 24 --prepare-only
   python space/deploy.py --pte models/release/e1_mnv3_ce_fp32.pte --repo <usuario>/diagnostico-cultivos
 """

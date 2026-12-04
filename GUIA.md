@@ -117,7 +117,7 @@ Cuando el modelo final reemplace a la línea base, cambia el nombre del archivo 
 - [ ] **Casi duplicados.** `python -m src.dedup --threshold 4`. Si hay pares entre train y test, decide con el grupo si se mueven (anotar en `docs/DECISIONES.md`). Regenerar las particiones invalida los resultados anteriores: hacerlo solo antes del entrenamiento final.
 - [ ] **Segmentación clásica (E4).** El entrenamiento ya soporta la versión segmentada oficial (`python -m src.download_data --segmented` y luego `--segmented` en `src.train`). Además, `python -m src.segment --demo 10` compara nuestra segmentación HSV + Otsu + morfología (clases 3 y 4 del curso) con la oficial. Ajusta `leaf_mask` en `src/segment.py` si falla en hojas claras o con manchas grandes, y genera la versión completa con `python -m src.segment --all`.
 - [ ] **PlantDoc (E5).** `python -m src.plantdoc --download`. Revisa que el mapeo `TO_PLANTVILLAGE` de `src/plantdoc.py` sea correcto con las carpetas reales y anota cuántas imágenes y clases compartidas quedan.
-- [ ] **Publicar el conjunto de prueba** en Hugging Face (lo propone el documento del proyecto para la evaluación en vivo): `huggingface-cli login` y luego `python -m src.publish_test_set --repo <usuario>/plantvillage-test-grupo4`. Pasa el enlace a Juanma para el README.
+- [x] **Publicar el conjunto de prueba** en Hugging Face (lo propone el documento del proyecto para la evaluación en vivo): `hf auth login` y luego `python -m src.publish_test_set --repo <usuario>/plantvillage-test-grupo4`. Pasa el enlace a Juanma para el README.
 - [ ] **Diapositivas de datos** (punto 3 de la presentación): descripción de PlantVillage, desbalance, partición, limitaciones (sesgo de fondo, brecha de dominio).
 
 **Entregas a otros:** particiones finales confirmadas (a Juan Pablo antes del 3 de diciembre), datos segmentados para E4 y PlantDoc para E5 (a Juan Pablo), enlace del dataset de prueba (a Juanma y Lee).
@@ -177,7 +177,7 @@ python -m src.export_executorch --checkpoint models/release/e1_mnv3_ce.pt --int8
 python -m src.benchmark --checkpoint models/release/e1_mnv3_ce.pt \
   --pte models/release/e1_mnv3_ce_fp32.pte models/release/e1_mnv3_ce_int8.pte --agreement 0
 # 3. Space
-huggingface-cli login
+hf auth login
 python space/deploy.py --pte models/release/e1_mnv3_ce_fp32.pte --examples 24 --repo <usuario>/diagnostico-cultivos
 ```
 
