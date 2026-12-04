@@ -210,7 +210,8 @@ cd android
 ./gradlew assembleDebug                     # APK en app/build/outputs/apk/debug/app-debug.apk
 ./gradlew installDebug                      # instalar en el celular conectado por USB
 ./deploy.ps1                                # Windows: compila, instala por adb inalámbrico y abre la app (ver encabezado del script)
-./gradlew assembleRelease                   # APK de release (firmado con la llave de debug, solo para la beta)
+./gradlew assembleRelease                   # APK de release (llave de debug, solo beta); publicarlo como Release de GitHub con el nombre diagnostico-cultivos.apk:
+# gh release create v0.x.y app/build/outputs/apk/release/app-release.apk#diagnostico-cultivos.apk --title "App Android 0.x.y"
 ```
 
 ### Tareas

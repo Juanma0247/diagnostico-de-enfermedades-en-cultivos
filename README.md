@@ -19,7 +19,7 @@ Proyecto final de Procesamiento Digital de Imágenes, Universidad Nacional de Co
 | Espacio de trabajo en Hugging Face | [GL33/diagnostico-cultivos-proyecto](https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto) (Static Space) |
 | Demo de inferencia online | _pendiente (Lee)_ |
 | Conjunto de prueba en Hugging Face | [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) |
-| App Android beta (APK) | _pendiente (Juanma, página de Releases)_ |
+| App Android beta (APK) | [Descargar `diagnostico-cultivos.apk`](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/latest/download/diagnostico-cultivos.apk) (v0.1.0-beta, línea base) · [Página con QR y pasos de instalación](https://juanma.cc/projects/built/diagnostico-cultivos) |
 | Guía de trabajo por integrante | [GUIA.md](GUIA.md) |
 | Estado y pendientes | [docs/ESTADO.md](docs/ESTADO.md) |
 | Resultados de experimentos | [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) |
@@ -47,10 +47,11 @@ Actualizado el 2026-12-03. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Pipeline completo en `src/`: descarga, particiones, entrenamiento, evaluación, exportación a ExecuTorch, benchmark, segmentación clásica, PlantDoc.
 - ✅ Particiones fijas en `splits/` y 38 clases en español con recomendaciones en `labels/classes.json`.
 - ✅ Línea base (MobileNetV3, solo cabeza, entrenada en CPU) exportada a `.pte` en `models/release/`.
-- ✅ Aplicación Gradio probada en local y app Android que compila con el modelo empaquetado.
+- ✅ Aplicación Gradio probada en local.
+- ✅ App Android probada en un Samsung S23 Ultra (diagnóstico en unos 100 ms en el teléfono) y publicada como [Release 0.1.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.1.0-beta).
 - ✅ Entornos Windows y Google Colab validados con ExecuTorch 1.5.1.
 - ✅ Static Space público creado como espacio de trabajo en Hugging Face.
-- 🔜 Experimentos E1 a E3 en GPU (Colab), modelo final, benchmark, solución de inferencia online y pruebas de la app en celulares.
+- 🔜 Experimentos E1 a E3 en GPU (Colab), modelo final, benchmark, solución de inferencia online y actualizar la app con el modelo final.
 
 ## Resultados
 

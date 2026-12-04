@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-04 · APK publicado y página de descarga en juanma.cc
+- Hecho: APK de release (minificado) probado en el S23 Ultra con un análisis completo (tomate sano, 71 %) y publicado como Release `v0.1.0-beta` en GitHub con el nombre fijo `diagnostico-cultivos.apk`, para que el enlace `releases/latest/download/diagnostico-cultivos.apk` siempre baje la última versión. Página del proyecto en juanma.cc (`/projects/built/diagnostico-cultivos`) con resumen del repositorio, capturas, benchmark y sección de instalación con QR. Capturas del diagnóstico en la app; las de inicio y ajustes del día anterior habían salido negras (teléfono bloqueado) y se repitieron. Notebook 00 vuelto a ejecutar con las 4 pantallas.
+- Archivos: `reports/figures/app_*.png`, `notebooks/00_presentacion.ipynb`, `README.md`, `GUIA.md`, `docs/ESTADO.md`.
+- Resultados: APK de 41 MB (3 ABI). En la captura, una hoja con Septoria se diagnosticó en 99 ms con 40 % de confianza (la línea base es poco segura y la app lo advierte).
+- Problemas: ninguno.
+- Siguiente: con E1, nuevo Release con el mismo nombre de archivo y actualizar versión y tamaño en `built.ts` del sitio.
+
 ### 2026-12-03 · Notebook de presentación de todo el proyecto
 - Hecho: `notebooks/00_presentacion.ipynb`, ejecutado y con salidas guardadas, que recorre las 12 etapas: problema, dataset y particiones (sin fuga, 0 casi duplicados), preprocesamiento y aumento con ejemplo visual, arquitectura (dónde se define en `src/models.py`, código de `build_model`, cabeza, parámetros por fase y comparación con MobileNetV2 y ResNet-18), pérdidas y métricas, entrenamiento en dos fases con curvas, rendimiento en prueba (F1 por clase, matriz de confusión, confusiones), elección de tecnologías, exportación ExecuTorch con comprobación en vivo PyTorch vs `.pte`, benchmark con gráficas, Space y app (capturas) y reproducibilidad. Solo llama a `src/` y lee `reports/`; cambiar `EXPERIMENT` lo actualiza con E1.
 - Archivos: `notebooks/00_presentacion.ipynb`, `reports/figures/app_inicio.png`, `reports/figures/app_ajustes.png`, `README.md`, `AGENTS.md`, `docs/ESTADO.md`.

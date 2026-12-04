@@ -23,7 +23,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
-| App Android beta sin conexión | Juanma | 🟡 Línea base FP32 instalada y abriendo en un S23 Ultra (Android 17); falta probar diagnósticos con fotos reales |
+| App Android beta sin conexión | Juanma | 🟢 Release 0.1.0-beta con la línea base: APK en GitHub Releases y página de descarga en juanma.cc/projects/built/diagnostico-cultivos; falta actualizarla con E1 |
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
 | E5: PlantDoc | Tomás + Juan Pablo | 🟡 Descargado y mapeo verificado (test: 236 img, 27/38 clases); falta que Juan Pablo evalúe E1 con `--checkpoint` |
 | E6: cuantización INT8 | Lee | 🟡 Línea base validada en Windows y Colab; reducción de tamaño del 73,24 % frente a FP32; pendiente mejorar calibración y evaluar F1 |
