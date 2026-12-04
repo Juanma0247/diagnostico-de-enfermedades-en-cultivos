@@ -46,5 +46,5 @@ if (-not $NoBuild) {
   if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 }
 adb -s $serial install -r "$PSScriptRoot\app\build\outputs\apk\debug\app-debug.apk"
-adb -s $serial shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 | Out-Null
+adb -s $serial shell am start -W -n "$pkg/.MainActivity" | Out-Null
 Write-Host "Installed and launched on $serial"

@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-03 · Interfaz con estilo agronómico e íconos propios
+- Hecho: rediseño de la app con paleta de campo (follaje, hoja, brote, tierra, trigo, crema y óxido para enfermedad). Banner con el logo de la app cuya franja de tierra se extiende a lo ancho, con surcos y brotes. Set de 37 íconos propios con un mismo estilo (relleno plano y contorno verde redondeado), generados por `android/tools/gen_icons.py`: 14 cultivos, acciones, consejos, estados y ajustes. Tarjeta de resultado con medidor de confianza animado, distintivo sana o enfermedad, agente causal, recomendación y barras de otras posibilidades. Pantalla nueva "Ajustes e información" (engranaje del banner) con interruptores guardados en el teléfono (consejos, otras posibilidades, tiempo de análisis) e información de la app. 76 imágenes de prueba (2 por clase de la partición de prueba) copiadas al celular en `Pictures/PruebasCultivos`.
+- Archivos: `android/app/src/main/java/co/edu/unal/cultivos/MainActivity.kt`, `Prefs.kt`, `android/app/src/main/res/drawable/ic_*.xml`, `android/tools/gen_icons.py`, `android/deploy.ps1`, `themes.xml`.
+- Resultados: probada en el S23 Ultra; una hoja de fresa de prueba dio "Quemadura de la hoja" con 97 %.
+- Problemas: ninguno.
+- Siguiente: probar con fotos reales de campo.
+
 ### 2026-12-03 · App instalada en el celular por adb inalámbrico
 - Hecho: vinculación del Samsung S23 Ultra (Android 17) por depuración inalámbrica; instalación y arranque de la app beta con la línea base FP32. Script `android/deploy.ps1` para compilar, instalar y abrir la app en un paso (busca el teléfono por mDNS; acepta `-Target IP:puerto` y `-Pair IP:puerto -Code 123456`).
 - Archivos: `android/deploy.ps1`, `.gitignore`, `GUIA.md`, `docs/ESTADO.md`.
