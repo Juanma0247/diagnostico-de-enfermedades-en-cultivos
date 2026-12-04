@@ -43,3 +43,4 @@ docs/informe/*.fdb_latexmk
 .DS_Store
 Thumbs.db
 desktop.ini
+android/.last-device
