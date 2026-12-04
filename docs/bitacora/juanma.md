@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-03 · App instalada en el celular por adb inalámbrico
+- Hecho: vinculación del Samsung S23 Ultra (Android 17) por depuración inalámbrica; instalación y arranque de la app beta con la línea base FP32. Script `android/deploy.ps1` para compilar, instalar y abrir la app en un paso (busca el teléfono por mDNS; acepta `-Target IP:puerto` y `-Pair IP:puerto -Code 123456`).
+- Archivos: `android/deploy.ps1`, `.gitignore`, `GUIA.md`, `docs/ESTADO.md`.
+- Resultados: la app abre sin cierres en el teléfono.
+- Problemas: el puerto de la depuración inalámbrica cambia; si `adb connect` falla, hay que volver a vincular con el código del teléfono.
+- Siguiente: probar diagnósticos con fotos reales de hojas y medir la latencia en el teléfono.
+
 ### 2026-12-01 · Estructura inicial del repositorio
 - Hecho: estructura completa del repositorio con Claude Code: código de datos, entrenamiento, evaluación, exportación y benchmark en `src/`; notebooks de Colab por rol; Space de Gradio; app Android (Kotlin + Compose + executorch-android 1.5.1); documentación (README, GUIA, AGENTS, ROADMAP, estado, decisiones, bitácoras, guion de la presentación) e informe LaTeX con la propuesta.
 - Archivos: todo el repositorio.

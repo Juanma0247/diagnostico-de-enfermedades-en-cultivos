@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02, Tomás.
+**Última actualización:** 2026-12-03, Juanma.
 **Entrega y sustentación:** viernes 11 de diciembre de 2026 (faltan 9 días).
 
 Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En curso" al final de la sesión (ver `AGENTS.md`, sección 4). El detalle de cada tarea está en `GUIA.md`.
@@ -23,7 +23,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
-| App Android beta sin conexión | Juanma | 🟡 Compila con la línea base FP32 dentro; falta probar en un celular |
+| App Android beta sin conexión | Juanma | 🟡 Línea base FP32 instalada y abriendo en un S23 Ultra (Android 17); falta probar diagnósticos con fotos reales |
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
 | E5: PlantDoc | Tomás + Juan Pablo | 🟡 Descargado y mapeo verificado (test: 236 img, 27/38 clases); falta que Juan Pablo evalúe E1 con `--checkpoint` |
 | E6: cuantización INT8 | Lee | 🟡 Probada con la línea base |
@@ -34,7 +34,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
 - **Lee:** crear cuenta de Hugging Face y publicar el Space con la línea base; mejorar la calibración INT8.
-- **Juanma:** probar la app en un celular; mantener la documentación.
+- **Juanma:** probar diagnósticos en el celular con hojas reales; mantener la documentación.
 
 ## Bloqueos
 
