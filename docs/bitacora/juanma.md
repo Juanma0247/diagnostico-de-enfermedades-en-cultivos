@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-04 · Notebook de presentación autónomo (Colab)
+- Hecho: `notebooks/00_presentacion.ipynb` corre con "Run All" aunque se descargue solo. La primera celda busca el repositorio y, si no está (Colab), lo clona desde GitHub e instala lo que falte (incluido `executorch==1.5.1`). Botón "Abrir en Colab". Sin PlantVillage, los ejemplos usan 8 imágenes de prueba incluidas en `notebooks/assets/examples/` (las de `space/examples/` no están en git). La comparación PyTorch vs `.pte` corre en un proceso aparte para que un runtime incompatible no tumbe el kernel; si falla, el notebook lo dice y sigue.
+- Archivos: `notebooks/00_presentacion.ipynb`, `notebooks/assets/examples/`.
+- Resultados: probado copiando solo el notebook a una carpeta vacía: clonó el repo y terminó sin errores (diferencia PyTorch vs `.pte` de 2,15e-6).
+- Problemas: no se probó dentro de Colab mismo; ahí la instalación de ExecuTorch depende de la versión de torch que traiga Colab, por eso quedó protegida.
+- Siguiente: abrirlo en Colab con el botón para confirmar.
+
 ### 2026-12-04 · APK publicado y página de descarga en juanma.cc
 - Hecho: APK de release (minificado) probado en el S23 Ultra con un análisis completo (tomate sano, 71 %) y publicado como Release `v0.1.0-beta` en GitHub con el nombre fijo `diagnostico-cultivos.apk`, para que el enlace `releases/latest/download/diagnostico-cultivos.apk` siempre baje la última versión. Página del proyecto en juanma.cc (`/projects/built/diagnostico-cultivos`) con resumen del repositorio, capturas, benchmark y sección de instalación con QR. Capturas del diagnóstico en la app; las de inicio y ajustes del día anterior habían salido negras (teléfono bloqueado) y se repitieron. Notebook 00 vuelto a ejecutar con las 4 pantallas.
 - Archivos: `reports/figures/app_*.png`, `notebooks/00_presentacion.ipynb`, `README.md`, `GUIA.md`, `docs/ESTADO.md`.
