@@ -1,0 +1,2 @@
+Experimento,Arquitectura,Perdida,Tamano_pt_MB,Val_F1_Macro,Test_F1_Macro,Test_Exactitud_%,Test_Macro_Acc_%,Test_Top3_%
+e1_mnv3_ce,MobileNetV3-Large,CE + Label Smoothing,16.41,0.0,0.9963,99.78,99.64,100.0

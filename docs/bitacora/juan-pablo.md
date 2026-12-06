@@ -10,3 +10,8 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 ## Entradas
 
 _Sin entradas todavía._
+
+## Sesión 2026-12-06 14:36 - Juan Pablo (Modelado)
+- Experimentos completados hasta el momento (1/5): `e1_mnv3_ce`.
+- Mejor modelo actual en validación: `e1_mnv3_ce` (Val F1-macro = 0.0, Test F1-macro = 0.9963).
+- Actualizados reportes, curvas y métricas de evaluación en `reports/`.
