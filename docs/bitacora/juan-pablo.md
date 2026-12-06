@@ -15,3 +15,8 @@ _Sin entradas todavía._
 - Experimentos completados hasta el momento (1/5): `e1_mnv3_ce`.
 - Mejor modelo actual en validación: `e1_mnv3_ce` (Val F1-macro = 0.0, Test F1-macro = 0.9963).
 - Actualizados reportes, curvas y métricas de evaluación en `reports/`.
+
+## Sesión 2026-12-06 17:37 - Juan Pablo (Modelado)
+- Experimentos completados hasta el momento (2/5): `e1_mnv3_ce`, `e2_mnv2_ce`.
+- Mejor modelo actual en validación: `e1_mnv3_ce` (Val F1-macro = 0.0, Test F1-macro = 0.9963).
+- Actualizados reportes, curvas y métricas de evaluación en `reports/`.
