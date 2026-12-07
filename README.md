@@ -57,7 +57,9 @@ Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Benchmark definitivo sobre 8148 imagenes TEST; Tabla 4 y evidencias experimentales disponibles en el repositorio.
 - ✅ Modelos definitivos E1 incorporados en `models/release/`, con `android.pte` idéntico a INT8 E6-Q03.
 - ✅ Validación funcional en Windows: 432 inferencias, 16.416 logits finitos y 19/19 criterios aprobados.
-- 🔜 Publicación de los modelos E1, entrega formal a Juanma, actualización del APK y validación en Android físico.
+- ✅ Modelos E1 publicados en GitHub y verificados mediante un clon independiente (35/35 archivos, sin diferencias SHA-256).
+- ✅ Modelo definitivo `android.pte` (INT8 Q03) entregado a Juanma; recepción confirmada.
+- 🔜 Actualización del APK y validación del modelo definitivo en Android físico (Juanma).
 - 🔜 Despliegue de FP32 E1 para inferencia online; Static Space disponible, pero sin runtime nativo de ExecuTorch.
 
 ## Resultados
@@ -131,6 +133,12 @@ produjeron logits exactamente iguales en las 108 entradas.
 - [Metadatos del modelo](models/release/e1_mnv3_ce_export.json).
 - [Evidencias de validación Windows](reports/validation/E6-Q03/windows/README.md).
 - [Informe funcional consolidado](reports/validation/E6-Q03/windows/consolidated/windows_functional_validation.json).
+
+Los modelos definitivos y las evidencias funcionales se publicaron en el
+[commit 114c4a7](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/commit/114c4a74161f501724f6a848f5c9689fcbf9afbe).
+La verificación independiente desde GitHub confirmó los 35 archivos
+publicados sin diferencias SHA-256. La entrega de `android.pte` a Juanma
+y su recepción están confirmadas.
 
 Estas pruebas no sustituyen el benchmark oficial sobre 8.148 imágenes
 TEST ni constituyen una validación en Android físico. El APK beta

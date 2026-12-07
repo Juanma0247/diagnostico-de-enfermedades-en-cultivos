@@ -12,7 +12,7 @@ Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En cur
 | a) Modelo entrenado con curvas train/valid | Juan Pablo | 🟡 Línea base en CPU: F1 prueba 0,914; falta E1 en GPU |
 | b) Justificación de arquitectura, pérdida y métrica | Juan Pablo | 🟡 Argumentos escritos (informe); faltan números de E2 y E3 |
 | c) Rendimiento en prueba | Juan Pablo | 🟡 Script listo y probado con la línea base |
-| d) Modelo exportado con ExecuTorch | Lee | 🟡 E1 FP32 e INT8 Q03 exportados; benchmark TEST y Tabla 4 publicados. Modelos definitivos incorporados localmente y validados en Windows; commit y entrega formal pendientes |
+| d) Modelo exportado con ExecuTorch | Lee | 🟢 E1 FP32 e INT8 Q03 exportados, validados en Windows y publicados en GitHub; benchmark TEST y Tabla 4 disponibles; 35/35 archivos verificados remotamente; modelo Android entregado y recibido por Juanma |
 | e) Hugging Face Space | Lee | 🔴 Static Space creado: [GL33/diagnostico-cultivos-proyecto](https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto); FP32 E1 seleccionado; inferencia online pendiente por HTTP 402 |
 | f) Repositorio con README | Juanma | 🟢 Estructura y documentación iniciales |
 | g) Presentación | Juanma (todos) | 🟡 Guion en `docs/presentacion/GUION.md`; notebook `notebooks/00_presentacion.ipynb` con todas las etapas (se actualiza con E1) |
@@ -33,7 +33,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
-- **Lee:** exportación definitiva E1 y benchmark TEST completados; benchmark y Tabla 4 publicados. INT8 Q03 incorporado como `android.pte` y validado funcionalmente en Windows (432 inferencias, 19/19 criterios). Pendiente publicar los modelos y evidencias funcionales, formalizar la entrega a Juanma, resolver la inferencia online, validar la demo y preparar la diapositiva del punto 7.
+- **Lee:** exportación definitiva E1, benchmark TEST, validación funcional Windows, publicación y verificación remota completados. LEE-05: modelo `android.pte` INT8 Q03 entregado y recibido por Juanma. Pendiente resolver el despliegue online (LEE-02), validar la demo (LEE-06) y preparar la diapositiva del punto 7 (LEE-07).
 - **Juanma:** probar diagnósticos en el celular con hojas reales; mantener la documentación.
 
 ## Bloqueos
@@ -41,6 +41,8 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 - **Lee (nube):** la creacion del Space Gradio CPU Basic devolvio HTTP 402 por restriccion de suscripcion PRO. El Static Space sigue disponible, pero no ejecuta directamente ExecuTorch. Pendiente resolver la inferencia online con FP32 E1 sin contratar servicios de pago. Afecta al entregable e) y a la demostracion online.
 
 ## Hecho
+
+- 2026-12-08: publicación de modelos definitivos E1 y evidencias funcionales en el commit `114c4a74161f501724f6a848f5c9689fcbf9afbe`; verificación independiente desde GitHub de 35/35 archivos, sin diferencias SHA-256. Entrega y recepción de `android.pte` INT8 Q03 confirmadas. LEE-05 completado; actualización del APK y validación física Android pendientes (Lee).
 
 - 2026-12-08: modelos definitivos E1 incorporados localmente; `android.pte` idéntico a INT8 Q03; validación funcional Windows aprobada (432 inferencias, 16.416 logits, 19/19 criterios); 25 evidencias y metadatos definitivos verificados (Lee).
 
