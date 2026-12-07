@@ -1,0 +1,90 @@
+{
+  "date_utc": "2026-12-08T03:32:12.960371+00:00",
+  "task": "LEE-04.6",
+  "experiment": "E6-Q03",
+  "repository_commit": "44efac60adb1b1848997568539e99bfe81bbd622",
+  "benchmark_script_sha256": "63258ce377465177ebf1381143a20400eee95b1686445f19721079f55e0de2fb",
+  "hardware": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "architecture": "x86_64",
+    "python": "3.13.18",
+    "cpu_logical": 2,
+    "cpu_physical": 1,
+    "ram_gib": 12.671405792236328,
+    "ram_available_gib": 10.3658447265625,
+    "torch_threads": 2,
+    "cuda_available": false
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "executorch": "1.5.1+cpu",
+    "torchao": "0.18.0+cpu",
+    "numpy": "2.4.6",
+    "pillow": "11.3.0",
+    "scikit-learn": "1.9.1",
+    "psutil": "5.9.5"
+  },
+  "models": {
+    "pytorch": {
+      "path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/checkpoints/e1_mnv3_ce/best.pt",
+      "sha256": "486b93c0b2b7aa4f146e33c02f00dcf24879c62b808c4b3e6c76e35091147e56",
+      "bytes": 17204107,
+      "size_mib": 16.40711498260498
+    },
+    "fp32": {
+      "path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/e1_mnv3_ce_fp32.pte",
+      "sha256": "f7a63cfb1a6093f3e4b5333d8feacee56772f77802fbf5ce61c2fcd9a9d0df90",
+      "bytes": 17019928,
+      "size_mib": 16.231468200683594
+    },
+    "int8_selected": {
+      "path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/quantization/E6-Q03/e1_mnv3_ce_int8.pte",
+      "sha256": "03af31a1ef902658e0e6c09636f0a4b18dc234dca63becff1dd87587934e5713",
+      "bytes": 4554520,
+      "size_mib": 4.343528747558594
+    }
+  },
+  "test": {
+    "images": 8148,
+    "classes": 38,
+    "manifest_sha256": "4c9bafce6d778cc64ca8951b4be142a37a605a9fdb5360c2be1f99bb51ad2b38",
+    "missing_files": 0,
+    "duplicate_paths": 0,
+    "path_overlap": 0,
+    "group_overlap": 0
+  },
+  "protocol": {
+    "device": "cpu",
+    "warmup": 10,
+    "runs": 200,
+    "agreement": 0,
+    "torch_threads": 2
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "src.benchmark",
+    "--checkpoint",
+    "/content/drive/MyDrive/diagnostico-cultivos-LEE/checkpoints/e1_mnv3_ce/best.pt",
+    "--pte",
+    "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/e1_mnv3_ce_fp32.pte",
+    "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/quantization/E6-Q03/e1_mnv3_ce_int8.pte",
+    "--agreement",
+    "0",
+    "--warmup",
+    "10",
+    "--runs",
+    "200",
+    "--out",
+    "/content/drive/MyDrive/diagnostico-cultivos-LEE/benchmarks/official/E6-Q03/benchmark.json"
+  ],
+  "environment": {
+    "PDX_DATA_DIR": "/content/pdx_data",
+    "BENCH_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "PYTHONUNBUFFERED": "1"
+  },
+  "status": "READY_FOR_OFFICIAL_BENCHMARK"
+}

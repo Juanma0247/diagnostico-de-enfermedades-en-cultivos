@@ -1,0 +1,32 @@
+{
+  "Tamano_MiB": {
+    "valor": 4.343528747558594,
+    "limite": 5,
+    "cumple": true
+  },
+  "Memoria_MiB": {
+    "valor": 10.6796875,
+    "limite": 15,
+    "cumple": true
+  },
+  "Latencia_ms": {
+    "valor": 8.557797545013273,
+    "limite": 20,
+    "cumple": true
+  },
+  "Perdida_exactitud_pp": {
+    "valor": 0.39273441335296866,
+    "limite": 1,
+    "cumple": true
+  },
+  "Perdida_F1_pp": {
+    "valor": 0.39046289725700456,
+    "limite": 1,
+    "cumple": true
+  },
+  "Concordancia_top1_pct": {
+    "valor": 99.47226313205695,
+    "limite": 99,
+    "cumple": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "pytorch": {
+    "file_mb": 16.40711498260498,
+    "latency_ms_mean": 22.81523377499525,
+    "latency_ms_std": 5.567181163327318,
+    "peak_memory_mb": 56.05078125,
+    "accuracy": 0.9977908689248896,
+    "f1_macro": 0.9963432293938108,
+    "macro_avg_accuracy": 0.9964329584728503,
+    "top3_accuracy": 1.0,
+    "agreement_with_pytorch": 1.0,
+    "max_abs_prob_diff": 0.0
+  },
+  "e1_mnv3_ce_fp32": {
+    "file_mb": 16.231468200683594,
+    "latency_ms_mean": 12.204278969984443,
+    "latency_ms_std": 3.111827953116062,
+    "peak_memory_mb": 33.52734375,
+    "accuracy": 0.9977908689248896,
+    "f1_macro": 0.9963432293938108,
+    "macro_avg_accuracy": 0.9964329584728503,
+    "top3_accuracy": 1.0,
+    "agreement_with_pytorch": 1.0,
+    "max_abs_prob_diff": 4.231929779052734e-06
+  },
+  "e1_mnv3_ce_int8": {
+    "file_mb": 4.343528747558594,
+    "latency_ms_mean": 8.557797545013273,
+    "latency_ms_std": 0.7922678917225379,
+    "peak_memory_mb": 10.6796875,
+    "accuracy": 0.9938635247913599,
+    "f1_macro": 0.9924386004212408,
+    "macro_avg_accuracy": 0.9927718619248744,
+    "top3_accuracy": 0.9998772704958272,
+    "agreement_with_pytorch": 0.9947226313205695,
+    "max_abs_prob_diff": 0.9037026762962341
+  },
+  "_agreement_images": 8148,
+  "_machine": {
+    "platform": "linux",
+    "torch": "2.14.1+cpu",
+    "threads": 2,
+    "processor": ""
+  }
+}

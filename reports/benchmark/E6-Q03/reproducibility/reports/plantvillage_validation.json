@@ -1,0 +1,33 @@
+{
+  "fecha": "2026-12-07T17:10:01.909499+00:00",
+  "origen": "https://github.com/spMohanty/PlantVillage-Dataset.git",
+  "commit_dataset": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+  "variante": "raw/color",
+  "total_imagenes": 54305,
+  "total_clases": 38,
+  "bytes_imagenes": 850785369,
+  "particiones": {
+    "train": 38010,
+    "valid": 8147,
+    "test": 8148
+  },
+  "rutas_faltantes": 0,
+  "grupos_compartidos": 0,
+  "respaldo": {
+    "archivo": "/content/drive/MyDrive/diagnostico-cultivos-LEE/data/plantvillage_rgb.tar.gz",
+    "bytes": 822720357,
+    "sha256": "106d92ba2ef941f711dea6b09ae20378b766bb3e89b7a56ff31a81bc840590ab"
+  },
+  "calibracion_oficial": {
+    "split": "train",
+    "imagenes": 256,
+    "random_state": 0,
+    "clases_presentes": 34,
+    "clases_ausentes": [
+      1,
+      2,
+      23,
+      36
+    ]
+  }
+}

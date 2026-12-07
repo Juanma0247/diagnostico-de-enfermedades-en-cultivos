@@ -17,12 +17,13 @@ Proyecto final de Procesamiento Digital de Imágenes, Universidad Nacional de Co
 | --- | --- |
 | Propuesta y avance (PDF) | [docs/informe/proyecto.pdf](docs/informe/proyecto.pdf) |
 | Espacio de trabajo en Hugging Face | [GL33/diagnostico-cultivos-proyecto](https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto) (Static Space) |
-| Demo de inferencia online | _pendiente (Lee)_ |
+| Demo de inferencia online | _Pendiente: FP32 E1 seleccionado; creacion de Space Gradio bloqueada por HTTP 402 (Lee)_ |
 | Conjunto de prueba en Hugging Face | [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) |
 | App Android beta (APK) | [Descargar `diagnostico-cultivos.apk`](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/latest/download/diagnostico-cultivos.apk) (v0.1.0-beta, línea base) · [Página con QR y pasos de instalación](https://juanma.cc/projects/built/diagnostico-cultivos) |
 | Guía de trabajo por integrante | [GUIA.md](GUIA.md) |
 | Estado y pendientes | [docs/ESTADO.md](docs/ESTADO.md) |
 | Resultados de experimentos | [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) |
+| Benchmark definitivo E1 | [Tabla 4](reports/benchmark/E6-Q03/tables/tabla_4_eficiencia.md) - [Resultados JSON](reports/benchmark/e1_mnv3_ce.json) |
 | Proyección del producto | [ROADMAP.md](ROADMAP.md) |
 
 ## El problema
@@ -42,7 +43,7 @@ Las plagas y enfermedades causan pérdidas de entre 17 y 30 % en cultivos básic
 
 ## Estado actual
 
-Actualizado el 2026-12-03. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
+Actualizado el 2026-12-07. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 
 - ✅ Pipeline completo en `src/`: descarga, particiones, entrenamiento, evaluación, exportación a ExecuTorch, benchmark, segmentación clásica, PlantDoc.
 - ✅ Particiones fijas en `splits/` y 38 clases en español con recomendaciones en `labels/classes.json`.
@@ -51,7 +52,11 @@ Actualizado el 2026-12-03. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ App Android probada en un Samsung S23 Ultra (diagnóstico en unos 100 ms en el teléfono) y publicada como [Release 0.1.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.1.0-beta).
 - ✅ Entornos Windows y Google Colab validados con ExecuTorch 1.5.1.
 - ✅ Static Space público creado como espacio de trabajo en Hugging Face.
-- 🔜 Experimentos E1 a E3 en GPU (Colab), modelo final, benchmark, solución de inferencia online y actualizar la app con el modelo final.
+- ✅ Modelo final E1 exportado a ExecuTorch FP32 e INT8.
+- ✅ Comparacion Q02/Q03 sobre 8147 imagenes VALID y seleccion de INT8 Q03 con calibracion balanceada de 512 imagenes de TRAIN.
+- ✅ Benchmark definitivo sobre 8148 imagenes TEST; Tabla 4 y evidencias experimentales disponibles en el repositorio.
+- 🔜 Publicacion de los modelos E1, entrega de INT8 Q03 para Android, actualizacion del APK y validacion en dispositivo real.
+- 🔜 Despliegue de FP32 E1 para inferencia online; Static Space disponible, pero sin runtime nativo de ExecuTorch.
 
 ## Resultados
 
@@ -62,7 +67,7 @@ Se llenan a medida que terminan los experimentos ([docs/EXPERIMENTOS.md](docs/EX
 | Línea base (MobileNetV3, solo cabeza, 1 época en CPU) | 0,918 | 0,914 | 0,937 | 0,993 |
 | E1: MobileNetV3 + CE smoothing | | | | |
 
-**ExecuTorch frente a PyTorch** (misma CPU, 1 imagen por llamada, 200 inferencias):
+**ExecuTorch frente a PyTorch - linea base (referencia historica)** (misma CPU, 1 imagen por llamada, 200 inferencias):
 
 | Métrica | PyTorch | ExecuTorch FP32 | ExecuTorch INT8 |
 | --- | --- | --- | --- |
@@ -71,7 +76,37 @@ Se llenan a medida que terminan los experimentos ([docs/EXPERIMENTOS.md](docs/EX
 | Latencia media (ms) | 53,7 ± 17,9 | 20,0 ± 5,3 | 14,0 ± 3,2 |
 | F1-macro (1.000 imágenes de prueba) | 0,912 | 0,912 | 0,850 |
 
-Línea base medida en un portátil con Windows (CPU). Se repetirá con el modelo final.
+Linea base medida en un portatil con Windows (CPU). Se conserva como referencia historica; no es una comparacion directa con el benchmark E1 realizado en Colab.
+
+### Benchmark definitivo E1 - ExecuTorch (2026-12-07)
+
+MobileNetV3-Large con CE label smoothing, exportado mediante ExecuTorch 1.5.1 y XNNPACK. Evaluacion completa sobre las 8148 imagenes de TEST de PlantVillage.
+
+| Metrica | PyTorch E1 | ExecuTorch FP32 | ExecuTorch INT8 Q03 |
+| --- | ---: | ---: | ---: |
+| Tamano (MiB) | 16,41 | 16,23 | 4,34 |
+| Memoria RSS incremental (MiB) | 56,05 | 33,53 | 10,68 |
+| Latencia media (ms) | 22,82 | 12,20 | 8,56 |
+| Desviacion estandar (ms) | 5,57 | 3,11 | 0,79 |
+| F1-macro TEST | 0,996343 | 0,996343 | 0,992439 |
+| Exactitud TEST (%) | 99,7791 | 99,7791 | 99,3864 |
+| Concordancia Top-1 con PyTorch (%) | 100 | 100 | 99,4723 |
+
+**Resultados principales:**
+
+- FP32 conserva el F1-macro y el 100 % de las predicciones Top-1 de PyTorch.
+- INT8 Q03 reduce el tamano un 73,53 %, la memoria incremental un 80,95 % y la latencia un 62,49 % respecto a PyTorch E1.
+- INT8 Q03 es 2,67 veces mas rapido que PyTorch E1, con una perdida de F1-macro de 0,3905 puntos porcentuales.
+- La calibracion balanceada Q03 (512 imagenes, 38 clases) mejora el F1-macro de VALID de 0,989625 a 0,992849 respecto a Q02 (256 imagenes aleatorias).
+- Q03 cumple los seis criterios experimentales propuestos y se selecciona para integracion Android. FP32 se selecciona para la futura demo web.
+
+![Benchmark definitivo E1](reports/benchmark/E6-Q03/figures/fig_01_eficiencia.png)
+
+**Protocolo:** Google Colab CPU x86_64, PyTorch 2.14.1+cpu, ExecuTorch 1.5.1, 10 calentamientos y 200 inferencias por variante, batch 1. La latencia corresponde a inferencia, no al procesamiento completo de una fotografia. Los hilos efectivos de XNNPACK no se verificaron.
+
+**Limitaciones:** la memoria es RSS incremental, no consumo total del proceso. Estos resultados no corresponden a mediciones en Android ni demuestran rendimiento en condiciones reales de campo. El APK publicado sigue utilizando la linea base.
+
+**Evidencias:** [Tabla 4](reports/benchmark/E6-Q03/tables/tabla_4_eficiencia.md), [benchmark JSON](reports/benchmark/e1_mnv3_ce.json), [informe definitivo](reports/benchmark/E6-Q03/benchmark/analysis/final_benchmark_report.json) y [registro experimental](docs/EXPERIMENTOS.md).
 
 ## Cómo reproducir
 
@@ -84,12 +119,18 @@ pip install -r requirements-export.txt --extra-index-url https://download.pytorc
 python -m src.download_data                              # PlantVillage (~1 GB)
 python -m src.train --name e1_mnv3_ce                    # entrenamiento (GPU recomendada)
 python -m src.evaluate --checkpoint models/checkpoints/e1_mnv3_ce/best.pt
-python -m src.export_executorch --checkpoint models/checkpoints/e1_mnv3_ce/best.pt --int8
+python -m src.export_executorch --checkpoint models/checkpoints/e1_mnv3_ce/best.pt --int8 --calibration 256
 python -m src.benchmark --checkpoint models/release/e1_mnv3_ce.pt \
   --pte models/release/e1_mnv3_ce_fp32.pte models/release/e1_mnv3_ce_int8.pte --agreement 0
 ```
 
 Para entrenar en Google Colab con GPU: [notebooks/02_entrenamiento.ipynb](notebooks/02_entrenamiento.ipynb). Las particiones ya vienen en `splits/`; no hace falta regenerarlas.
+
+**Reproduccion de INT8 Q03:** el comando de exportacion anterior utiliza el muestreo aleatorio original de 256 imagenes (Q02), no la calibracion balanceada seleccionada.
+
+Para reproducir Q03 se debe utilizar el checkpoint E1 original, las particiones fijas, el [manifiesto de calibracion](reports/benchmark/E6-Q03/calibration/E6-Q03_calibration_512_stratified.csv) y el [exportador estratificado](reports/benchmark/E6-Q03/reproducibility/scripts/export_int8_stratified.py). El procedimiento completo y los hashes SHA-256 estan en [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
+
+Los comandos de uso de la linea base se mantienen operativos hasta publicar los modelos E1 definitivos en models/release/.
 
 Para ver todo el proyecto etapa por etapa (datos, preprocesamiento, modelo, entrenamiento, prueba, tecnologías, exportación y benchmark) sin ejecutar nada: [notebooks/00_presentacion.ipynb](notebooks/00_presentacion.ipynb). Para regenerarlo con otro experimento, cambia `EXPERIMENT` en su primera celda de código y ejecútalo con el entorno de `requirements-export.txt`.
 

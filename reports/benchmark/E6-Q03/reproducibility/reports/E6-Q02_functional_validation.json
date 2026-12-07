@@ -1,0 +1,40 @@
+{
+  "fecha": "2026-12-07T17:17:49.613386+00:00",
+  "experimento": "E6-Q02",
+  "tipo": "validacion_sintetica",
+  "seed": 42,
+  "threads": 2,
+  "samples": 100,
+  "results": {
+    "PyTorch_vs_FP32": {
+      "samples": 100,
+      "logits_compared": 3800,
+      "top1_agreement": 1.0,
+      "top3_ordered_agreement": 1.0,
+      "top3_set_agreement": 1.0,
+      "mean_absolute_error": 9.597215466783382e-07,
+      "max_absolute_error": 6.4373016357421875e-06,
+      "rmse": 1.2396377542245318e-06
+    },
+    "PyTorch_vs_INT8": {
+      "samples": 100,
+      "logits_compared": 3800,
+      "top1_agreement": 0.98,
+      "top3_ordered_agreement": 0.08,
+      "top3_set_agreement": 0.41,
+      "mean_absolute_error": 0.3684900104999542,
+      "max_absolute_error": 1.2315325736999512,
+      "rmse": 0.4470953941345215
+    },
+    "FP32_vs_INT8": {
+      "samples": 100,
+      "logits_compared": 3800,
+      "top1_agreement": 0.98,
+      "top3_ordered_agreement": 0.08,
+      "top3_set_agreement": 0.41,
+      "mean_absolute_error": 0.36848974227905273,
+      "max_absolute_error": 1.2315309047698975,
+      "rmse": 0.44709512591362
+    }
+  }
+}

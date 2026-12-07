@@ -2,6 +2,25 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-07 · Lee · Seleccion de modelos E1 y E6-Q03
+- Decision: utilizar el checkpoint final `e1_mnv3_ce` (MobileNetV3-Large) como referencia para la exportacion con ExecuTorch.
+- Android: seleccionar INT8 E6-Q03 como modelo candidato para `models/release/android.pte`.
+- Web: seleccionar la variante FP32 para la futura demostracion online.
+- Calibracion: 512 imagenes de TRAIN, balanceadas entre las 38 clases, con semilla 42 y manifiesto fijo.
+- Por que: Q03 mejora el F1 macro de VALID de 0,989625 a 0,992849 respecto a Q02 y reduce los errores de 65 a 43, manteniendo el mismo tamano.
+- Benchmark TEST: 8148 imagenes. INT8 obtiene F1 macro de 0,992439, exactitud de 99,3864 % y concordancia Top-1 de 99,4723 % con PyTorch.
+- Eficiencia: 4,34 MiB de archivo, 10,68 MiB de memoria incremental y 8,56 ms de latencia media en Colab CPU.
+- Ganancias frente a PyTorch: 73,53 % menos tamano, 80,95 % menos memoria incremental y 62,49 % menos latencia.
+- Calidad: perdida de F1 macro de 0,3905 puntos porcentuales. FP32 conserva el F1 y las predicciones Top-1 de PyTorch.
+- Criterios: Q03 cumple los seis criterios experimentales propuestos. Q04 (1024 imagenes) no se ejecuta.
+- Contratos: se mantienen ExecuTorch 1.5.1, XNNPACK, particiones originales, 38 clases, preprocesamiento y salida en logits.
+- Reproducibilidad: conservar el manifiesto de calibracion y el exportador estratificado. El muestreo aleatorio original de 512 imagenes no reproduce Q03.
+- Evidencias: `reports/benchmark/E6-Q03/` y `reports/benchmark/e1_mnv3_ce.json`.
+- Limitaciones: benchmark en CPU x86_64, no en Android. La memoria es RSS incremental. La validacion en dispositivos reales sigue pendiente.
+- Estado: modelos seleccionados experimentalmente; entrega, integracion Android y despliegue online pendientes.
+- Nube: se mantiene la decision anterior sobre Hugging Face. El Static Space no constituye una demo de inferencia funcional.
+- Afecta: Lee (exportacion y nube), Juanma (integracion Android, APK y presentacion) y Juan Pablo (checkpoint de referencia).
+
 ### 2026-12-03 · Lee · Espacio de trabajo en Hugging Face
 - Decisión: utilizar inicialmente el Static Space público `GL33/diagnostico-cultivos-proyecto` como espacio de trabajo y alojamiento de contenido estático del proyecto.
 - Ubicación: https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto

@@ -1,0 +1,42 @@
+,precision,recall,f1-score,support
+Apple___Apple_scab,1.0,1.0,1.0,95.0
+Apple___Black_rot,1.0,1.0,1.0,93.0
+Apple___Cedar_apple_rust,1.0,1.0,1.0,42.0
+Apple___healthy,1.0,1.0,1.0,248.0
+Blueberry___healthy,0.995575221238938,1.0,0.9977827050997783,225.0
+Cherry_(including_sour)___Powdery_mildew,1.0,1.0,1.0,159.0
+Cherry_(including_sour)___healthy,1.0,0.9765625,0.9881422924901185,128.0
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.9375,1.0,0.967741935483871,75.0
+Corn_(maize)___Common_rust_,1.0,0.994413407821229,0.9971988795518207,179.0
+Corn_(maize)___Northern_Leaf_Blight,0.993006993006993,0.9659863945578231,0.9793103448275862,147.0
+Corn_(maize)___healthy,0.9942857142857143,1.0,0.997134670487106,174.0
+Grape___Black_rot,1.0,1.0,1.0,177.0
+Grape___Esca_(Black_Measles),1.0,1.0,1.0,208.0
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot),1.0,1.0,1.0,161.0
+Grape___healthy,1.0,1.0,1.0,64.0
+Orange___Haunglongbing_(Citrus_greening),1.0,0.9987878787878788,0.9993935718617344,825.0
+Peach___Bacterial_spot,1.0,1.0,1.0,345.0
+Peach___healthy,1.0,1.0,1.0,54.0
+"Pepper,_bell___Bacterial_spot",1.0,1.0,1.0,150.0
+"Pepper,_bell___healthy",1.0,1.0,1.0,222.0
+Potato___Early_blight,1.0,1.0,1.0,150.0
+Potato___Late_blight,1.0,0.9933333333333333,0.9966555183946488,150.0
+Potato___healthy,0.9583333333333334,1.0,0.9787234042553191,23.0
+Raspberry___healthy,1.0,1.0,1.0,54.0
+Soybean___healthy,0.9986910994764397,0.9986910994764397,0.9986910994764397,764.0
+Squash___Powdery_mildew,1.0,1.0,1.0,276.0
+Strawberry___Leaf_scorch,0.9940119760479041,1.0,0.996996996996997,166.0
+Strawberry___healthy,1.0,1.0,1.0,69.0
+Tomato___Bacterial_spot,0.99375,0.9968652037617555,0.9953051643192489,319.0
+Tomato___Early_blight,1.0,0.9866666666666667,0.9932885906040269,150.0
+Tomato___Late_blight,0.9965034965034965,0.9965034965034965,0.9965034965034965,286.0
+Tomato___Leaf_Mold,1.0,1.0,1.0,143.0
+Tomato___Septoria_leaf_spot,1.0,1.0,1.0,265.0
+Tomato___Spider_mites Two-spotted_spider_mite,0.9959839357429718,0.9880478087649402,0.992,251.0
+Tomato___Target_Spot,0.9768518518518519,0.9952830188679245,0.985981308411215,212.0
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,1.0,1.0,1.0,804.0
+Tomato___Tomato_mosaic_virus,1.0,1.0,1.0,55.0
+Tomato___healthy,1.0,1.0,1.0,239.0
+accuracy,0.9975451086289432,0.9975451086289432,0.9975451086289432,0.9975451086289432
+macro avg,0.995644568986517,0.9971352844353023,0.996338157335879,8147.0
+weighted avg,0.9975982732528783,0.9975451086289432,0.9975510565579707,8147.0

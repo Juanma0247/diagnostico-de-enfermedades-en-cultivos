@@ -1,0 +1,171 @@
+{
+  "experiment": "E6-Q03",
+  "validation_type": "synthetic_functional",
+  "seed": 42,
+  "inputs": 100,
+  "classes": 38,
+  "torch_version": "2.14.1+cpu",
+  "torch_threads": 2,
+  "audit": {
+    "PyTorch": {
+      "inputs": 100,
+      "output_shape": [
+        100,
+        38
+      ],
+      "finite": true,
+      "sha256": "486b93c0b2b7aa4f146e33c02f00dcf24879c62b808c4b3e6c76e35091147e56",
+      "first_input_top3": [
+        {
+          "class_id": 10,
+          "class_name": "Corn_(maize)___healthy",
+          "probability": 0.25730234384536743
+        },
+        {
+          "class_id": 23,
+          "class_name": "Raspberry___healthy",
+          "probability": 0.1512921154499054
+        },
+        {
+          "class_id": 25,
+          "class_name": "Squash___Powdery_mildew",
+          "probability": 0.062489110976457596
+        }
+      ],
+      "execution_time_s": 6.844585869000184
+    },
+    "FP32": {
+      "inputs": 100,
+      "output_shape": [
+        100,
+        38
+      ],
+      "finite": true,
+      "sha256": "f7a63cfb1a6093f3e4b5333d8feacee56772f77802fbf5ce61c2fcd9a9d0df90",
+      "first_input_top3": [
+        {
+          "class_id": 10,
+          "class_name": "Corn_(maize)___healthy",
+          "probability": 0.2573021352291107
+        },
+        {
+          "class_id": 23,
+          "class_name": "Raspberry___healthy",
+          "probability": 0.15129193663597107
+        },
+        {
+          "class_id": 25,
+          "class_name": "Squash___Powdery_mildew",
+          "probability": 0.06248912960290909
+        }
+      ],
+      "execution_time_s": 1.0577370060000248
+    },
+    "INT8_Q02": {
+      "inputs": 100,
+      "output_shape": [
+        100,
+        38
+      ],
+      "finite": true,
+      "sha256": "71a2742c0eaa3cc9f30d12373c5135bd88955f3b63e5b3af8dadf7f63e81f03f",
+      "first_input_top3": [
+        {
+          "class_id": 25,
+          "class_name": "Squash___Powdery_mildew",
+          "probability": 0.12938916683197021
+        },
+        {
+          "class_id": 10,
+          "class_name": "Corn_(maize)___healthy",
+          "probability": 0.10575403273105621
+        },
+        {
+          "class_id": 36,
+          "class_name": "Tomato___Tomato_mosaic_virus",
+          "probability": 0.06605333089828491
+        }
+      ],
+      "execution_time_s": 0.8775091679999605
+    },
+    "INT8_Q03": {
+      "inputs": 100,
+      "output_shape": [
+        100,
+        38
+      ],
+      "finite": true,
+      "sha256": "03af31a1ef902658e0e6c09636f0a4b18dc234dca63becff1dd87587934e5713",
+      "first_input_top3": [
+        {
+          "class_id": 25,
+          "class_name": "Squash___Powdery_mildew",
+          "probability": 0.15587595105171204
+        },
+        {
+          "class_id": 10,
+          "class_name": "Corn_(maize)___healthy",
+          "probability": 0.10128608345985413
+        },
+        {
+          "class_id": 32,
+          "class_name": "Tomato___Septoria_leaf_spot",
+          "probability": 0.08164603263139725
+        }
+      ],
+      "execution_time_s": 1.1764982969998528
+    }
+  },
+  "comparisons_vs_pytorch": [
+    {
+      "model": "PyTorch",
+      "top1_agreement_pct": 100.0,
+      "top3_order_agreement_pct": 100.0,
+      "top3_set_agreement_pct": 100.0,
+      "logits_mae": 0.0,
+      "logits_rmse": 0.0,
+      "logits_max_error": 0.0,
+      "probabilities_mae": 0.0,
+      "probabilities_max_error": 0.0
+    },
+    {
+      "model": "FP32",
+      "top1_agreement_pct": 100.0,
+      "top3_order_agreement_pct": 100.0,
+      "top3_set_agreement_pct": 100.0,
+      "logits_mae": 9.532474398024773e-07,
+      "logits_rmse": 1.2373155085380981e-06,
+      "logits_max_error": 8.58306884765625e-06,
+      "probabilities_mae": 3.166484499448224e-08,
+      "probabilities_max_error": 1.7285346984863281e-06
+    },
+    {
+      "model": "INT8_Q02",
+      "top1_agreement_pct": 99.0,
+      "top3_order_agreement_pct": 7.000000000000001,
+      "top3_set_agreement_pct": 41.0,
+      "logits_mae": 0.3652972362322831,
+      "logits_rmse": 0.44139402640105374,
+      "logits_max_error": 1.2952349185943604,
+      "probabilities_mae": 0.01227254229481332,
+      "probabilities_max_error": 0.2121976912021637
+    },
+    {
+      "model": "INT8_Q03",
+      "top1_agreement_pct": 96.0,
+      "top3_order_agreement_pct": 0.0,
+      "top3_set_agreement_pct": 1.0,
+      "logits_mae": 0.4064127830886527,
+      "logits_rmse": 0.48190696628994883,
+      "logits_max_error": 1.5875669717788696,
+      "probabilities_mae": 0.013017793973466675,
+      "probabilities_max_error": 0.1965378075838089
+    }
+  ],
+  "q02_vs_q03": {
+    "top1_agreement_pct": 97.0,
+    "different_predictions": 3,
+    "logits_mae": 0.2180052548646927,
+    "probabilities_mae": 0.005221316125243902
+  }
+}

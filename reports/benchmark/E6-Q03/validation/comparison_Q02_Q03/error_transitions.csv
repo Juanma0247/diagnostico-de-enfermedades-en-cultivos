@@ -1,0 +1,4 @@
+,Ambos_correctos,Errores_introducidos,Errores_corregidos,Ambos_incorrectos
+PyTorch_vs_Q02,8080,47,2,18
+PyTorch_vs_Q03,8100,27,4,16
+Q02_vs_Q03,8075,7,29,36

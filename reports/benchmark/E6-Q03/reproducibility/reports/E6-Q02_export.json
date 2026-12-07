@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-12-07T17:16:15.382797+00:00",
+  "experimento": "E6-Q02",
+  "modelo": "e1_mnv3_ce",
+  "arquitectura": "mobilenet_v3_large",
+  "commit_repositorio": "44efac60adb1b1848997568539e99bfe81bbd622",
+  "cuantizacion": {
+    "metodo": "PTQ PT2E",
+    "backend": "XNNPACK",
+    "calibration_images": 256,
+    "calibration_split": "train",
+    "sampling": "random",
+    "random_state": 0,
+    "class_coverage": 34,
+    "missing_classes": [
+      1,
+      2,
+      23,
+      36
+    ]
+  },
+  "exportacion": {
+    "codigo_salida": 0,
+    "duracion_s": 161.21565418699993,
+    "comando": [
+      "/usr/bin/python3",
+      "-m",
+      "src.export_executorch",
+      "--checkpoint",
+      "/content/drive/MyDrive/diagnostico-cultivos-LEE/checkpoints/e1_mnv3_ce/best.pt",
+      "--out-dir",
+      "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/quantization/E6-Q02",
+      "--int8",
+      "--calibration",
+      "256"
+    ],
+    "log": "/content/drive/MyDrive/diagnostico-cultivos-LEE/logs/E6-Q02_export.log"
+  },
+  "tamanos": {
+    "pytorch_bytes": 17204107,
+    "fp32_bytes": 17019928,
+    "int8_bytes": 4554520,
+    "reduccion_vs_pytorch_pct": 73.52655386298167,
+    "reduccion_vs_fp32_pct": 73.24007481112729,
+    "factor_compresion": 3.736931224366124
+  },
+  "hashes": {
+    "checkpoint": "486b93c0b2b7aa4f146e33c02f00dcf24879c62b808c4b3e6c76e35091147e56",
+    "fp32_original": "f7a63cfb1a6093f3e4b5333d8feacee56772f77802fbf5ce61c2fcd9a9d0df90",
+    "int8": "71a2742c0eaa3cc9f30d12373c5135bd88955f3b63e5b3af8dadf7f63e81f03f"
+  },
+  "metadata": {
+    "checkpoint": "/content/drive/MyDrive/diagnostico-cultivos-LEE/checkpoints/e1_mnv3_ce/best.pt",
+    "arch": "mobilenet_v3_large",
+    "input": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "input_range": "RGB float in [0, 1], resize short side to 256 then center crop 224",
+    "output": "logits",
+    "files": {
+      "fp32": "e1_mnv3_ce_fp32.pte",
+      "int8": "e1_mnv3_ce_int8.pte"
+    }
+  },
+  "validacion_funcional_int8": "PENDIENTE",
+  "evaluacion_valid": "PENDIENTE",
+  "evaluacion_test": "PENDIENTE",
+  "benchmark": "PENDIENTE"
+}

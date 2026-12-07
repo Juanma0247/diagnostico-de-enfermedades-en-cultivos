@@ -1,7 +1,7 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-03, Lee.
-**Entrega y sustentación:** viernes 11 de diciembre de 2026 (faltan 9 días).
+**Última actualización:** 2026-12-07, Lee.
+**Entrega y sustentación:** viernes 11 de diciembre de 2026 (faltan 4 días).
 
 Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En curso" al final de la sesión (ver `AGENTS.md`, sección 4). El detalle de cada tarea está en `GUIA.md`.
 
@@ -12,8 +12,8 @@ Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En cur
 | a) Modelo entrenado con curvas train/valid | Juan Pablo | 🟡 Línea base en CPU: F1 prueba 0,914; falta E1 en GPU |
 | b) Justificación de arquitectura, pérdida y métrica | Juan Pablo | 🟡 Argumentos escritos (informe); faltan números de E2 y E3 |
 | c) Rendimiento en prueba | Juan Pablo | 🟡 Script listo y probado con la línea base |
-| d) Modelo exportado con ExecuTorch | Lee | 🟡 Línea base validada en Windows y Colab con ExecuTorch 1.5.1; FP32 2,7x más rápido que PyTorch en benchmark previo; INT8 pierde F1; falta exportación definitiva |
-| e) Hugging Face Space | Lee | 🟡 Static Space creado: [GL33/diagnostico-cultivos-proyecto](https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto); Gradio validado localmente; inferencia online pendiente |
+| d) Modelo exportado con ExecuTorch | Lee | 🟡 E1 FP32 e INT8 Q03 exportados y evaluados sobre 8148 imagenes TEST. Benchmark y Tabla 4 completados; publicacion de modelos pendiente |
+| e) Hugging Face Space | Lee | 🔴 Static Space creado: [GL33/diagnostico-cultivos-proyecto](https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto); FP32 E1 seleccionado; inferencia online pendiente por HTTP 402 |
 | f) Repositorio con README | Juanma | 🟢 Estructura y documentación iniciales |
 | g) Presentación | Juanma (todos) | 🟡 Guion en `docs/presentacion/GUION.md`; notebook `notebooks/00_presentacion.ipynb` con todas las etapas (se actualiza con E1) |
 
@@ -26,21 +26,23 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 | App Android beta sin conexión | Juanma | 🟢 Release 0.1.0-beta con la línea base: APK en GitHub Releases y página de descarga en juanma.cc/projects/built/diagnostico-cultivos; falta actualizarla con E1 |
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
 | E5: PlantDoc | Tomás + Juan Pablo | 🟡 Descargado y mapeo verificado (test: 236 img, 27/38 clases); falta que Juan Pablo evalúe E1 con `--checkpoint` |
-| E6: cuantización INT8 | Lee | 🟡 Línea base validada en Windows y Colab; reducción de tamaño del 73,24 % frente a FP32; pendiente mejorar calibración y evaluar F1 |
+| E6: cuantización INT8 | Lee | 🟢 Q03 seleccionado: calibracion balanceada de 512 imagenes, 38/38 clases; F1 macro TEST 0,992439; 4,34 MiB; 8,56 ms; 6/6 criterios experimentales cumplidos |
 | Dataset de prueba en Hugging Face | Tomás | 🟢 Publicado: [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) (8.148 imágenes) |
 
 ## En curso
 
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
 - **Juan Pablo:** correr E1 en Colab (`notebooks/02_entrenamiento.ipynb`).
-- **Lee:** entornos Windows y Colab validados; cuenta y Static Space de Hugging Face creados. Evaluar alternativa gratuita para inferencia online, mejorar calibración INT8 y preparar exportación definitiva cuando esté disponible E1.
+- **Lee:** exportacion definitiva E1 FP32 e INT8 Q03 y benchmark TEST completados. Evidencias y Tabla 4 incorporadas localmente. Pendiente publicar resultados, entregar android.pte a Juanma, resolver inferencia online, validar la demo y preparar diapositiva del punto 7.
 - **Juanma:** probar diagnósticos en el celular con hojas reales; mantener la documentación.
 
 ## Bloqueos
 
-- **Lee (nube):** la creación de un Space Gradio con CPU Basic devolvió HTTP 402 por restricción de suscripción PRO. El Static Space está disponible como espacio de trabajo, pero no ejecuta directamente ExecuTorch. Pendiente resolver la inferencia online sin contratar servicios de pago. Afecta al entregable e) y a la demostración online.
+- **Lee (nube):** la creacion del Space Gradio CPU Basic devolvio HTTP 402 por restriccion de suscripcion PRO. El Static Space sigue disponible, pero no ejecuta directamente ExecuTorch. Pendiente resolver la inferencia online con FP32 E1 sin contratar servicios de pago. Afecta al entregable e) y a la demostracion online.
 
 ## Hecho
+
+- 2026-12-07: exportacion definitiva E1 FP32 e INT8; comparacion Q02/Q03 sobre 8147 imagenes VALID; seleccion de Q03; benchmark completo sobre 8148 imagenes TEST; Tabla 4 y 59 evidencias verificadas e incorporadas localmente (Lee).
 
 - 2026-12-03: entornos Windows y Google Colab validados, integridad SHA-256 de los modelos comprobada, ejecución de los tres archivos PTE verificada, aplicación Gradio probada localmente y Static Space creado en Hugging Face (Lee).
 - 2026-12-01: repositorio estructurado, PlantVillage descargado, particiones agrupadas por hoja, línea base entrenada y exportada, app Android compilando, documentación e informe LaTeX iniciales (Juanma).

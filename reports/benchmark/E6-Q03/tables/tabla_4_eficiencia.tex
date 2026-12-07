@@ -1,0 +1,13 @@
+\begin{table}
+\caption{Comparación de eficiencia de los modelos sobre PlantVillage TEST.}
+\label{tab:eficiencia_modelos}
+\begin{tabular}{llllll}
+\toprule
+Modelo & Tamano (MiB) & Memoria pico incremental (MiB) & Latencia media (ms) & Desviacion estandar (ms) & F1 macro \\
+\midrule
+PyTorch & 16.41 & 56.05 & 22.82 & 5.57 & 0.996343 \\
+ExecuTorch FP32 & 16.23 & 33.53 & 12.20 & 3.11 & 0.996343 \\
+ExecuTorch INT8 Q03 & 4.34 & 10.68 & 8.56 & 0.79 & 0.992439 \\
+\bottomrule
+\end{tabular}
+\end{table}

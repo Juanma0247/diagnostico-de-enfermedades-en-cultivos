@@ -1,0 +1,18 @@
+[
+  "/usr/bin/python3",
+  "-m",
+  "src.benchmark",
+  "--checkpoint",
+  "/content/drive/MyDrive/diagnostico-cultivos-LEE/checkpoints/e1_mnv3_ce/best.pt",
+  "--pte",
+  "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/e1_mnv3_ce_fp32.pte",
+  "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/quantization/E6-Q03/e1_mnv3_ce_int8.pte",
+  "--agreement",
+  "0",
+  "--warmup",
+  "10",
+  "--runs",
+  "200",
+  "--out",
+  "/content/drive/MyDrive/diagnostico-cultivos-LEE/benchmarks/official/E6-Q03/benchmark.json"
+]

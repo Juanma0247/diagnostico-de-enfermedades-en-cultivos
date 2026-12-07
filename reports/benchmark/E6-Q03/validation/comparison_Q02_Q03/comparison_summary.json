@@ -1,0 +1,74 @@
+{
+  "split": "valid",
+  "images": 8147,
+  "classes": 38,
+  "q02_calibration_images": 256,
+  "q03_calibration_images": 512,
+  "q02_errors": 65,
+  "q03_errors": 43,
+  "net_errors_reduced": 22,
+  "error_reduction_pct": 33.84615384615385,
+  "accuracy_improvement_pp": 0.270038050816257,
+  "f1_improvement_pp": 0.3223843740268406,
+  "class_summary": {
+    "Mejoraron": 15,
+    "Sin_cambios": 21,
+    "Empeoraron": 2,
+    "Mejora_media_F1_pp": 0.32238437402682485,
+    "Peor_delta_F1_Q03_vs_PyTorch_pp": -2.906520863797235
+  },
+  "error_transitions": {
+    "PyTorch_vs_Q02": {
+      "Ambos_correctos": 8080,
+      "Errores_introducidos": 47,
+      "Errores_corregidos": 2,
+      "Ambos_incorrectos": 18
+    },
+    "PyTorch_vs_Q03": {
+      "Ambos_correctos": 8100,
+      "Errores_introducidos": 27,
+      "Errores_corregidos": 4,
+      "Ambos_incorrectos": 16
+    },
+    "Q02_vs_Q03": {
+      "Ambos_correctos": 8075,
+      "Errores_introducidos": 7,
+      "Errores_corregidos": 29,
+      "Ambos_incorrectos": 36
+    }
+  },
+  "mcnemar": {
+    "test": "exact_mcnemar",
+    "Q02_correct_Q03_incorrect": 7,
+    "Q02_incorrect_Q03_correct": 29,
+    "discordant_pairs": 36,
+    "p_value": 0.00031255115754902363,
+    "alpha": 0.05,
+    "significant": true
+  },
+  "acceptance_criteria": {
+    "Tamano_MiB": {
+      "valor": 4.343528747558594,
+      "limite": 5,
+      "cumple": true
+    },
+    "Perdida_exactitud_pp": {
+      "valor": 0.2823125076715338,
+      "limite": 1,
+      "cumple": true
+    },
+    "Perdida_F1_pp": {
+      "valor": 0.3488940085467518,
+      "limite": 1,
+      "cumple": true
+    },
+    "Concordancia_top1_pct": {
+      "valor": 99.59494292377562,
+      "limite": 99,
+      "cumple": true
+    }
+  },
+  "provisional_candidate": "E6-Q03",
+  "final_selection": "PENDIENTE",
+  "test_evaluation": "PENDIENTE"
+}

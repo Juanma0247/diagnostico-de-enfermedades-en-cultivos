@@ -1,0 +1,25 @@
+{
+  "accuracy": 0.9975451086289432,
+  "f1_macro": 0.996338157335879,
+  "macro_avg_accuracy": 0.9971352844353023,
+  "top3_accuracy": 0.9996317662943415,
+  "model": "FP32",
+  "split": "valid",
+  "images": 8147,
+  "correct": 8127,
+  "incorrect": 20,
+  "evaluation_time_s": 123.01323745499985,
+  "signature": {
+    "split": "valid",
+    "images": 8147,
+    "classes": 38,
+    "model_sha256": "f7a63cfb1a6093f3e4b5333d8feacee56772f77802fbf5ce61c2fcd9a9d0df90",
+    "manifest_sha256": "80e579d051ac65004225bd78560a2e45c716ee8c0ba9b611553cc324284192ef",
+    "evaluator_sha256": "9741f42344ee1fe8364f4c3c4d749601b76df471ab20f5660ed031fbe0d11236",
+    "torch": "2.14.1+cpu",
+    "executorch": "1.5.1+cpu",
+    "pillow": "11.3.0",
+    "scikit_learn": "1.9.1",
+    "torch_threads": 2
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "date_utc": "2026-12-08T03:31:02.983378+00:00",
+  "task": "LEE-04.5",
+  "architecture": "mobilenet_v3_large",
+  "training_experiment": "e1_mnv3_ce",
+  "repository_commit": "44efac60adb1b1848997568539e99bfe81bbd622",
+  "selected_quantization": "E6-Q03",
+  "selection_status": "APPROVED_FOR_ANDROID_INTEGRATION",
+  "calibration": {
+    "method": "balanced_stratified",
+    "images": 512,
+    "classes": 38,
+    "source_split": "train",
+    "seed": 42
+  },
+  "deployment_proposal": {
+    "scientific_reference": "pytorch",
+    "huggingface": "fp32",
+    "android": "int8_selected",
+    "backup": "int8_backup"
+  },
+  "models": {
+    "pytorch": {
+      "path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/checkpoints/e1_mnv3_ce/best.pt",
+      "bytes": 17204107,
+      "size_mib": 16.40711498260498,
+      "sha256": "486b93c0b2b7aa4f146e33c02f00dcf24879c62b808c4b3e6c76e35091147e56"
+    },
+    "fp32": {
+      "path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/e1_mnv3_ce_fp32.pte",
+      "bytes": 17019928,
+      "size_mib": 16.231468200683594,
+      "sha256": "f7a63cfb1a6093f3e4b5333d8feacee56772f77802fbf5ce61c2fcd9a9d0df90"
+    },
+    "int8_selected": {
+      "path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/quantization/E6-Q03/e1_mnv3_ce_int8.pte",
+      "bytes": 4554520,
+      "size_mib": 4.343528747558594,
+      "sha256": "03af31a1ef902658e0e6c09636f0a4b18dc234dca63becff1dd87587934e5713"
+    },
+    "int8_backup": {
+      "path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/exports/quantization/E6-Q02/e1_mnv3_ce_int8.pte",
+      "bytes": 4554520,
+      "size_mib": 4.343528747558594,
+      "sha256": "71a2742c0eaa3cc9f30d12373c5135bd88955f3b63e5b3af8dadf7f63e81f03f"
+    }
+  },
+  "validation_metrics": {
+    "pytorch": {
+      "accuracy": 0.9975451086289432,
+      "f1_macro": 0.996338157335879,
+      "macro_avg_accuracy": 0.9971352844353023,
+      "top3_accuracy": 0.9996317662943415,
+      "correct": 8127,
+      "incorrect": 20
+    },
+    "fp32": {
+      "accuracy": 0.9975451086289432,
+      "f1_macro": 0.996338157335879,
+      "macro_avg_accuracy": 0.9971352844353023,
+      "top3_accuracy": 0.9996317662943415,
+      "correct": 8127,
+      "incorrect": 20
+    },
+    "int8_selected": {
+      "accuracy": 0.9947219835522279,
+      "f1_macro": 0.9928492172504115,
+      "macro_avg_accuracy": 0.9938742328244967,
+      "top3_accuracy": 0.9997545108628944,
+      "correct": 8104,
+      "incorrect": 43
+    },
+    "int8_backup": {
+      "accuracy": 0.9920216030440653,
+      "f1_macro": 0.9896253735101431,
+      "macro_avg_accuracy": 0.9910030119820167,
+      "top3_accuracy": 0.9997545108628944,
+      "correct": 8082,
+      "incorrect": 65
+    }
+  },
+  "selection_evidence": {
+    "accuracy_improvement_pp": 0.270038050816257,
+    "f1_improvement_pp": 0.3223843740268406,
+    "net_errors_reduced": 22,
+    "error_reduction_pct": 33.84615384615385,
+    "class_summary": {
+      "Mejoraron": 15,
+      "Sin_cambios": 21,
+      "Empeoraron": 2,
+      "Mejora_media_F1_pp": 0.32238437402682485,
+      "Peor_delta_F1_Q03_vs_PyTorch_pp": -2.906520863797235
+    },
+    "mcnemar": {
+      "test": "exact_mcnemar",
+      "Q02_correct_Q03_incorrect": 7,
+      "Q02_incorrect_Q03_correct": 29,
+      "discordant_pairs": 36,
+      "p_value": 0.00031255115754902363,
+      "alpha": 0.05,
+      "significant": true
+    },
+    "acceptance_criteria": {
+      "Tamano_MiB": {
+        "valor": 4.343528747558594,
+        "limite": 5,
+        "cumple": true
+      },
+      "Perdida_exactitud_pp": {
+        "valor": 0.2823125076715338,
+        "limite": 1,
+        "cumple": true
+      },
+      "Perdida_F1_pp": {
+        "valor": 0.3488940085467518,
+        "limite": 1,
+        "cumple": true
+      },
+      "Concordancia_top1_pct": {
+        "valor": 99.59494292377562,
+        "limite": 99,
+        "cumple": true
+      }
+    }
+  },
+  "optimization_Q04": {
+    "status": "NOT_EXECUTED",
+    "reason": "Q03 improves validation quality without increasing model size and meets proposed acceptance criteria."
+  },
+  "limitations": [
+    "Benchmark measured on x86_64 Colab CPU.",
+    "Peak memory is incremental RSS.",
+    "Latency excludes image preprocessing.",
+    "Effective XNNPACK threads not verified.",
+    "Top-3 agreement on TEST not reported.",
+    "INT8 maximum probability difference is high.",
+    "No independent field-image validation."
+  ],
+  "official_benchmark": {
+    "status": "COMPLETED",
+    "split": "test",
+    "expected_images": 8148,
+    "warmup": 10,
+    "runs": 200,
+    "torch_threads": 2,
+    "results_path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/benchmarks/official/E6-Q03/benchmark.json",
+    "analysis_path": "/content/drive/MyDrive/diagnostico-cultivos-LEE/benchmarks/official/E6-Q03/analysis/final_benchmark_report.json",
+    "criteria_passed": 6,
+    "criteria_total": 6,
+    "approved": true
+  },
+  "android_delivery": "PENDING",
+  "huggingface_deployment": "PENDING"
+}

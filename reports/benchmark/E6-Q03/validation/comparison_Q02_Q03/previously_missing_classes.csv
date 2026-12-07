@@ -1,0 +1,5 @@
+Clase_ID,Clase,Soporte,Precision_PyTorch,Recall_PyTorch,F1_PyTorch,Errores_PyTorch,Precision_FP32,Recall_FP32,F1_FP32,Errores_FP32,Precision_INT8_Q02,Recall_INT8_Q02,F1_INT8_Q02,Errores_INT8_Q02,Precision_INT8_Q03,Recall_INT8_Q03,F1_INT8_Q03,Errores_INT8_Q03,Delta_F1_Q03_vs_Q02_pp,Delta_F1_Q03_vs_PyTorch_pp,Delta_Recall_Q03_vs_Q02_pp,Delta_Errores_Q03_vs_Q02,Ausente_calibracion_Q02
+1,Apple___Black_rot,93,1.0,1.0,1.0,0,1.0,1.0,1.0,0,1.0,1.0,1.0,0,1.0,1.0,1.0,0,0.0,0.0,0.0,0,True
+2,Apple___Cedar_apple_rust,42,1.0,1.0,1.0,0,1.0,1.0,1.0,0,0.9767441860465116,1.0,0.9882352941176471,0,1.0,1.0,1.0,0,1.17647058823529,0.0,0.0,0,True
+23,Raspberry___healthy,54,1.0,1.0,1.0,0,1.0,1.0,1.0,0,1.0,1.0,1.0,0,1.0,1.0,1.0,0,0.0,0.0,0.0,0,True
+36,Tomato___Tomato_mosaic_virus,55,1.0,1.0,1.0,0,1.0,1.0,1.0,0,1.0,0.9636363636363636,0.9814814814814815,2,1.0,0.9818181818181818,0.9908256880733946,1,0.934420659191304,-0.917431192660545,1.8181818181818188,-1,True

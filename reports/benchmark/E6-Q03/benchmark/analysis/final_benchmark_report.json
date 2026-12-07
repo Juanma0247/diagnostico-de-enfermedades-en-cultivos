@@ -1,0 +1,170 @@
+{
+  "date_utc": "2026-12-08T03:45:34.115469+00:00",
+  "task": "LEE-04.6",
+  "experiment": "E6-Q03",
+  "training_experiment": "e1_mnv3_ce",
+  "repository_commit": "44efac60adb1b1848997568539e99bfe81bbd622",
+  "benchmark_sha256": "393807a6b6ec4f2f7e65213c445d6053d08ab9311ba42b495d94204145b02fd2",
+  "split": "test",
+  "images": 8148,
+  "classes": 38,
+  "hardware": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "architecture": "x86_64",
+    "python": "3.13.18",
+    "cpu_logical": 2,
+    "cpu_physical": 1,
+    "ram_gib": 12.671405792236328,
+    "ram_available_gib": 10.3658447265625,
+    "torch_threads": 2,
+    "cuda_available": false
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "executorch": "1.5.1+cpu",
+    "torchao": "0.18.0+cpu",
+    "numpy": "2.4.6",
+    "pillow": "11.3.0",
+    "scikit-learn": "1.9.1",
+    "psutil": "5.9.5"
+  },
+  "protocol": {
+    "device": "cpu",
+    "warmup": 10,
+    "runs": 200,
+    "agreement": 0,
+    "torch_threads": 2
+  },
+  "duration_s": 584.6005725159994,
+  "results": {
+    "PyTorch": {
+      "file_mb": 16.40711498260498,
+      "latency_ms_mean": 22.81523377499525,
+      "latency_ms_std": 5.567181163327318,
+      "peak_memory_mb": 56.05078125,
+      "accuracy": 0.9977908689248896,
+      "f1_macro": 0.9963432293938108,
+      "macro_avg_accuracy": 0.9964329584728503,
+      "top3_accuracy": 1.0,
+      "agreement_with_pytorch": 1.0,
+      "max_abs_prob_diff": 0.0
+    },
+    "FP32": {
+      "file_mb": 16.231468200683594,
+      "latency_ms_mean": 12.204278969984443,
+      "latency_ms_std": 3.111827953116062,
+      "peak_memory_mb": 33.52734375,
+      "accuracy": 0.9977908689248896,
+      "f1_macro": 0.9963432293938108,
+      "macro_avg_accuracy": 0.9964329584728503,
+      "top3_accuracy": 1.0,
+      "agreement_with_pytorch": 1.0,
+      "max_abs_prob_diff": 4.231929779052734e-06
+    },
+    "INT8_Q03": {
+      "file_mb": 4.343528747558594,
+      "latency_ms_mean": 8.557797545013273,
+      "latency_ms_std": 0.7922678917225379,
+      "peak_memory_mb": 10.6796875,
+      "accuracy": 0.9938635247913599,
+      "f1_macro": 0.9924386004212408,
+      "macro_avg_accuracy": 0.9927718619248744,
+      "top3_accuracy": 0.9998772704958272,
+      "agreement_with_pytorch": 0.9947226313205695,
+      "max_abs_prob_diff": 0.9037026762962341
+    }
+  },
+  "efficiency_improvements": [
+    {
+      "Comparacion": "PyTorch -> FP32",
+      "Reduccion_tamano_pct": 1.070552514001455,
+      "Reduccion_memoria_pct": 40.18398494668618,
+      "Reduccion_latencia_pct": 46.508201097812396,
+      "Reduccion_std_pct": 44.104065202429545,
+      "Factor_compresion": 1.0108213736274325,
+      "Speedup": 1.8694454486912087,
+      "Delta_exactitud_pp": 0.0,
+      "Delta_F1_pp": 0.0
+    },
+    {
+      "Comparacion": "PyTorch -> INT8_Q03",
+      "Reduccion_tamano_pct": 73.52655386298167,
+      "Reduccion_memoria_pct": 80.94640741515087,
+      "Reduccion_latencia_pct": 62.49086189775386,
+      "Reduccion_std_pct": 85.76895796132085,
+      "Factor_compresion": 3.777369953365009,
+      "Speedup": 2.666017004373976,
+      "Delta_exactitud_pp": -0.39273441335296866,
+      "Delta_F1_pp": -0.39046289725700456
+    },
+    {
+      "Comparacion": "FP32 -> INT8_Q03",
+      "Reduccion_tamano_pct": 73.24007481112729,
+      "Reduccion_memoria_pct": 68.14633578003028,
+      "Reduccion_latencia_pct": 29.87871249042596,
+      "Reduccion_std_pct": 74.54011263928676,
+      "Factor_compresion": 3.736931224366124,
+      "Speedup": 1.426100454677853,
+      "Delta_exactitud_pp": -0.39273441335296866,
+      "Delta_F1_pp": -0.39046289725700456
+    }
+  ],
+  "fp32_fidelity": {
+    "top1_agreement_pct": 100.0,
+    "accuracy_equal": true,
+    "f1_equal": true,
+    "max_abs_prob_diff": 4.231929779052734e-06
+  },
+  "acceptance_criteria": {
+    "Tamano_MiB": {
+      "valor": 4.343528747558594,
+      "limite": 5,
+      "cumple": true
+    },
+    "Memoria_MiB": {
+      "valor": 10.6796875,
+      "limite": 15,
+      "cumple": true
+    },
+    "Latencia_ms": {
+      "valor": 8.557797545013273,
+      "limite": 20,
+      "cumple": true
+    },
+    "Perdida_exactitud_pp": {
+      "valor": 0.39273441335296866,
+      "limite": 1,
+      "cumple": true
+    },
+    "Perdida_F1_pp": {
+      "valor": 0.39046289725700456,
+      "limite": 1,
+      "cumple": true
+    },
+    "Concordancia_top1_pct": {
+      "valor": 99.47226313205695,
+      "limite": 99,
+      "cumple": true
+    }
+  },
+  "criteria_passed": 6,
+  "criteria_total": 6,
+  "decision": "APPROVED_FOR_ANDROID_INTEGRATION",
+  "deployment": {
+    "android_candidate": "E6-Q03",
+    "web_candidate": "FP32",
+    "android_delivery": "PENDING",
+    "android_device_validation": "PENDING",
+    "huggingface_deployment": "PENDING"
+  },
+  "limitations": [
+    "Benchmark measured on x86_64 Colab CPU.",
+    "Peak memory is incremental RSS.",
+    "Latency excludes image preprocessing.",
+    "Effective XNNPACK threads not verified.",
+    "Top-3 agreement on TEST not reported.",
+    "INT8 maximum probability difference is high.",
+    "No independent field-image validation."
+  ]
+}
