@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.9970544918998527,
+  "f1_macro": 0.9956963192506699,
+  "macro_avg_accuracy": 0.9956289670193813,
+  "top3_accuracy": 1.0,
+  "split": "test",
+  "images": 8148,
+  "checkpoint": "/content/drive/MyDrive/diagnostico-cultivos/checkpoints/e2_resnet18_ce/best.pt",
+  "arch": "resnet18"
+}
