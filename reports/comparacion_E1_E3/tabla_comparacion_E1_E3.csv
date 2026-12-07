@@ -2,3 +2,5 @@ Experimento,Arquitectura,Perdida,Tamano_pt_MB,Val_F1_Macro,Test_F1_Macro,Test_Ex
 e1_mnv3_ce,MobileNetV3-Large,CE + Label Smoothing,16.41,0.0,0.9963,99.78,99.64,100.0
 e2_mnv2_ce,MobileNetV2,CE + Label Smoothing,8.89,0.0,0.0,0.0,0.0,0.0
 e2_resnet18_ce,ResNet-18,CE + Label Smoothing,42.78,0.0,0.9957,99.71,99.56,100.0
+e3_mnv3_wce,MobileNetV3-Large,CE Ponderada,16.41,0.0,0.9935,99.46,99.42,100.0
+e3_mnv3_focal,MobileNetV3-Large,Focal Loss,16.41,0.0,0.9918,99.44,99.09,100.0

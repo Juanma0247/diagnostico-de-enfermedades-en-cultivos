@@ -1,0 +1,27 @@
+{
+  "name": "e3_mnv3_focal",
+  "best_valid_f1_macro": 0.9923256847680128,
+  "epochs": 8,
+  "args": {
+    "name": "e3_mnv3_focal",
+    "arch": "mobilenet_v3_large",
+    "loss": "focal",
+    "smoothing": 0.1,
+    "gamma": 2.0,
+    "epochs_head": 2,
+    "epochs_full": 6,
+    "lr_head": 0.001,
+    "lr_full": 0.0003,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "workers": 2,
+    "patience": 5,
+    "subset": null,
+    "segmented": false,
+    "no_pretrained": false,
+    "resume": false,
+    "device": "auto",
+    "seed": 42,
+    "out_dir": "/content/drive/MyDrive/diagnostico-cultivos/checkpoints"
+  }
+}

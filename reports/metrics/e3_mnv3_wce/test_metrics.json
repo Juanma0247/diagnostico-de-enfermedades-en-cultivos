@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.9945999018163967,
+  "f1_macro": 0.993475953552775,
+  "macro_avg_accuracy": 0.9941851790372521,
+  "top3_accuracy": 1.0,
+  "split": "test",
+  "images": 8148,
+  "checkpoint": "/content/drive/MyDrive/diagnostico-cultivos/checkpoints/e3_mnv3_wce/best.pt",
+  "arch": "mobilenet_v3_large"
+}
