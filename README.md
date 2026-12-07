@@ -43,7 +43,7 @@ Las plagas y enfermedades causan pérdidas de entre 17 y 30 % en cultivos básic
 
 ## Estado actual
 
-Actualizado el 2026-12-07. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
+Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 
 - ✅ Pipeline completo en `src/`: descarga, particiones, entrenamiento, evaluación, exportación a ExecuTorch, benchmark, segmentación clásica, PlantDoc.
 - ✅ Particiones fijas en `splits/` y 38 clases en español con recomendaciones en `labels/classes.json`.
@@ -55,7 +55,9 @@ Actualizado el 2026-12-07. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Modelo final E1 exportado a ExecuTorch FP32 e INT8.
 - ✅ Comparacion Q02/Q03 sobre 8147 imagenes VALID y seleccion de INT8 Q03 con calibracion balanceada de 512 imagenes de TRAIN.
 - ✅ Benchmark definitivo sobre 8148 imagenes TEST; Tabla 4 y evidencias experimentales disponibles en el repositorio.
-- 🔜 Publicacion de los modelos E1, entrega de INT8 Q03 para Android, actualizacion del APK y validacion en dispositivo real.
+- ✅ Modelos definitivos E1 incorporados en `models/release/`, con `android.pte` idéntico a INT8 E6-Q03.
+- ✅ Validación funcional en Windows: 432 inferencias, 16.416 logits finitos y 19/19 criterios aprobados.
+- 🔜 Publicación de los modelos E1, entrega formal a Juanma, actualización del APK y validación en Android físico.
 - 🔜 Despliegue de FP32 E1 para inferencia online; Static Space disponible, pero sin runtime nativo de ExecuTorch.
 
 ## Resultados
@@ -108,6 +110,33 @@ MobileNetV3-Large con CE label smoothing, exportado mediante ExecuTorch 1.5.1 y 
 
 **Evidencias:** [Tabla 4](reports/benchmark/E6-Q03/tables/tabla_4_eficiencia.md), [benchmark JSON](reports/benchmark/e1_mnv3_ce.json), [informe definitivo](reports/benchmark/E6-Q03/benchmark/analysis/final_benchmark_report.json) y [registro experimental](docs/EXPERIMENTOS.md).
 
+### Modelos definitivos E1 y validación funcional (2026-12-08)
+
+| Artefacto | Función | Tamaño (MiB) |
+| --- | --- | ---: |
+| `e1_mnv3_ce.pt` | Referencia PyTorch | 16,41 |
+| `e1_mnv3_ce_fp32.pte` | Modelo seleccionado para la futura demo web | 16,23 |
+| `e1_mnv3_ce_int8.pte` | Modelo optimizado E6-Q03 | 4,34 |
+| `android.pte` | Copia binaria exacta de INT8 Q03 | 4,34 |
+
+Los cuatro artefactos fueron cargados y ejecutados en Windows con
+ExecuTorch 1.5.1 para las variantes PTE. Se evaluaron 100 entradas
+sintéticas y ocho imágenes de ejemplo del repositorio: 432 inferencias
+y 16.416 logits finitos, con 19/19 criterios funcionales aprobados.
+
+PyTorch y FP32 conservaron Top-1 y equivalencia numérica dentro de la
+tolerancia evaluada en las 108 entradas. INT8 Q03 y `android.pte`
+produjeron logits exactamente iguales en las 108 entradas.
+
+- [Metadatos del modelo](models/release/e1_mnv3_ce_export.json).
+- [Evidencias de validación Windows](reports/validation/E6-Q03/windows/README.md).
+- [Informe funcional consolidado](reports/validation/E6-Q03/windows/consolidated/windows_functional_validation.json).
+
+Estas pruebas no sustituyen el benchmark oficial sobre 8.148 imágenes
+TEST ni constituyen una validación en Android físico. El APK beta
+publicado continúa siendo el de la línea base. La inferencia online
+sigue pendiente.
+
 ## Cómo reproducir
 
 ```bash
@@ -130,15 +159,15 @@ Para entrenar en Google Colab con GPU: [notebooks/02_entrenamiento.ipynb](notebo
 
 Para reproducir Q03 se debe utilizar el checkpoint E1 original, las particiones fijas, el [manifiesto de calibracion](reports/benchmark/E6-Q03/calibration/E6-Q03_calibration_512_stratified.csv) y el [exportador estratificado](reports/benchmark/E6-Q03/reproducibility/scripts/export_int8_stratified.py). El procedimiento completo y los hashes SHA-256 estan en [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 
-Los comandos de uso de la linea base se mantienen operativos hasta publicar los modelos E1 definitivos en models/release/.
+Los modelos de la línea base se conservan como referencia histórica. Los artefactos definitivos E1 se encuentran en `models/release/`.
 
 Para ver todo el proyecto etapa por etapa (datos, preprocesamiento, modelo, entrenamiento, prueba, tecnologías, exportación y benchmark) sin ejecutar nada: [notebooks/00_presentacion.ipynb](notebooks/00_presentacion.ipynb). Para regenerarlo con otro experimento, cambia `EXPERIMENT` en su primera celda de código y ejecútalo con el entorno de `requirements-export.txt`.
 
 **Usar el modelo ya entrenado:**
 
 ```bash
-python -m src.predict --model models/release/baseline_mnv3_fp32.pte mi_hoja.jpg
-python space/deploy.py --pte models/release/baseline_mnv3_fp32.pte --prepare-only && python space/app.py
+python -m src.predict --model models/release/e1_mnv3_ce_fp32.pte mi_hoja.jpg
+python space/deploy.py --pte models/release/e1_mnv3_ce_fp32.pte --prepare-only && python space/app.py
 ```
 
 **App Android:** `cd android && ./gradlew installDebug` (Android SDK y JDK 17). La compilación copia `models/release/android.pte` y `labels/classes.json` a la app.

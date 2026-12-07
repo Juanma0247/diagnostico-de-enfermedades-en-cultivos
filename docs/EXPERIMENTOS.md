@@ -298,3 +298,78 @@ la seleccion definitiva y la evaluacion TEST.
 - Las mediciones baseline corresponden a otra maquina.
 - Validacion en dispositivos Android pendiente.
 - Despliegue de inferencia online pendiente.
+
+## Validación funcional de los modelos definitivos E1 en Windows (2026-12-08)
+
+**Responsable:** Lee.
+
+**Checkpoint:** `models/release/e1_mnv3_ce.pt`.
+
+**Variantes:** PyTorch E1, ExecuTorch FP32, INT8 E6-Q03 y `android.pte`.
+
+**Entorno:** Windows x86_64, Python 3.10.11, PyTorch 2.14.1+cpu,
+ExecuTorch 1.5.1. Dos hilos configurados en PyTorch.
+
+### Resultados funcionales
+
+| Indicador | Resultado |
+| --- | ---: |
+| Modelos cargados | 4/4 |
+| Entradas sintéticas | 100 |
+| Imágenes de ejemplo | 8 |
+| Inferencias totales | 432/432 |
+| Logits finitos | 16.416/16.416 |
+| NaN / Inf | 0 / 0 |
+| Criterios funcionales | 19/19 |
+| PyTorch–FP32 Top-1 | 108/108 |
+| PyTorch–FP32 allclose | 108/108 |
+| INT8 Q03–Android PTE igualdad exacta | 108/108 |
+| Error absoluto máximo INT8–Android PTE | 0 |
+
+| Comparación | Sintéticas (100) | Imágenes (8) |
+| --- | ---: | ---: |
+| PyTorch–FP32 Top-1 | 100 % | 100 % |
+| PyTorch–INT8 Q03 Top-1 | 96 % | 100 % |
+| PyTorch–INT8 Q03 Top-3 ordenado | 0 % | 12,5 % |
+| PyTorch–INT8 Q03 conjunto Top-3 | 1 % | 37,5 % |
+| INT8 Q03–Android PTE igualdad exacta | 100 % | 100 % |
+
+Los cuatro modelos acertaron la etiqueta esperada en las ocho imágenes
+de ejemplo. Las etiquetas se obtuvieron de los nombres de archivo.
+Este resultado es descriptivo y no estima la exactitud poblacional.
+
+### Procedimiento y reproducibilidad
+
+Se ejecutaron los scripts de comprobación del entorno, carga de
+modelos, validación sintética y validación con imágenes reales,
+conservados en `reports/validation/E6-Q03/windows/scripts/`.
+
+Los scripts `validate_synthetic.py` y `validate_real_images.py`
+documentan los procedimientos ejecutados. Deben revisarse sus rutas
+y parámetros antes de reproducirlos en otro equipo.
+
+El preprocesamiento de las imágenes utiliza `src.data.eval_transform`.
+La validación sintética utiliza 100 tensores RGB float32 de dimensiones
+1×3×224×224, con semilla 42.
+
+### Integridad y evidencias
+
+- Informe: [windows_functional_validation.json](../reports/validation/E6-Q03/windows/consolidated/windows_functional_validation.json).
+- Evidencias: [validación Windows](../reports/validation/E6-Q03/windows/README.md).
+- Manifiesto: [publication_manifest.csv](../reports/validation/E6-Q03/windows/publication_manifest.csv).
+- Metadatos: [e1_mnv3_ce_export.json](../models/release/e1_mnv3_ce_export.json).
+- SHA-256 común de INT8 Q03 y `android.pte`:
+  `03af31a1ef902658e0e6c09636f0a4b18dc234dca63becff1dd87587934e5713`.
+
+### Limitaciones
+
+- Las entradas sintéticas no miden exactitud diagnóstica.
+- Las ocho imágenes del repositorio no constituyen una evaluación de campo independiente.
+- INT8 modifica el orden de predicciones secundarias.
+- Los tiempos funcionales en Windows se obtuvieron sin calentamiento y en un proceso compartido; no constituyen un benchmark oficial.
+- No se verificó el número efectivo de hilos XNNPACK.
+- La ejecución de `android.pte` ocurrió en Windows, no en Android.
+- La equivalencia del preprocesamiento Android y la validación física siguen pendientes.
+
+El benchmark oficial E1 sobre 8.148 imágenes TEST permanece como
+referencia principal de calidad y eficiencia.

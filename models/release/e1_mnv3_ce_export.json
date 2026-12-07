@@ -1,0 +1,406 @@
+{
+    "checkpoint":  "models/release/e1_mnv3_ce.pt",
+    "arch":  "mobilenet_v3_large",
+    "input":  [
+                  1,
+                  3,
+                  224,
+                  224
+              ],
+    "input_range":  "RGB float in [0, 1], resize short side to 256 then center crop 224",
+    "output":  "logits",
+    "files":  {
+                  "fp32":  "e1_mnv3_ce_fp32.pte",
+                  "int8":  "e1_mnv3_ce_int8.pte"
+              },
+    "schema_version":  1,
+    "experiment":  "e1_mnv3_ce",
+    "metadata_type":  "release_metadata",
+    "generated_at_utc":  "2026-12-07T22:37:03.4949518Z",
+    "runtime":  {
+                    "executorch_version":  "1.5.1",
+                    "backend":  "XNNPACK",
+                    "export_torch_version":  "2.14.1+cpu"
+                },
+    "input_contract":  {
+                           "shape":  [
+                                         1,
+                                         3,
+                                         224,
+                                         224
+                                     ],
+                           "dtype":  "float32",
+                           "color":  "RGB",
+                           "layout":  "NCHW",
+                           "range":  [
+                                         0.0,
+                                         1.0
+                                     ],
+                           "resize_short_side":  256,
+                           "center_crop":  224,
+                           "imagenet_normalization":  "embedded_in_model"
+                       },
+    "output_contract":  {
+                            "shape":  [
+                                          1,
+                                          38
+                                      ],
+                            "type":  "logits",
+                            "class_mapping":  "classes.json",
+                            "softmax":  "external"
+                        },
+    "quantization":  {
+                         "experiment":  "E6-Q03",
+                         "method":  "post_training_quantization",
+                         "precision":  "int8",
+                         "quantizer":  "XNNPACKQuantizer",
+                         "configuration":  "symmetric_per_channel",
+                         "calibration":  {
+                                             "sampling":  "balanced_stratified",
+                                             "split":  "train",
+                                             "images":  512,
+                                             "classes":  38,
+                                             "seed":  42,
+                                             "images_per_class":  {
+                                                                      "0":  13,
+                                                                      "1":  14,
+                                                                      "2":  14,
+                                                                      "3":  13,
+                                                                      "4":  14,
+                                                                      "5":  14,
+                                                                      "6":  13,
+                                                                      "7":  13,
+                                                                      "8":  13,
+                                                                      "9":  13,
+                                                                      "10":  14,
+                                                                      "11":  13,
+                                                                      "12":  13,
+                                                                      "13":  13,
+                                                                      "14":  13,
+                                                                      "15":  14,
+                                                                      "16":  14,
+                                                                      "17":  14,
+                                                                      "18":  14,
+                                                                      "19":  14,
+                                                                      "20":  13,
+                                                                      "21":  13,
+                                                                      "22":  14,
+                                                                      "23":  13,
+                                                                      "24":  14,
+                                                                      "25":  14,
+                                                                      "26":  13,
+                                                                      "27":  13,
+                                                                      "28":  14,
+                                                                      "29":  14,
+                                                                      "30":  13,
+                                                                      "31":  14,
+                                                                      "32":  14,
+                                                                      "33":  13,
+                                                                      "34":  14,
+                                                                      "35":  13,
+                                                                      "36":  13,
+                                                                      "37":  13
+                                                                  },
+                                             "batches":  16,
+                                             "calls":  1,
+                                             "validation_overlap":  0,
+                                             "test_overlap":  0,
+                                             "manifest":  "reports/benchmark/E6-Q03/calibration/E6-Q03_calibration_512_stratified.csv",
+                                             "manifest_sha256":  "32263911c2ef1725730dad22942a00bbcf5a102166399c3a11cd5be74216d5f6"
+                                         },
+                         "fp32_reexport_identical":  true,
+                         "q02_included":  false
+                     },
+    "integrity":  {
+                      "e1_mnv3_ce.pt":  {
+                                            "bytes":  17204107,
+                                            "size_mib":  16.40711498260498,
+                                            "sha256":  "486b93c0b2b7aa4f146e33c02f00dcf24879c62b808c4b3e6c76e35091147e56",
+                                            "role":  "pytorch_reference"
+                                        },
+                      "e1_mnv3_ce_fp32.pte":  {
+                                                  "bytes":  17019928,
+                                                  "size_mib":  16.231468200683594,
+                                                  "sha256":  "f7a63cfb1a6093f3e4b5333d8feacee56772f77802fbf5ce61c2fcd9a9d0df90",
+                                                  "role":  "web_candidate"
+                                              },
+                      "e1_mnv3_ce_int8.pte":  {
+                                                  "bytes":  4554520,
+                                                  "size_mib":  4.3435287475585938,
+                                                  "sha256":  "03af31a1ef902658e0e6c09636f0a4b18dc234dca63becff1dd87587934e5713",
+                                                  "role":  "selected_int8_q03"
+                                              },
+                      "android.pte":  {
+                                          "bytes":  4554520,
+                                          "size_mib":  4.3435287475585938,
+                                          "sha256":  "03af31a1ef902658e0e6c09636f0a4b18dc234dca63becff1dd87587934e5713",
+                                          "role":  "android_integration"
+                                      },
+                      "classes.json":  {
+                                           "bytes":  14569,
+                                           "size_mib":  0.013894081115722656,
+                                           "sha256":  "7dca5bde7c5dbc53d28935e090ba6b252986edbc84affa0ca96d70e2fb5634a1",
+                                           "role":  "class_mapping"
+                                       }
+                  },
+    "benchmark":  {
+                      "status":  "COMPLETED",
+                      "split":  "test",
+                      "images":  8148,
+                      "classes":  38,
+                      "environment":  "Google Colab CPU",
+                      "report":  "reports/benchmark/e1_mnv3_ce.json",
+                      "sha256":  "393807a6b6ec4f2f7e65213c445d6053d08ab9311ba42b495d94204145b02fd2",
+                      "hardware":  {
+                                       "platform":  "Linux-6.6.159+-x86_64-with-glibc2.39",
+                                       "architecture":  "x86_64",
+                                       "python":  "3.13.18",
+                                       "cpu_logical":  2,
+                                       "cpu_physical":  1,
+                                       "ram_gib":  12.671405792236328,
+                                       "ram_available_gib":  10.3658447265625,
+                                       "torch_threads":  2,
+                                       "cuda_available":  false
+                                   },
+                      "versions":  {
+                                       "torch":  "2.14.1+cpu",
+                                       "torchvision":  "0.29.1+cpu",
+                                       "executorch":  "1.5.1+cpu",
+                                       "torchao":  "0.18.0+cpu",
+                                       "numpy":  "2.4.6",
+                                       "pillow":  "11.3.0",
+                                       "scikit-learn":  "1.9.1",
+                                       "psutil":  "5.9.5"
+                                   },
+                      "protocol":  {
+                                       "device":  "cpu",
+                                       "warmup":  10,
+                                       "runs":  200,
+                                       "agreement":  0,
+                                       "torch_threads":  2
+                                   },
+                      "results":  {
+                                      "PyTorch":  {
+                                                      "file_mb":  16.40711498260498,
+                                                      "latency_ms_mean":  22.81523377499525,
+                                                      "latency_ms_std":  5.567181163327318,
+                                                      "peak_memory_mb":  56.05078125,
+                                                      "accuracy":  0.9977908689248896,
+                                                      "f1_macro":  0.9963432293938108,
+                                                      "macro_avg_accuracy":  0.9964329584728503,
+                                                      "top3_accuracy":  1.0,
+                                                      "agreement_with_pytorch":  1.0,
+                                                      "max_abs_prob_diff":  0.0
+                                                  },
+                                      "FP32":  {
+                                                   "file_mb":  16.231468200683594,
+                                                   "latency_ms_mean":  12.204278969984443,
+                                                   "latency_ms_std":  3.111827953116062,
+                                                   "peak_memory_mb":  33.52734375,
+                                                   "accuracy":  0.9977908689248896,
+                                                   "f1_macro":  0.9963432293938108,
+                                                   "macro_avg_accuracy":  0.9964329584728503,
+                                                   "top3_accuracy":  1.0,
+                                                   "agreement_with_pytorch":  1.0,
+                                                   "max_abs_prob_diff":  4.2319297790527344E-06
+                                               },
+                                      "INT8_Q03":  {
+                                                       "file_mb":  4.343528747558594,
+                                                       "latency_ms_mean":  8.557797545013273,
+                                                       "latency_ms_std":  0.7922678917225379,
+                                                       "peak_memory_mb":  10.6796875,
+                                                       "accuracy":  0.9938635247913599,
+                                                       "f1_macro":  0.9924386004212408,
+                                                       "macro_avg_accuracy":  0.9927718619248744,
+                                                       "top3_accuracy":  0.9998772704958272,
+                                                       "agreement_with_pytorch":  0.9947226313205695,
+                                                       "max_abs_prob_diff":  0.9037026762962341
+                                                   }
+                                  },
+                      "efficiency_improvements":  [
+                                                      {
+                                                          "Comparacion":  "PyTorch -\u003e FP32",
+                                                          "Reduccion_tamano_pct":  1.070552514001455,
+                                                          "Reduccion_memoria_pct":  40.18398494668618,
+                                                          "Reduccion_latencia_pct":  46.508201097812396,
+                                                          "Reduccion_std_pct":  44.104065202429545,
+                                                          "Factor_compresion":  1.0108213736274325,
+                                                          "Speedup":  1.8694454486912087,
+                                                          "Delta_exactitud_pp":  0.0,
+                                                          "Delta_F1_pp":  0.0
+                                                      },
+                                                      {
+                                                          "Comparacion":  "PyTorch -\u003e INT8_Q03",
+                                                          "Reduccion_tamano_pct":  73.52655386298167,
+                                                          "Reduccion_memoria_pct":  80.94640741515087,
+                                                          "Reduccion_latencia_pct":  62.49086189775386,
+                                                          "Reduccion_std_pct":  85.76895796132085,
+                                                          "Factor_compresion":  3.777369953365009,
+                                                          "Speedup":  2.666017004373976,
+                                                          "Delta_exactitud_pp":  -0.39273441335296866,
+                                                          "Delta_F1_pp":  -0.39046289725700456
+                                                      },
+                                                      {
+                                                          "Comparacion":  "FP32 -\u003e INT8_Q03",
+                                                          "Reduccion_tamano_pct":  73.24007481112729,
+                                                          "Reduccion_memoria_pct":  68.14633578003028,
+                                                          "Reduccion_latencia_pct":  29.87871249042596,
+                                                          "Reduccion_std_pct":  74.54011263928676,
+                                                          "Factor_compresion":  3.736931224366124,
+                                                          "Speedup":  1.426100454677853,
+                                                          "Delta_exactitud_pp":  -0.39273441335296866,
+                                                          "Delta_F1_pp":  -0.39046289725700456
+                                                      }
+                                                  ],
+                      "fp32_fidelity":  {
+                                            "top1_agreement_pct":  100.0,
+                                            "accuracy_equal":  true,
+                                            "f1_equal":  true,
+                                            "max_abs_prob_diff":  4.2319297790527344E-06
+                                        },
+                      "acceptance_criteria":  {
+                                                  "Tamano_MiB":  {
+                                                                     "valor":  4.343528747558594,
+                                                                     "limite":  5,
+                                                                     "cumple":  true
+                                                                 },
+                                                  "Memoria_MiB":  {
+                                                                      "valor":  10.6796875,
+                                                                      "limite":  15,
+                                                                      "cumple":  true
+                                                                  },
+                                                  "Latencia_ms":  {
+                                                                      "valor":  8.557797545013273,
+                                                                      "limite":  20,
+                                                                      "cumple":  true
+                                                                  },
+                                                  "Perdida_exactitud_pp":  {
+                                                                               "valor":  0.39273441335296866,
+                                                                               "limite":  1,
+                                                                               "cumple":  true
+                                                                           },
+                                                  "Perdida_F1_pp":  {
+                                                                        "valor":  0.39046289725700456,
+                                                                        "limite":  1,
+                                                                        "cumple":  true
+                                                                    },
+                                                  "Concordancia_top1_pct":  {
+                                                                                "valor":  99.47226313205695,
+                                                                                "limite":  99,
+                                                                                "cumple":  true
+                                                                            }
+                                              },
+                      "criteria_passed":  6,
+                      "criteria_total":  6,
+                      "decision":  "APPROVED_FOR_ANDROID_INTEGRATION"
+                  },
+    "deployment":  {
+                       "android":  {
+                                       "file":  "android.pte",
+                                       "precision":  "int8",
+                                       "quantization":  "E6-Q03",
+                                       "identical_to_selected_int8":  true,
+                                       "repository_incorporation":  "COMPLETED_LOCAL",
+                                       "static_compatibility":  "APPROVED",
+                                       "windows_functional_validation":  "APPROVED",
+                                       "android_runtime_validation":  "PENDING",
+                                       "physical_device_validation":  "PENDING",
+                                       "delivery":  "PENDING"
+                                   },
+                       "web":  {
+                                   "file":  "e1_mnv3_ce_fp32.pte",
+                                   "precision":  "fp32",
+                                   "huggingface_deployment":  "PENDING"
+                               }
+                   },
+    "provenance":  {
+                       "training_experiment":  "e1_mnv3_ce",
+                       "checkpoint_sha256":  "486b93c0b2b7aa4f146e33c02f00dcf24879c62b808c4b3e6c76e35091147e56",
+                       "experimental_repository_commit":  "44efac60adb1b1848997568539e99bfe81bbd622",
+                       "benchmark_publication_commit":  "e0a5dac07e01296e967b20fe322ff6e679df159a",
+                       "metadata_base_commit":  "e0a5dac07e01296e967b20fe322ff6e679df159a",
+                       "official_exporter":  "src/export_executorch.py",
+                       "official_exporter_sha256":  "359a8c47d6e29c46926015a65e5b8a19a9b956dcafb018da9e89b3e154d6cc1c",
+                       "stratified_export_adapter":  "reports/benchmark/E6-Q03/reproducibility/scripts/export_int8_stratified.py",
+                       "adapter_sha256":  "f1578632915c785c98781e3b1b3a9cdaa5fda61416ae842cc5e2d6b865e41b15",
+                       "export_report":  "reports/benchmark/E6-Q03/reproducibility/reports/E6-Q03_export.json",
+                       "export_report_sha256":  "6e23d6a790380e62715566d0f8ee2ec468fe8be541fd4d8a7303104218c425a4",
+                       "calibration_report":  "reports/benchmark/E6-Q03/calibration/E6-Q03_calibration_metadata.json",
+                       "calibration_report_sha256":  "84bdade25adca9583ba286c5a0b51229a73e265be77cf6c3b143b4109e8036b2",
+                       "final_benchmark_report":  "reports/benchmark/E6-Q03/benchmark/analysis/final_benchmark_report.json",
+                       "final_benchmark_report_sha256":  "c422609522cdbe152470fb82d104eeeb3f0f64605b59bf835cae54c762b8e539",
+                       "original_export_metadata_sha256":  "cec0c203cb28515667a19f9e495383a6e5d5f7486ee220fa5899cec2a02b40f8",
+                       "delivery_manifest_sha256":  "53cac2da36c47298de0befaeba7f5f1ba1d155fb9d559c31c245e6e0f8002b37"
+                   },
+    "limitations":  [
+                        "Benchmark measured on x86_64 Colab CPU.",
+                        "Peak memory is incremental RSS.",
+                        "Latency excludes image preprocessing.",
+                        "Effective XNNPACK threads not verified.",
+                        "Top-3 agreement on TEST not reported.",
+                        "INT8 maximum probability difference is high.",
+                        "No independent field-image validation."
+                    ],
+    "functional_validation":  {
+                                  "status":  "WINDOWS_FUNCTIONAL_VALIDATION_APPROVED",
+                                  "stage":  "W66.6.5",
+                                  "validated_at":  "2026-12-07T18:00:36.0227604-05:00",
+                                  "metadata_updated_at_utc":  "2026-12-07T23:12:44.8083607Z",
+                                  "environment":  {
+                                                      "platform":  "Windows-10-10.0.26300-SP0",
+                                                      "python":  "3.10.11",
+                                                      "torch":  "2.14.1+cpu",
+                                                      "executorch":  "1.5.1+cpu",
+                                                      "device":  "cpu",
+                                                      "torch_threads":  2,
+                                                      "imports_verified":  10
+                                                  },
+                                  "model_loading":  {
+                                                        "models_loaded":  4,
+                                                        "pte_programs_loaded":  3,
+                                                        "forward_methods_loaded":  3,
+                                                        "parameters":  4250710,
+                                                        "loader_contract_verified":  true
+                                                    },
+                                  "synthetic_inputs":  100,
+                                  "real_images":  8,
+                                  "distinct_inputs":  108,
+                                  "inferences":  432,
+                                  "logits":  16416,
+                                  "nan_count":  0,
+                                  "inf_count":  0,
+                                  "criteria_passed":  19,
+                                  "criteria_total":  19,
+                                  "fp32_top1_matches":  108,
+                                  "fp32_allclose_samples":  108,
+                                  "android_exact_samples":  108,
+                                  "android_max_abs_error":  0,
+                                  "android_identical_to_q03":  true,
+                                  "android_sha256":  "03af31a1ef902658e0e6c09636f0a4b18dc234dca63becff1dd87587934e5713",
+                                  "evidence":  {
+                                                   "directory":  "reports/validation/E6-Q03/windows",
+                                                   "files":  25,
+                                                   "consolidated_report":  "reports/validation/E6-Q03/windows/consolidated/windows_functional_validation.json",
+                                                   "consolidated_report_sha256":  "c9b88ab1445361b4329dfa291aaa859cf4d5c76db1f6f1ff8cf44a4b9d0ecc0d",
+                                                   "publication_manifest":  "reports/validation/E6-Q03/windows/publication_manifest.csv",
+                                                   "publication_manifest_sha256":  "fd678f25ec634b3a666f9ba332088231bbf5832f6a6c8a3439c87a15fe577c91"
+                                               },
+                                  "android_runtime_validation":  "PENDING",
+                                  "physical_device_validation":  "PENDING",
+                                  "android_preprocessing_parity":  "PENDING",
+                                  "formal_delivery":  "PENDING",
+                                  "replaces_official_benchmark":  false,
+                                  "limitations":  [
+                                                      "Synthetic inputs do not measure diagnostic accuracy.",
+                                                      "Real-image evaluation contains only eight repository examples.",
+                                                      "Expected labels were inferred from filenames.",
+                                                      "No independent field-image validation.",
+                                                      "INT8 changes secondary prediction rankings.",
+                                                      "Windows timings have no warmup and use a shared process.",
+                                                      "Effective XNNPACK thread count is not verified.",
+                                                      "Android PTE execution occurred on Windows, not Android.",
+                                                      "Android bitmap preprocessing parity is pending.",
+                                                      "The official Colab benchmark remains the primary efficiency evaluation."
+                                                  ]
+                              }
+}

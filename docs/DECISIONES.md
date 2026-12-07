@@ -2,6 +2,19 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-08 · Lee · Incorporación definitiva de INT8 Q03 para Android
+- Decisión: incorporar E1 PyTorch, FP32 e INT8 Q03 en `models/release/`, conservando los artefactos de la línea base.
+- Android: reemplazar `android.pte` por una copia binaria exacta de `e1_mnv3_ce_int8.pte`.
+- Por qué: Q03 cumple los seis criterios experimentales del benchmark y supera la validación funcional Windows (19/19 criterios).
+- Integridad: INT8 Q03 y `android.pte` tienen el mismo SHA-256 y produjeron logits exactamente iguales en las 108 entradas evaluadas.
+- Contratos: se conservan las 38 clases, ExecuTorch 1.5.1, XNNPACK, entrada RGB float32 1×3×224×224 y salida en logits.
+- Compatibilidad: revisión estática Android aprobada; no se modifica el código Kotlin.
+- Pendientes técnicos: verificar la caché del modelo cuando dos versiones tengan igual tamaño, la equivalencia del preprocesamiento y la ejecución en Android físico.
+- Entrega: incorporación local y validación Windows completadas; publicación y entrega formal a Juanma pendientes.
+- Web: FP32 E1 continúa seleccionado; inferencia online pendiente.
+- Evidencias: `reports/validation/E6-Q03/windows/` y `models/release/e1_mnv3_ce_export.json`.
+- Afecta: Lee (exportación y nube) y Juanma (integración Android y APK).
+
 ### 2026-12-07 · Lee · Seleccion de modelos E1 y E6-Q03
 - Decision: utilizar el checkpoint final `e1_mnv3_ce` (MobileNetV3-Large) como referencia para la exportacion con ExecuTorch.
 - Android: seleccionar INT8 E6-Q03 como modelo candidato para `models/release/android.pte`.

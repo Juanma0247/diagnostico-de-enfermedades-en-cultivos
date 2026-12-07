@@ -1,0 +1,11 @@
+﻿"Paquete","Version","Esperada","Importacion","Coincide"
+"torch","2.14.1+cpu","2.14.1","True","True"
+"torchvision","0.29.2+cpu","0.29.2","True","True"
+"executorch","1.5.1+cpu","1.5.1","True","True"
+"torchao","0.18.0+cpu","0.18.0","True","True"
+"numpy","2.2.6","2.2.6","True","True"
+"pillow","12.3.0","12.3.0","True","True"
+"scikit-learn","1.7.2","1.7.2","True","True"
+"psutil","7.2.2","7.2.2","True","True"
+"pandas","2.3.3",,"True",
+"huggingface_hub","2.5.0",,"True",
