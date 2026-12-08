@@ -301,7 +301,7 @@ La app Android no alcanza a estar lista. & Es valor agregado; el Space cubre la 
 
 \paragraph{Estado al 2 de diciembre de 2026.} Repositorio con el pipeline completo (descarga, particiones, entrenamiento, evaluación, exportación, benchmark, Space y app Android). PlantVillage quedó con 54.305 imágenes, 14 cultivos y 38 clases, con un desbalance de 36 a 1 (152 imágenes de papa sana frente a 5.507 de HLB en naranjo). Una línea base que solo entrena la cabeza de MobileNetV3 durante una época en CPU ya logra F1-macro de 0,914 en prueba (top-3 de 0,993). Exportada con ExecuTorch FP32 da las mismas predicciones que PyTorch, 2,7 veces más rápido y con un tercio menos de memoria pico; la versión INT8 pesa una cuarta parte pero pierde 6 puntos de F1 con la calibración actual. Los resultados de cada experimento se registran en \texttt{docs/EXPERIMENTOS.md} y se trasladan aquí.
 
-\paragraph{Estado al 8 de diciembre de 2026.} E1, E2 y E3 se entrenaron en Colab con GPU (2 épocas de cabeza y 10 de red completa, lotes de 128; E3 con 6 de red completa). El modelo principal E1 alcanza F1-macro de 0,9963 en prueba, con top-3 de 1,000 y solo 18 errores en 8.148 imágenes, muy por encima de la meta de 0,95. ResNet-18 queda a la par (0,9957) pero pesa 2,6 veces más; la entropía cruzada ponderada y la Focal Loss no mejoran a la entropía cruzada con \textit{label smoothing}, porque incluso la clase más pequeña tiene 105 imágenes de entrenamiento. E1 se exportó en FP32, que reproduce exactamente las predicciones de PyTorch, y en INT8 Q03, que pierde 0,39 puntos de F1 a cambio de un archivo 3,8 veces más pequeño y 2,7 veces más rápido (tabla~\ref{tab:benchmark}). La app Android 0.2.0-beta empaqueta el INT8 Q03. Quedan pendientes la medición en el celular, la demo en línea (Hugging Face rechazó el Space de Gradio en CPU gratuita) y los experimentos E4 y E5.
+\paragraph{Estado al 8 de diciembre de 2026.} E1, E2 y E3 se entrenaron en Colab con GPU (2 épocas de cabeza y 10 de red completa, lotes de 128; E3 con 6 de red completa). El modelo principal E1 alcanza F1-macro de 0,9963 en prueba, con top-3 de 1,000 y solo 18 errores en 8.148 imágenes, muy por encima de la meta de 0,95. ResNet-18 queda a la par (0,9957) pero pesa 2,6 veces más, y MobileNetV2, más liviana, baja a 0,9941; la entropía cruzada ponderada y la Focal Loss no mejoran a la entropía cruzada con \textit{label smoothing}, porque incluso la clase más pequeña tiene 105 imágenes de entrenamiento. E1 se exportó en FP32, que reproduce exactamente las predicciones de PyTorch, y en INT8 Q03, que pierde 0,39 puntos de F1 a cambio de un archivo 3,8 veces más pequeño y 2,7 veces más rápido (tabla~\ref{tab:benchmark}). La app Android 0.2.0-beta empaqueta el INT8 Q03. Quedan pendientes la medición en el celular, la demo en línea (Hugging Face rechazó el Space de Gradio en CPU gratuita) y los experimentos E4 y E5.
 
 \begin{table}[h]
 \centering
@@ -312,7 +312,7 @@ La app Android no alcanza a estar lista. & Es valor agregado; el Space cubre la 
 \midrule
 Base & MobileNetV3, solo cabeza, 1 época (CPU) & 0,918 & 0,914 & 0,937 \\
 \textbf{E1} & \textbf{MobileNetV3 + CE smoothing} & \textbf{0,9963} & \textbf{0,9963} & \textbf{0,9978} \\
-E2 & MobileNetV2 + CE smoothing & 0,9950 & \pendiente & \pendiente \\
+E2 & MobileNetV2 + CE smoothing & 0,9950 & 0,9941 & 0,9962 \\
 E2 & ResNet-18 + CE smoothing & 0,9951 & 0,9957 & 0,9971 \\
 E3 & MobileNetV3 + Focal & 0,9923 & 0,9918 & 0,9944 \\
 E3 & MobileNetV3 + CE ponderada & 0,9934 & 0,9935 & 0,9946 \\

@@ -70,7 +70,7 @@ Se llenan a medida que terminan los experimentos ([docs/EXPERIMENTOS.md](docs/EX
 | --- | --- | --- | --- | --- |
 | Línea base (MobileNetV3, solo cabeza, 1 época en CPU) | 0,918 | 0,914 | 0,937 | 0,993 |
 | **E1: MobileNetV3-Large + CE smoothing** | **0,996** | **0,996** | **0,998** | **1,000** |
-| E2: MobileNetV2 + CE smoothing | 0,995 | pendiente | pendiente | pendiente |
+| E2: MobileNetV2 + CE smoothing | 0,995 | 0,994 | 0,996 | 1,000 |
 | E2: ResNet-18 + CE smoothing | 0,995 | 0,996 | 0,997 | 1,000 |
 | E3: MobileNetV3-Large + CE ponderada | 0,993 | 0,994 | 0,995 | 1,000 |
 | E3: MobileNetV3-Large + Focal (γ = 2) | 0,992 | 0,992 | 0,994 | 1,000 |

@@ -24,7 +24,7 @@ Configuración común salvo que se indique: 3 épocas de cabeza (lr 1e-3) + hast
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-01 | Base | Juanma | 1 (1) | 0,9184 | 0,9140 | 0,9367 | 0,9095 | 0,9935 | 67 min (CPU i-series, sin GPU) | `reports/metrics/baseline_mnv3/`, `models/release/baseline_mnv3.pt` |
 | 2026-12-06 | **E1** MobileNetV3-Large + CE smoothing | Juan Pablo | 12 (10) | 0,9963 | **0,9963** | 0,9978 | 0,9964 | 1,0000 | 74 min (Colab GPU) | `reports/metrics/e1_mnv3_ce/`, `models/release/e1_mnv3_ce.pt` |
-| 2026-12-06 | E2 MobileNetV2 + CE smoothing | Juan Pablo | 12 (10) | 0,9950 | pendiente | pendiente | pendiente | pendiente | 76 min (Colab GPU) | `reports/metrics/e2_mnv2_ce/` (sin evaluación en prueba) |
+| 2026-12-06 | E2 MobileNetV2 + CE smoothing | Juan Pablo | 12 (10) | 0,9950 | 0,9941 | 0,9962 | 0,9943 | 1,0000 | 76 min (Colab GPU) | `reports/metrics/e2_mnv2_ce/` (prueba evaluada por Juanma el 2026-12-08, CPU) |
 | 2026-12-07 | E2 ResNet-18 + CE smoothing | Juan Pablo | 12 (12) | 0,9951 | 0,9957 | 0,9971 | 0,9956 | 1,0000 | 73 min (Colab GPU) | `reports/metrics/e2_resnet18_ce/` |
 | 2026-12-07 | E3 MobileNetV3-Large + CE ponderada | Juan Pablo | 8 (7) | 0,9934 | 0,9935 | 0,9946 | 0,9942 | 1,0000 | 48 min (Colab GPU) | `reports/metrics/e3_mnv3_wce/` |
 | 2026-12-07 | E3 MobileNetV3-Large + Focal (γ = 2) | Juan Pablo | 8 (7) | 0,9923 | 0,9918 | 0,9944 | 0,9909 | 1,0000 | 47 min (Colab GPU) | `reports/metrics/e3_mnv3_focal/` |

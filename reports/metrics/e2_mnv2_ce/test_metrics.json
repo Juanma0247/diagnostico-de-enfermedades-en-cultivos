@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.9961953853706431,
+  "f1_macro": 0.9940982212884582,
+  "macro_avg_accuracy": 0.9942833417880356,
+  "top3_accuracy": 1.0,
+  "split": "test",
+  "images": 8148,
+  "checkpoint": "models/checkpoints/e2_mnv2_ce/best.pt",
+  "arch": "mobilenet_v2"
+}

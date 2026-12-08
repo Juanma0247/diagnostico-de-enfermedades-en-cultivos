@@ -10,7 +10,7 @@ Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En cur
 | Entregable | Responsable | Estado |
 | --- | --- | --- |
 | a) Modelo entrenado con curvas train/valid | Juan Pablo | 🟢 E1 (MobileNetV3-Large + CE smoothing) en Colab GPU: F1 valid 0,9963; curvas en `reports/metrics/e1_mnv3_ce/` |
-| b) Justificación de arquitectura, pérdida y métrica | Juan Pablo | 🟢 E2 y E3 terminados (`reports/comparacion_E1_E3/`); E1 gana en arquitectura y pérdida. Falta solo evaluar `e2_mnv2_ce` en prueba |
+| b) Justificación de arquitectura, pérdida y métrica | Juan Pablo | 🟢 E2 y E3 terminados (`reports/comparacion_E1_E3/`); E1 gana en arquitectura y pérdida (MobileNetV2 0,9941 y ResNet-18 0,9957 en prueba) |
 | c) Rendimiento en prueba | Juan Pablo | 🟢 E1: F1-macro 0,9963, exactitud 0,9978, top-3 1,000 (8.148 imágenes, 18 errores) |
 | d) Modelo exportado con ExecuTorch | Lee | 🟢 E1 FP32 e INT8 Q03 exportados, validados en Windows y publicados en GitHub; benchmark TEST y Tabla 4 disponibles; 35/35 archivos verificados remotamente; modelo Android entregado y recibido por Juanma |
 | e) Demostración del modelo | Juanma y Lee | 🟢 En Google Colab: sección 13 de `notebooks/00_presentacion.ipynb` (imagen de prueba al azar, por número, lote de 10 o foto propia, con `android.pte`). El Space de Hugging Face se descartó por el HTTP 402 |
@@ -32,7 +32,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 ## En curso
 
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
-- **Juan Pablo:** E1, E2 y E3 terminados. Pendiente: evaluar `e2_mnv2_ce` en prueba (`python -m src.run_fast src.evaluate --checkpoint <Drive>/e2_mnv2_ce/best.pt`), E4 (`--segmented`) si da el tiempo, y las diapositivas de los puntos 4 a 6. E5 ya se puede correr sin su Drive: `python -m src.plantdoc --checkpoint models/release/e1_mnv3_ce.pt`.
+- **Juan Pablo:** E1, E2 y E3 terminados. Pendiente: E4 (`--segmented`) si da el tiempo, y las diapositivas de los puntos 4 a 6. E5 ya se puede correr sin su Drive: `python -m src.plantdoc --checkpoint models/release/e1_mnv3_ce.pt`.
 - **Lee:** exportación definitiva E1, benchmark TEST, validación funcional Windows, publicación y verificación remota completados. LEE-05: modelo `android.pte` INT8 Q03 entregado y recibido por Juanma. El despliegue online (LEE-02) pasa a la demostración en Colab (sección 13 del notebook 00), ya lista. Pendiente: probarla desde otro computador (LEE-06) y la diapositiva del punto 7 (LEE-07).
 - **Juanma:** instalar la 0.2.0-beta en el S23 Ultra, probar con hojas reales y anotar la latencia en `docs/EXPERIMENTOS.md`; actualizar la página de juanma.cc; integrar las diapositivas.
 

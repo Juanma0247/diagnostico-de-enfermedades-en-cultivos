@@ -147,7 +147,7 @@ python -m src.train --name e1_mnv3_ce --arch mobilenet_v3_large --loss ce_smooth
 ### Tareas
 
 - [x] **E1 (modelo principal):** MobileNetV3-Large + entropía cruzada con label smoothing 0,1.
-- [x] **E2 (arquitectura):** `--arch mobilenet_v2` y `--arch resnet18` con la misma pérdida. Falta correr `src.evaluate` en prueba para `e2_mnv2_ce` (el checkpoint está en el Drive de Juan Pablo).
+- [x] **E2 (arquitectura):** `--arch mobilenet_v2` y `--arch resnet18` con la misma pérdida. `e2_mnv2_ce` evaluado en prueba por Juanma (F1-macro 0,9941).
 - [x] **E3 (pérdida):** MobileNetV3 con `--loss focal` y con `--loss ce_weighted`.
 - [ ] **E4 (fondo, si da el tiempo):** `--segmented` (necesita `python -m src.download_data --segmented`).
 - [ ] **E5 (campo, si da el tiempo):** `python -m src.plantdoc --checkpoint <best.pt>` para E1 y E4.
