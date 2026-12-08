@@ -2,6 +2,12 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-08 · Juanma · App con E1 INT8 Q03 y redimensionado en dos pasos
+- Decisión: la app 0.2.0-beta empaqueta `models/release/android.pte` (E1 INT8 Q03, sin cambios). En `LeafClassifier.kt` (`toChwFloats`) las fotos grandes se reducen primero a la mitad las veces necesarias y luego con bilineal hasta 256 en el lado corto. La caché del modelo en el teléfono se renueva en cada instalación o actualización de la app, no solo cuando cambia el tamaño.
+- Por qué: el bilineal de Android salta píxeles al reducir más de 2 veces, mientras que PIL (`src/data.py`, `space/app.py`) promedia (*antialias*). En una simulación con 380 imágenes de prueba ampliadas a 1024 px, el paso único coincidía con PIL en el 99,47 % de las predicciones y el de dos pasos en el 100 %. La caché por tamaño (pendiente que señaló Lee) habría dejado un modelo viejo si el nuevo pesara lo mismo.
+- Contratos: el preprocesamiento sigue siendo el de la sección 5 (lado corto 256, recorte 224, RGB en [0, 1]); solo se acerca más al de Python. No cambian `space/app.py` ni `src/data.py`.
+- Afecta: Juanma (app). Lee puede cerrar los pendientes de caché y preprocesamiento de su decisión del 2026-12-08.
+
 ### 2026-12-08 · Lee · Entorno independiente y reproducibilidad W67
 - Decide: Lee, dentro del alcance de LEE-02.
 - Decision: conservar un entorno independiente Windows CPU con 83 dependencias bloqueadas mediante hashes.

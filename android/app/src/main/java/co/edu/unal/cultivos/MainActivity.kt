@@ -637,7 +637,7 @@ private fun SettingsScreen(prefs: Prefs, onBack: () -> Unit) {
         InfoRow(R.drawable.ic_offline, "Funciona sin internet", "Todo el análisis se hace sin conexión, ideal en el campo.")
         InfoRow(R.drawable.ic_lock, "Privado", "Las fotos no salen del dispositivo.")
         InfoRow(R.drawable.ic_leaf, "38 diagnósticos", "26 enfermedades y 12 hojas sanas en 14 cultivos (PlantVillage).")
-        InfoRow(R.drawable.ic_chip, "Modelo", "MobileNetV3 ejecutado con ExecuTorch en el teléfono.")
+        InfoRow(R.drawable.ic_chip, "Modelo", "MobileNetV3-Large (E1, INT8, 4,3 MB) ejecutado con ExecuTorch en el teléfono. F1 de 0,992 en 8.148 hojas de prueba.")
         InfoRow(R.drawable.ic_school, "Proyecto académico", "Procesamiento Digital de Imágenes, UNAL Manizales, Grupo 4.")
         InfoRow(R.drawable.ic_info, "Versión", version)
       }

@@ -19,7 +19,7 @@ Proyecto final de Procesamiento Digital de Imágenes, Universidad Nacional de Co
 | Espacio de trabajo en Hugging Face | [GL33/diagnostico-cultivos-proyecto](https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto) (Static Space) |
 | Demo de inferencia online | _Pendiente: FP32 E1 seleccionado; creacion de Space Gradio bloqueada por HTTP 402 (Lee)_ |
 | Conjunto de prueba en Hugging Face | [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) |
-| App Android beta (APK) | [Descargar `diagnostico-cultivos.apk`](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/latest/download/diagnostico-cultivos.apk) (v0.1.0-beta, línea base) · [Página con QR y pasos de instalación](https://juanma.cc/projects/built/diagnostico-cultivos) |
+| App Android beta (APK) | [Descargar `diagnostico-cultivos.apk`](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/latest/download/diagnostico-cultivos.apk) (v0.2.0-beta, modelo E1 INT8 Q03) · [Página con QR y pasos de instalación](https://juanma.cc/projects/built/diagnostico-cultivos) |
 | Guía de trabajo por integrante | [GUIA.md](GUIA.md) |
 | Estado y pendientes | [docs/ESTADO.md](docs/ESTADO.md) |
 | Resultados de experimentos | [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) |
@@ -48,6 +48,7 @@ Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Pipeline completo en `src/`: descarga, particiones, entrenamiento, evaluación, exportación a ExecuTorch, benchmark, segmentación clásica, PlantDoc.
 - ✅ Particiones fijas en `splits/` y 38 clases en español con recomendaciones en `labels/classes.json`.
 - ✅ Línea base (MobileNetV3, solo cabeza, entrenada en CPU) exportada a `.pte` en `models/release/`.
+- ✅ Experimentos E1, E2 y E3 entrenados en Colab con GPU (Juan Pablo): E1, MobileNetV3-Large con CE y *label smoothing*, es el mejor (F1-macro 0,9963 en prueba).
 - ✅ Aplicación Gradio probada en local.
 - ✅ App Android probada en un Samsung S23 Ultra (diagnóstico en unos 100 ms en el teléfono) y publicada como [Release 0.1.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.1.0-beta).
 - ✅ Entornos Windows y Google Colab validados con ExecuTorch 1.5.1.
@@ -59,7 +60,8 @@ Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Validación funcional en Windows: 432 inferencias, 16.416 logits finitos y 19/19 criterios aprobados.
 - ✅ Modelos E1 publicados en GitHub y verificados mediante un clon independiente (35/35 archivos, sin diferencias SHA-256).
 - ✅ Modelo definitivo `android.pte` (INT8 Q03) entregado a Juanma; recepción confirmada.
-- 🔜 Actualización del APK y validación del modelo definitivo en Android físico (Juanma).
+- ✅ App Android 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) publicada como [Release 0.2.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.2.0-beta).
+- 🔜 Validación del modelo definitivo en Android físico y medición de latencia en el teléfono (Juanma).
 - 🔜 Despliegue de FP32 E1 para inferencia online; Static Space disponible, pero sin runtime nativo de ExecuTorch.
 
 ## Resultados
@@ -69,7 +71,13 @@ Se llenan a medida que terminan los experimentos ([docs/EXPERIMENTOS.md](docs/EX
 | Modelo | F1-macro valid | F1-macro prueba | Exactitud prueba | Top-3 prueba |
 | --- | --- | --- | --- | --- |
 | Línea base (MobileNetV3, solo cabeza, 1 época en CPU) | 0,918 | 0,914 | 0,937 | 0,993 |
-| E1: MobileNetV3 + CE smoothing | | | | |
+| **E1: MobileNetV3-Large + CE smoothing** | **0,996** | **0,996** | **0,998** | **1,000** |
+| E2: MobileNetV2 + CE smoothing | 0,995 | pendiente | pendiente | pendiente |
+| E2: ResNet-18 + CE smoothing | 0,995 | 0,996 | 0,997 | 1,000 |
+| E3: MobileNetV3-Large + CE ponderada | 0,993 | 0,994 | 0,995 | 1,000 |
+| E3: MobileNetV3-Large + Focal (γ = 2) | 0,992 | 0,992 | 0,994 | 1,000 |
+
+E1 a E3 en Colab con GPU (2 épocas de cabeza y 10 de red completa; E3 con 6 de red completa). Tabla consolidada en [reports/comparacion_E1_E3/](reports/comparacion_E1_E3/tabla_comparacion_E1_E3.csv) y métricas por experimento en `reports/metrics/<experimento>/`. ResNet-18 queda cerca de E1 pero pesa 2,6 veces más (42,8 MB); las pérdidas que compensan el desbalance no mejoran a la CE con *label smoothing*.
 
 **ExecuTorch frente a PyTorch - linea base (referencia historica)** (misma CPU, 1 imagen por llamada, 200 inferencias):
 
@@ -108,7 +116,7 @@ MobileNetV3-Large con CE label smoothing, exportado mediante ExecuTorch 1.5.1 y 
 
 **Protocolo:** Google Colab CPU x86_64, PyTorch 2.14.1+cpu, ExecuTorch 1.5.1, 10 calentamientos y 200 inferencias por variante, batch 1. La latencia corresponde a inferencia, no al procesamiento completo de una fotografia. Los hilos efectivos de XNNPACK no se verificaron.
 
-**Limitaciones:** la memoria es RSS incremental, no consumo total del proceso. Estos resultados no corresponden a mediciones en Android ni demuestran rendimiento en condiciones reales de campo. El APK publicado sigue utilizando la linea base.
+**Limitaciones:** la memoria es RSS incremental, no consumo total del proceso. Estos resultados no corresponden a mediciones en Android ni demuestran rendimiento en condiciones reales de campo. Desde la versión 0.2.0-beta el APK usa INT8 Q03.
 
 **Evidencias:** [Tabla 4](reports/benchmark/E6-Q03/tables/tabla_4_eficiencia.md), [benchmark JSON](reports/benchmark/e1_mnv3_ce.json), [informe definitivo](reports/benchmark/E6-Q03/benchmark/analysis/final_benchmark_report.json) y [registro experimental](docs/EXPERIMENTOS.md).
 
@@ -142,7 +150,7 @@ y su recepción están confirmadas.
 
 Estas pruebas no sustituyen el benchmark oficial sobre 8.148 imágenes
 TEST ni constituyen una validación en Android físico. El APK beta
-publicado continúa siendo el de la línea base. La inferencia online
+0.2.0 ya empaqueta este `android.pte`. La inferencia online
 sigue pendiente.
 
 ## Cómo reproducir
@@ -154,14 +162,14 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -r requirements-export.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
 python -m src.download_data                              # PlantVillage (~1 GB)
-python -m src.train --name e1_mnv3_ce                    # entrenamiento (GPU recomendada)
+python -m src.run_fast src.train --name e1_mnv3_ce --epochs-head 2 --epochs-full 10 --batch-size 128   # GPU recomendada
 python -m src.evaluate --checkpoint models/checkpoints/e1_mnv3_ce/best.pt
 python -m src.export_executorch --checkpoint models/checkpoints/e1_mnv3_ce/best.pt --int8 --calibration 256
 python -m src.benchmark --checkpoint models/release/e1_mnv3_ce.pt \
   --pte models/release/e1_mnv3_ce_fp32.pte models/release/e1_mnv3_ce_int8.pte --agreement 0
 ```
 
-Para entrenar en Google Colab con GPU: [notebooks/02_entrenamiento.ipynb](notebooks/02_entrenamiento.ipynb). Las particiones ya vienen en `splits/`; no hace falta regenerarlas.
+Para entrenar en Google Colab con GPU: [notebooks/02_entrenamiento.ipynb](notebooks/02_entrenamiento.ipynb) ([abrir en Colab](https://colab.research.google.com/github/Juanma0247/diagnostico-de-enfermedades-en-cultivos/blob/main/notebooks/02_entrenamiento.ipynb)). Todos los notebooks tienen el botón "Abrir en Colab" y clonan el repositorio al arrancar. Las particiones ya vienen en `splits/`; no hace falta regenerarlas.
 
 **Reproduccion de INT8 Q03:** el comando de exportacion anterior utiliza el muestreo aleatorio original de 256 imagenes (Q02), no la calibracion balanceada seleccionada.
 

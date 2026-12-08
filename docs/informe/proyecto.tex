@@ -173,23 +173,24 @@ Seguimos el flujo de la clase 12~\cite{executorch}:
   \item \texttt{to\_edge\_transform\_and\_lower} lo transforma y lo delega al backend XNNPACK (CPU).
   \item \texttt{to\_executorch} lo serializa en un archivo \texttt{.pte}.
 \end{enumerate}
-Usamos ExecuTorch 1.5.1 tanto en Python como en la librería de Android, para que el mismo \texttt{.pte} sirva en el Space y en el celular. La versión INT8 se obtiene con cuantización posentrenamiento (\texttt{XNNPACKQuantizer}) calibrada con 256 imágenes de entrenamiento.
+Usamos ExecuTorch 1.5.1 tanto en Python como en la librería de Android, para que el mismo \texttt{.pte} sirva en el Space y en el celular. La versión INT8 se obtiene con cuantización posentrenamiento (\texttt{XNNPACKQuantizer}). La calibración definitiva (Q03) usa 512 imágenes de entrenamiento balanceadas entre las 38 clases; frente a 256 imágenes al azar (Q02) sube el F1-macro de validación de 0,990 a 0,993 con el mismo tamaño de archivo.
 
 \begin{table}[h]
 \centering
-\caption{Comparación PyTorch vs ExecuTorch (se llena con los resultados).}
+\caption{Comparación PyTorch vs ExecuTorch con el modelo final E1 (Google Colab, CPU x86, 2 hilos, 200 inferencias).}
 \label{tab:benchmark}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 \textbf{Métrica} & \textbf{PyTorch} & \textbf{ExecuTorch FP32} & \textbf{ExecuTorch INT8}$^*$ \\
 \midrule
-Tamaño del archivo (MB) & 16,4 & 16,2 & 4,3 \\
-Memoria pico en inferencia (MB) & 52,1 & 34,7 & 12,7 \\
-Latencia media en CPU (ms) & 53,7 $\pm$ 17,9 & 20,0 $\pm$ 5,3 & 14,0 $\pm$ 3,2 \\
-Latencia en celular (ms) & n/a & \pendiente & \pendiente \\
-F1-macro en prueba$^\dagger$ & 0,912 & 0,912 & 0,850 \\
+Tamaño del archivo (MiB) & 16,41 & 16,23 & 4,34 \\
+Memoria pico incremental (MiB) & 56,1 & 33,5 & 10,7 \\
+Latencia media en CPU (ms) & 22,8 $\pm$ 5,6 & 12,2 $\pm$ 3,1 & 8,6 $\pm$ 0,8 \\
+Latencia en celular (ms) & n/a & n/a & \pendiente \\
+F1-macro en prueba$^\dagger$ & 0,9963 & 0,9963 & 0,9924 \\
+Concordancia con PyTorch & 1,000 & 1,000 & 0,995 \\
 \bottomrule
-\multicolumn{4}{@{}l}{\footnotesize $^*$Opcional (experimento E6). $^\dagger$Línea base, 1.000 imágenes de prueba; se actualiza con el modelo final.}
+\multicolumn{4}{@{}l}{\footnotesize $^*$Calibración Q03 (experimento E6); es el modelo de la app Android. $^\dagger$Las 8.148 imágenes de prueba.}
 \end{tabular}
 \end{table}
 
@@ -300,6 +301,8 @@ La app Android no alcanza a estar lista. & Es valor agregado; el Space cubre la 
 
 \paragraph{Estado al 2 de diciembre de 2026.} Repositorio con el pipeline completo (descarga, particiones, entrenamiento, evaluación, exportación, benchmark, Space y app Android). PlantVillage quedó con 54.305 imágenes, 14 cultivos y 38 clases, con un desbalance de 36 a 1 (152 imágenes de papa sana frente a 5.507 de HLB en naranjo). Una línea base que solo entrena la cabeza de MobileNetV3 durante una época en CPU ya logra F1-macro de 0,914 en prueba (top-3 de 0,993). Exportada con ExecuTorch FP32 da las mismas predicciones que PyTorch, 2,7 veces más rápido y con un tercio menos de memoria pico; la versión INT8 pesa una cuarta parte pero pierde 6 puntos de F1 con la calibración actual. Los resultados de cada experimento se registran en \texttt{docs/EXPERIMENTOS.md} y se trasladan aquí.
 
+\paragraph{Estado al 8 de diciembre de 2026.} E1, E2 y E3 se entrenaron en Colab con GPU (2 épocas de cabeza y 10 de red completa, lotes de 128; E3 con 6 de red completa). El modelo principal E1 alcanza F1-macro de 0,9963 en prueba, con top-3 de 1,000 y solo 18 errores en 8.148 imágenes, muy por encima de la meta de 0,95. ResNet-18 queda a la par (0,9957) pero pesa 2,6 veces más; la entropía cruzada ponderada y la Focal Loss no mejoran a la entropía cruzada con \textit{label smoothing}, porque incluso la clase más pequeña tiene 105 imágenes de entrenamiento. E1 se exportó en FP32, que reproduce exactamente las predicciones de PyTorch, y en INT8 Q03, que pierde 0,39 puntos de F1 a cambio de un archivo 3,8 veces más pequeño y 2,7 veces más rápido (tabla~\ref{tab:benchmark}). La app Android 0.2.0-beta empaqueta el INT8 Q03. Quedan pendientes la medición en el celular, la demo en línea (Hugging Face rechazó el Space de Gradio en CPU gratuita) y los experimentos E4 y E5.
+
 \begin{table}[h]
 \centering
 \caption{Resultados por experimento (F1-macro).}
@@ -308,11 +311,11 @@ La app Android no alcanza a estar lista. & Es valor agregado; el Space cubre la 
 \textbf{ID} & \textbf{Configuración} & \textbf{Validación} & \textbf{Prueba} & \textbf{Exactitud prueba} \\
 \midrule
 Base & MobileNetV3, solo cabeza, 1 época (CPU) & 0,918 & 0,914 & 0,937 \\
-E1 & MobileNetV3 + CE smoothing & \pendiente & \pendiente & \pendiente \\
-E2 & MobileNetV2 + CE smoothing & \pendiente & \pendiente & \pendiente \\
-E2 & ResNet-18 + CE smoothing & \pendiente & \pendiente & \pendiente \\
-E3 & MobileNetV3 + Focal & \pendiente & \pendiente & \pendiente \\
-E3 & MobileNetV3 + CE ponderada & \pendiente & \pendiente & \pendiente \\
+\textbf{E1} & \textbf{MobileNetV3 + CE smoothing} & \textbf{0,9963} & \textbf{0,9963} & \textbf{0,9978} \\
+E2 & MobileNetV2 + CE smoothing & 0,9950 & \pendiente & \pendiente \\
+E2 & ResNet-18 + CE smoothing & 0,9951 & 0,9957 & 0,9971 \\
+E3 & MobileNetV3 + Focal & 0,9923 & 0,9918 & 0,9944 \\
+E3 & MobileNetV3 + CE ponderada & 0,9934 & 0,9935 & 0,9946 \\
 E4 & MobileNetV3 sin fondo & \pendiente & \pendiente & \pendiente \\
 \bottomrule
 \end{tabular}

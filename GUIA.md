@@ -146,15 +146,15 @@ python -m src.train --name e1_mnv3_ce --arch mobilenet_v3_large --loss ce_smooth
 
 ### Tareas
 
-- [ ] **E1 (modelo principal):** MobileNetV3-Large + entropía cruzada con label smoothing 0,1.
-- [ ] **E2 (arquitectura):** `--arch mobilenet_v2` y `--arch resnet18` con la misma pérdida.
-- [ ] **E3 (pérdida):** MobileNetV3 con `--loss focal` y con `--loss ce_weighted`.
+- [x] **E1 (modelo principal):** MobileNetV3-Large + entropía cruzada con label smoothing 0,1.
+- [x] **E2 (arquitectura):** `--arch mobilenet_v2` y `--arch resnet18` con la misma pérdida. Falta correr `src.evaluate` en prueba para `e2_mnv2_ce` (el checkpoint está en el Drive de Juan Pablo).
+- [x] **E3 (pérdida):** MobileNetV3 con `--loss focal` y con `--loss ce_weighted`.
 - [ ] **E4 (fondo, si da el tiempo):** `--segmented` (necesita `python -m src.download_data --segmented`).
 - [ ] **E5 (campo, si da el tiempo):** `python -m src.plantdoc --checkpoint <best.pt>` para E1 y E4.
-- [ ] **Evaluar en prueba** el modelo elegido: `python -m src.evaluate --checkpoint <best.pt>`. Genera métricas, reporte por clase, matriz de confusión y las confusiones más frecuentes.
+- [x] **Evaluar en prueba** el modelo elegido: `python -m src.evaluate --checkpoint <best.pt>`. Genera métricas, reporte por clase, matriz de confusión y las confusiones más frecuentes.
 - [ ] **Registrar cada experimento** en `docs/EXPERIMENTOS.md` (F1 valid, F1 test, exactitud, top-3, épocas, tiempo) y subir `reports/metrics/<exp>/` y las curvas (`history.csv`, `curves.png`, copiadas a `reports/metrics/<exp>/` por el notebook).
-- [ ] **Elegir el modelo final** con el grupo (criterio: F1-macro de validación, tamaño y latencia) y anotarlo en `docs/DECISIONES.md`.
-- [ ] **Entregar el modelo final a Lee:** sube `best.pt` a `models/release/<exp>.pt` (unos 17 MB) o compártelo por la carpeta de Drive del grupo.
+- [x] **Elegir el modelo final** con el grupo (criterio: F1-macro de validación, tamaño y latencia) y anotarlo en `docs/DECISIONES.md`.
+- [x] **Entregar el modelo final a Lee:** sube `best.pt` a `models/release/<exp>.pt` (unos 17 MB) o compártelo por la carpeta de Drive del grupo.
 - [ ] **Diapositivas** de los puntos 4, 5 y 6 de la presentación: justificación (arquitectura, pérdida, métricas, con la tabla de E1-E3), curvas y rendimiento en prueba.
 
 **Para justificar (punto b):** MobileNetV3 está diseñado para CPU de celular; F1-macro es la métrica principal porque las clases están desbalanceadas y pesa igual cada clase; label smoothing reduce la sobreconfianza en fotos distintas a las de entrenamiento; Focal y CE ponderada son las alternativas para clases minoritarias. Los números de E2 y E3 confirman o cambian esta elección.
@@ -185,9 +185,9 @@ python space/deploy.py --pte models/release/e1_mnv3_ce_fp32.pte --examples 24 --
 
 - [ ] **Crear la cuenta/organización de Hugging Face** del grupo (o usar la tuya) y anotar en `docs/DECISIONES.md` dónde vive el Space.
 - [ ] **Publicar el Space con la línea base** desde ya (`models/release/baseline_mnv3_fp32.pte`), para que el enlace exista y se pruebe antes de la revisión en clase. Luego actualizarlo con el modelo final.
-- [ ] **Exportar el modelo final** en FP32 e INT8 y verificar que las predicciones del `.pte` coinciden con PyTorch en todo el conjunto de prueba (`--agreement 0` calcula la concordancia y el F1 de cada versión).
-- [ ] **Benchmark** en la misma máquina para las tres versiones; si es posible, también en Colab CPU. Llenar la Tabla 4 en `docs/EXPERIMENTOS.md` (tamaño, memoria pico, latencia media y desviación, F1 en prueba).
-- [ ] **Entregar `android.pte` a Juanma:** copia el `.pte` elegido para el celular (probablemente INT8 si no pierde F1) como `models/release/android.pte`.
+- [x] **Exportar el modelo final** en FP32 e INT8 y verificar que las predicciones del `.pte` coinciden con PyTorch en todo el conjunto de prueba (`--agreement 0` calcula la concordancia y el F1 de cada versión).
+- [x] **Benchmark** en la misma máquina para las tres versiones; si es posible, también en Colab CPU. Llenar la Tabla 4 en `docs/EXPERIMENTOS.md` (tamaño, memoria pico, latencia media y desviación, F1 en prueba).
+- [x] **Entregar `android.pte` a Juanma:** copia el `.pte` elegido para el celular (probablemente INT8 si no pierde F1) como `models/release/android.pte`.
 - [ ] **Probar el Space como lo hará el profesor:** abrir en otro computador o celular, subir 10 imágenes aleatorias del conjunto de prueba (del dataset de Hugging Face de Tomás o de `splits/test.csv`) y anotar aciertos y tiempos en tu bitácora.
 - [ ] **Diapositiva del punto 7:** tabla PyTorch vs ExecuTorch FP32 vs INT8 y la explicación del flujo `torch.export → to_edge_transform_and_lower (XNNPACK) → to_executorch`.
 
@@ -217,8 +217,8 @@ cd android
 ### Tareas
 
 - [ ] **Probar la app en al menos dos celulares de gama media** (anotar modelo, procesador, RAM y tiempo de inferencia que muestra la app) con hojas reales y con imágenes del conjunto de prueba. Meta: menos de 300 ms por foto.
-- [ ] **Cambiar al modelo final** cuando Lee deje `models/release/android.pte` y recompilar.
-- [ ] **Publicar la beta**: `gh release create v0.1.0-beta android/app/build/outputs/apk/release/app-release.apk` y poner el enlace en `README.md`.
+- [x] **Cambiar al modelo final** cuando Lee deje `models/release/android.pte` y recompilar.
+- [x] **Publicar la beta**: `gh release create v0.1.0-beta android/app/build/outputs/apk/release/app-release.apk` y poner el enlace en `README.md`. Con E1: Release `v0.2.0-beta`; el archivo se sube siempre como `diagnostico-cultivos.apk` para que `releases/latest/download/diagnostico-cultivos.apk` no cambie.
 - [ ] **Mejoras de la beta** según tiempo: historial de diagnósticos, aviso cuando la foto no parece una hoja, ayudas para tomar la foto, modo oscuro.
 - [ ] **README.md**: llenar resultados, enlaces (Space, dataset de prueba, APK) y estado al final de cada día.
 - [ ] **Informe** (`docs/informe/proyecto.tex`): mantenerlo al día con resultados y decisiones; compilar con `pdflatex proyecto.tex` dos veces dentro de `docs/informe/` y subir también el PDF.

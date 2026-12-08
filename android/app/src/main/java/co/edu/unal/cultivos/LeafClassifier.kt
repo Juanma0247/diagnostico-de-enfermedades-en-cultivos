@@ -63,7 +63,12 @@ class LeafClassifier(context: Context) {
     val scale = RESIZE_SIZE.toFloat() / minOf(source.width, source.height)
     val w = maxOf(RESIZE_SIZE, (source.width * scale).toInt())
     val h = maxOf(RESIZE_SIZE, (source.height * scale).toInt())
-    val resized = Bitmap.createScaledBitmap(source, w, h, true)
+    // Bilinear scaling skips pixels when shrinking more than 2x; halving first averages them like PIL's antialiased resize.
+    var halved = source
+    while (minOf(halved.width, halved.height) / 2 >= RESIZE_SIZE) {
+      halved = Bitmap.createScaledBitmap(halved, halved.width / 2, halved.height / 2, true)
+    }
+    val resized = Bitmap.createScaledBitmap(halved, w, h, true)
     val left = ((w - INPUT_SIZE) / 2f).roundToInt()
     val top = ((h - INPUT_SIZE) / 2f).roundToInt()
     val pixels = IntArray(INPUT_SIZE * INPUT_SIZE)
@@ -92,11 +97,12 @@ class LeafClassifier(context: Context) {
     const val INPUT_SIZE = 224
     const val RESIZE_SIZE = 256
 
-    /** ExecuTorch needs a real file path, so the bundled model is copied once to internal storage. */
+    /** ExecuTorch needs a real file path, so the bundled model is copied to internal storage after each install or update. */
     private fun assetToFile(context: Context, name: String): File {
       val file = File(context.filesDir, name)
+      val installed = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
       val assetSize = context.assets.openFd(name).use { it.length }
-      if (!file.exists() || file.length() != assetSize) {
+      if (!file.exists() || file.length() != assetSize || file.lastModified() < installed) {
         context.assets.open(name).use { input -> file.outputStream().use { input.copyTo(it) } }
       }
       return file
