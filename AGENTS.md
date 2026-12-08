@@ -4,7 +4,7 @@ Instrucciones para cualquier agente de IA (Claude Code, Codex, Copilot, Cursor, 
 
 ## 1. Qué es este proyecto
 
-Proyecto final de Procesamiento Digital de Imágenes (UNAL Manizales, Prof. Lucas Iturriago). Clasificador de enfermedades en hojas de cultivo (PlantVillage, 38 clases) con MobileNetV3, exportado con ExecuTorch, publicado en un Hugging Face Space y ejecutado sin conexión en una app Android beta. Entrega y sustentación: **viernes 11 de diciembre de 2026**.
+Proyecto final de Procesamiento Digital de Imágenes (UNAL Manizales, Prof. Lucas Iturriago). Clasificador de enfermedades en hojas de cultivo (PlantVillage, 38 clases) con MobileNetV3, exportado con ExecuTorch, demostrado en Google Colab (`notebooks/00_presentacion.ipynb`, sección 13) y ejecutado sin conexión en una app Android beta. Entrega y sustentación: **viernes 11 de diciembre de 2026**.
 
 - Propuesta y alcance: [docs/informe/proyecto.pdf](docs/informe/proyecto.pdf) (fuente en `docs/informe/proyecto.tex`).
 - Qué hace cada quien, paso a paso: [GUIA.md](GUIA.md).
@@ -53,7 +53,7 @@ Cada sesión de trabajo, por pequeña que sea, deja rastro. El agente lo hace an
 2. **Estado global** (`docs/ESTADO.md`): marca las tareas terminadas, actualiza "En curso" de esa persona y la fecha de "Última actualización". Si algo bloquea a otro rol, escríbelo en "Bloqueos".
 3. **Resultados** (`docs/EXPERIMENTOS.md`): toda métrica nueva (entrenamiento, prueba, benchmark) va a la tabla con fecha, comando y ruta del checkpoint.
 4. **Decisiones** (`docs/DECISIONES.md`): si se cambia algo que afecta a los demás (contratos de la sección 5, arquitectura final, versión de librerías), se anota con fecha, quién decidió y por qué.
-5. **README.md**: si cambia el estado del proyecto, un resultado principal o un enlace (Space, dataset, APK), se actualiza la sección correspondiente.
+5. **README.md**: si cambia el estado del proyecto, un resultado principal o un enlace (Colab, dataset, APK), se actualiza la sección correspondiente.
 
 Cada persona escribe solo en su bitácora; los archivos compartidos (`ESTADO.md`, `EXPERIMENTOS.md`) se editan con cambios mínimos para evitar conflictos.
 
@@ -62,7 +62,7 @@ Cada persona escribe solo en su bitácora; los archivos compartidos (`ESTADO.md`
 Estos puntos conectan el trabajo de los cuatro roles. Cambiarlos rompe el trabajo de otro. Si hace falta, se propone en `docs/DECISIONES.md` y se avisa al grupo.
 
 1. **Particiones fijas**: `splits/{train,valid,test}.csv`, generadas con `python -m src.data --make-splits` (semilla 42, 70/15/15 estratificado y agrupado por hoja). Regenerarlas invalida todas las métricas.
-2. **Orden de clases**: `labels/classes.json` (campo `index`) es el orden de salida del modelo. El Space y la app leen este mismo archivo.
+2. **Orden de clases**: `labels/classes.json` (campo `index`) es el orden de salida del modelo. El notebook de presentación, `space/app.py` y la app leen este mismo archivo.
 3. **Preprocesamiento**: redimensionar el lado corto a 256, recorte central de 224, RGB en [0, 1], tensor `1x3x224x224`. La normalización de ImageNet va **dentro** del modelo (`src/models.py`, capa `Normalize`). El mismo preprocesamiento está en `src/data.py` (`eval_transform`), `space/app.py` (`preprocess`) y `android/.../LeafClassifier.kt` (`toChwFloats`): si cambias uno, cambias los tres.
 4. **Salida del modelo**: logits de 38 clases (el softmax se aplica fuera).
 5. **Versión de ExecuTorch**: `executorch==1.5.1` en Python y `org.pytorch:executorch-android:1.5.1` en la app. Un `.pte` exportado con otra versión puede no cargar en el celular.
@@ -94,8 +94,8 @@ requirements*.txt    Dependencias (entrenamiento / exportación y Space)
 labels/classes.json  38 clases con nombre en español, agente causal y recomendación
 splits/              Particiones fijas (CSV)
 src/                 Todo el código Python (datos, modelos, entrenamiento, evaluación, exportación)
-notebooks/           00 presentación de todo el proyecto; notebooks de Colab por rol (01 datos, 02 entrenamiento, 03 exportación y Space)
-space/               App de Gradio para Hugging Face Spaces y script de despliegue
+notebooks/           00 presentación de todo el proyecto y demostración en vivo (sección 13); notebooks de Colab por rol (01 datos, 02 entrenamiento, 03 exportación)
+space/               App de Gradio (validada en local; el Space se descartó, ver docs/DECISIONES.md)
 android/             App Android en Kotlin + Compose con executorch-android
 models/release/      Modelos publicados (.pt y .pte)
 reports/             Figuras, métricas y benchmarks para la presentación

@@ -2,6 +2,13 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-08 · Juanma · Demostración en Google Colab en lugar del Space
+- Decisión: la demostración del modelo (entregable e) se hace en Google Colab con `notebooks/00_presentacion.ipynb`, sección 13 "Prueba en vivo". Se descarta el Space de Hugging Face.
+- Cómo funciona: el profesor abre el notebook con el botón de Colab, ejecuta todo y en la sección 13 pulsa "Imagen al azar" (o escoge un número de 0 a 8.147, pide 10 al azar o sube una foto). Clasifica con `models/release/android.pte` (E1 INT8 Q03, el mismo de la app) mediante `executorch.runtime`; si ExecuTorch no se instala, usa `e1_mnv3_ce.pt` y lo avisa. Las imágenes salen de `splits/test.csv`; si PlantVillage no está en el equipo, se baja solo esa imagen del dataset público `Rocha21214/plantvillage-test-grupo4` por URL directa, sin sesión.
+- Por qué: Hugging Face rechazó crear el Space de Gradio en CPU gratuita (HTTP 402) y el Static Space no ejecuta ExecuTorch. Colab es gratuito, no requiere cuentas del grupo y ya se usaba en el proyecto.
+- Probado: en local simulando Colab (sin PlantVillage), imagen por número, al azar, lote de 10 y foto propia: 12 de 12 aciertos, 13 a 20 ms por imagen con ExecuTorch INT8.
+- Afecta: Lee (LEE-02 pasa a esta demostración; `space/app.py` queda como validación local) y la presentación (punto 9 del guion).
+
 ### 2026-12-08 · Juanma · App con E1 INT8 Q03 y redimensionado en dos pasos
 - Decisión: la app 0.2.0-beta empaqueta `models/release/android.pte` (E1 INT8 Q03, sin cambios). En `LeafClassifier.kt` (`toChwFloats`) las fotos grandes se reducen primero a la mitad las veces necesarias y luego con bilineal hasta 256 en el lado corto. La caché del modelo en el teléfono se renueva en cada instalación o actualización de la app, no solo cuando cambia el tamaño.
 - Por qué: el bilineal de Android salta píxeles al reducir más de 2 veces, mientras que PIL (`src/data.py`, `space/app.py`) promedia (*antialias*). En una simulación con 380 imágenes de prueba ampliadas a 1024 px, el paso único coincidía con PIL en el 99,47 % de las predicciones y el de dos pasos en el 100 %. La caché por tamaño (pendiente que señaló Lee) habría dejado un modelo viejo si el nuevo pesara lo mismo.

@@ -2,7 +2,7 @@
 
 Guía de trabajo del Grupo 4 para el proyecto final de Procesamiento Digital de Imágenes. Cada integrante tiene una sección con sus tareas, los comandos exactos y lo que debe entregar a los demás. Antes de empezar, todos leen la parte común (secciones 1 a 4).
 
-**Entrega y sustentación: viernes 11 de diciembre de 2026.** El profesor tomará al azar imágenes del conjunto de prueba y las clasificará en vivo en nuestro Space.
+**Entrega y sustentación: viernes 11 de diciembre de 2026.** El profesor tomará al azar imágenes del conjunto de prueba y las clasificará en vivo en la sección 13 del [notebook de presentación en Colab](https://colab.research.google.com/github/Juanma0247/diagnostico-de-enfermedades-en-cultivos/blob/main/notebooks/00_presentacion.ipynb) (el Space de Hugging Face se descartó, ver `docs/DECISIONES.md`).
 
 | Integrante | Rol | Sección |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Guía de trabajo del Grupo 4 para el proyecto final de Procesamiento Digital de 
 | b) Justificación de arquitectura, pérdida y métrica | Juan Pablo (con Juanma para la presentación) | `docs/EXPERIMENTOS.md`, presentación |
 | c) Rendimiento en datos de evaluación | Juan Pablo | `reports/metrics/<exp>/test_*` |
 | d) Modelo exportado con ExecuTorch | Lee | `models/release/*.pte` |
-| e) Hugging Face Space con demo | Lee | enlace en `README.md` |
+| e) Demostración del modelo (Colab, sección 13 del notebook 00; reemplaza al Space) | Juanma y Lee | enlace en `README.md` |
 | f) Repositorio con código reproducible y README | Juanma (todos aportan) | este repositorio |
 | g) Presentación | Juanma integra, todos aportan su parte | `docs/presentacion/` |
 
@@ -183,12 +183,12 @@ python space/deploy.py --pte models/release/e1_mnv3_ce_fp32.pte --examples 24 --
 
 ### Tareas
 
-- [ ] **Crear la cuenta/organización de Hugging Face** del grupo (o usar la tuya) y anotar en `docs/DECISIONES.md` dónde vive el Space.
-- [ ] **Publicar el Space con la línea base** desde ya (`models/release/baseline_mnv3_fp32.pte`), para que el enlace exista y se pruebe antes de la revisión en clase. Luego actualizarlo con el modelo final.
+- [x] ~~**Crear la cuenta/organización de Hugging Face** del grupo (o usar la tuya) y anotar en `docs/DECISIONES.md` dónde vive el Space.~~ Descartado: la demostración se hace en Colab.
+- [x] ~~**Publicar el Space con la línea base** desde ya (`models/release/baseline_mnv3_fp32.pte`), para que el enlace exista y se pruebe antes de la revisión en clase. Luego actualizarlo con el modelo final.~~ Descartado: la demostración se hace en Colab.
 - [x] **Exportar el modelo final** en FP32 e INT8 y verificar que las predicciones del `.pte` coinciden con PyTorch en todo el conjunto de prueba (`--agreement 0` calcula la concordancia y el F1 de cada versión).
 - [x] **Benchmark** en la misma máquina para las tres versiones; si es posible, también en Colab CPU. Llenar la Tabla 4 en `docs/EXPERIMENTOS.md` (tamaño, memoria pico, latencia media y desviación, F1 en prueba).
 - [x] **Entregar `android.pte` a Juanma:** copia el `.pte` elegido para el celular (probablemente INT8 si no pierde F1) como `models/release/android.pte`.
-- [ ] **Probar el Space como lo hará el profesor:** abrir en otro computador o celular, subir 10 imágenes aleatorias del conjunto de prueba (del dataset de Hugging Face de Tomás o de `splits/test.csv`) y anotar aciertos y tiempos en tu bitácora.
+- [ ] **Probar la demostración como lo hará el profesor (Colab, sección 13 del notebook 00):** abrir en otro computador o celular, subir 10 imágenes aleatorias del conjunto de prueba (del dataset de Hugging Face de Tomás o de `splits/test.csv`) y anotar aciertos y tiempos en tu bitácora.
 - [ ] **Diapositiva del punto 7:** tabla PyTorch vs ExecuTorch FP32 vs INT8 y la explicación del flujo `torch.export → to_edge_transform_and_lower (XNNPACK) → to_executorch`.
 
 **Ojo:** el `.pte` debe exportarse con `executorch==1.5.1` (la versión de `executorch-android` disponible en Maven Central). Si se cambia, avisar a Juanma.

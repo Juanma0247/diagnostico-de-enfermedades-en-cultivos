@@ -12,7 +12,7 @@ Sustentación: viernes 11 de diciembre de 2026. Los 8 puntos que el profesor pid
 | 6 | **[Obligatorio 5] Curvas de entrenamiento** | Pérdida train vs valid y F1 train vs valid, con la línea de descongelamiento | `reports/metrics/<final>/curves.png` | Juan Pablo |
 | 7 | **[Obligatorio 6] Rendimiento en prueba** | Métricas en prueba, matriz de confusión, confusiones más frecuentes, ejemplos de errores. Si hay: E4 (sin fondo) y E5 (PlantDoc) | `reports/metrics/<final>/test_*` | Juan Pablo |
 | 8 | **[Obligatorio 7] Ganancia con ExecuTorch** | Tabla PyTorch vs ExecuTorch FP32 vs INT8: tamaño, memoria pico, latencia (media ± desviación), F1 y concordancia. Flujo `torch.export → XNNPACK → .pte` | `reports/benchmark/<final>.json`, Tabla 4 de `docs/EXPERIMENTOS.md` | Lee |
-| 9 | Demo: Hugging Face Space | Enlace y captura; aquí el profesor elige muestras del conjunto de prueba | Space | Lee |
+| 9 | Demo en vivo: Google Colab | Abrir el notebook 00 en Colab, ejecutar todo e ir a la sección 13: el profesor pulsa "Imagen al azar", escoge un número o pide 10 al azar; el `.pte` de la app clasifica y el marcador suma aciertos | `notebooks/00_presentacion.ipynb` | Lee y Juanma |
 | 10 | Valor agregado: app Android | Video o demo en vivo sin conexión, tiempo de inferencia en un celular de gama media | `android/`, release beta | Juanma |
 | 11 | **[Obligatorio 8] Repositorio de GitHub** | Enlace, estructura, cómo reproducir en 4 comandos, QR | `README.md` | Juanma |
 | 12 | Proyección | Fases del producto: robustez en campo, cultivos colombianos (café, papa, plátano, cacao), recomendaciones validadas, lanzamiento | `ROADMAP.md` | Juanma |
@@ -20,6 +20,6 @@ Sustentación: viernes 11 de diciembre de 2026. Los 8 puntos que el profesor pid
 
 ## Ensayo (10 de diciembre)
 
-- [ ] Tomar 15 imágenes aleatorias de `splits/test.csv` (o del dataset de prueba en Hugging Face) y clasificarlas en el Space desde un computador que no sea del grupo.
+- [ ] Tomar 15 imágenes aleatorias de `splits/test.csv` (o del dataset de prueba en Hugging Face) y clasificarlas en la sección 13 del notebook 00 en Colab desde un computador que no sea del grupo.
 - [ ] Tener a mano una imagen de cada clase en el celular por si falla la red; la app funciona sin conexión.
 - [ ] Cronometrar la presentación completa.

@@ -1,6 +1,6 @@
 # Diagnóstico de enfermedades en hojas de cultivo
 
-Clasificación de imágenes con despliegue en el borde: a partir de la foto de una hoja, el sistema identifica el cultivo y la enfermedad que la afecta (o si está sana), en la nube (Hugging Face Space) y **sin conexión en un celular Android** con ExecuTorch.
+Clasificación de imágenes con despliegue en el borde: a partir de la foto de una hoja, el sistema identifica el cultivo y la enfermedad que la afecta (o si está sana), en una demostración en Google Colab y **sin conexión en un celular Android**, en ambos casos con ExecuTorch.
 
 Proyecto final de Procesamiento Digital de Imágenes, Universidad Nacional de Colombia, Sede Manizales. Prof. Lucas Iturriago. **Grupo 4.** Sustentación: 11 de diciembre de 2026.
 
@@ -16,8 +16,7 @@ Proyecto final de Procesamiento Digital de Imágenes, Universidad Nacional de Co
 | Qué | Dónde |
 | --- | --- |
 | Propuesta y avance (PDF) | [docs/informe/proyecto.pdf](docs/informe/proyecto.pdf) |
-| Espacio de trabajo en Hugging Face | [GL33/diagnostico-cultivos-proyecto](https://huggingface.co/spaces/GL33/diagnostico-cultivos-proyecto) (Static Space) |
-| Demo de inferencia online | _Pendiente: FP32 E1 seleccionado; creacion de Space Gradio bloqueada por HTTP 402 (Lee)_ |
+| **Demostración del modelo (Colab)** | [Abrir `00_presentacion.ipynb` en Colab](https://colab.research.google.com/github/Juanma0247/diagnostico-de-enfermedades-en-cultivos/blob/main/notebooks/00_presentacion.ipynb): **Entorno de ejecución > Ejecutar todo** y luego la sección 13, "Prueba en vivo", para clasificar imágenes de prueba al azar |
 | Conjunto de prueba en Hugging Face | [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) |
 | App Android beta (APK) | [Descargar `diagnostico-cultivos.apk`](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/latest/download/diagnostico-cultivos.apk) (v0.2.0-beta, modelo E1 INT8 Q03) · [Página con QR y pasos de instalación](https://juanma.cc/projects/built/diagnostico-cultivos) |
 | Guía de trabajo por integrante | [GUIA.md](GUIA.md) |
@@ -39,7 +38,7 @@ Las plagas y enfermedades causan pérdidas de entre 17 y 30 % en cultivos básic
 - **Modelo:** MobileNetV3-Large preentrenado en ImageNet (comparado con MobileNetV2 y ResNet-18), transferencia de aprendizaje en dos fases.
 - **Pérdida:** entropía cruzada con label smoothing 0,1 (comparada con Focal Loss y entropía cruzada ponderada).
 - **Métricas:** F1-macro (principal), exactitud, exactitud promedio por clase, top-3 y matriz de confusión.
-- **Despliegue objetivo:** ExecuTorch 1.5.1 con backend XNNPACK (FP32 e INT8) en una aplicación web de Gradio y en una app Android en Kotlin. El alojamiento actual en Hugging Face es un Static Space; la inferencia online sigue pendiente.
+- **Despliegue:** ExecuTorch 1.5.1 con backend XNNPACK (FP32 e INT8) en una app Android en Kotlin y en el notebook de presentación de Google Colab, donde se prueba el modelo con imágenes de prueba al azar. El Space de Hugging Face se descartó: no permitió crear la app de Gradio en CPU gratuita (HTTP 402).
 
 ## Estado actual
 
@@ -52,7 +51,6 @@ Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Aplicación Gradio probada en local.
 - ✅ App Android probada en un Samsung S23 Ultra (diagnóstico en unos 100 ms en el teléfono) y publicada como [Release 0.1.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.1.0-beta).
 - ✅ Entornos Windows y Google Colab validados con ExecuTorch 1.5.1.
-- ✅ Static Space público creado como espacio de trabajo en Hugging Face.
 - ✅ Modelo final E1 exportado a ExecuTorch FP32 e INT8.
 - ✅ Comparacion Q02/Q03 sobre 8147 imagenes VALID y seleccion de INT8 Q03 con calibracion balanceada de 512 imagenes de TRAIN.
 - ✅ Benchmark definitivo sobre 8148 imagenes TEST; Tabla 4 y evidencias experimentales disponibles en el repositorio.
@@ -62,7 +60,7 @@ Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Modelo definitivo `android.pte` (INT8 Q03) entregado a Juanma; recepción confirmada.
 - ✅ App Android 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) publicada como [Release 0.2.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.2.0-beta).
 - 🔜 Validación del modelo definitivo en Android físico y medición de latencia en el teléfono (Juanma).
-- 🔜 Despliegue de FP32 E1 para inferencia online; Static Space disponible, pero sin runtime nativo de ExecuTorch.
+- ✅ Demostración en Google Colab (sección 13 del notebook de presentación): imagen de prueba al azar, por número, lote de 10 o foto propia, clasificada con `android.pte` (ExecuTorch INT8). Reemplaza al Space de Hugging Face.
 
 ## Resultados
 
@@ -194,8 +192,8 @@ python space/deploy.py --pte models/release/e1_mnv3_ce_fp32.pte --prepare-only &
 labels/classes.json   38 clases: nombre en español, agente causal y recomendación
 splits/               Particiones fijas train/valid/test (CSV)
 src/                  Código: datos, modelos, pérdidas, entrenamiento, evaluación, exportación, benchmark
-notebooks/            00 presentación de todo el proyecto (ejecutado, se lee sin correr nada); Colab por rol: 01 datos, 02 entrenamiento, 03 exportación y Space
-space/                App de Gradio para Hugging Face Spaces y script de despliegue
+notebooks/            00 presentación de todo el proyecto y demostración en vivo (sección 13); Colab por rol: 01 datos, 02 entrenamiento, 03 exportación
+space/                App de Gradio (validada en local; el Space se descartó)
 android/              App Android (Kotlin + Compose + executorch-android)
 models/release/       Modelos publicados (.pt y .pte)
 reports/              Figuras, métricas y benchmarks
@@ -229,6 +227,6 @@ La aplicacion Gradio con el modelo definitivo E1 FP32 fue validada en un entorno
 - 116 inferencias automatizadas y 4408 logits verificados.
 - Equivalencia exacta con las referencias W66 y W67.
 - 16/16 controles automatizados y 14/14 controles manuales de Gradio.
-- El despliegue publico en Hugging Face sigue pendiente.
+- El despliegue publico en Hugging Face se descartó (HTTP 402); la demostración se hace en Colab.
 
 Evidencias y reproducibilidad: [W67.6.4.5.7](reports/validation/W67/README.md).
