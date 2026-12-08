@@ -24,15 +24,15 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
 | App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases y juanma.cc; probada en el S23 Ultra (3,6 ms por foto) y en un Moto e13 de 2 GB de RAM (unos 300 ms); diagnostica bien fotos de internet de las 38 clases |
-| E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
-| E5: PlantDoc | Tomás + Juan Pablo | 🟡 Descargado y mapeo verificado (test: 236 img, 27/38 clases); falta que Juan Pablo evalúe E1 con `--checkpoint` |
+| E4: sesgo de fondo | Tomás + Juan Pablo | 🟢 E1 evaluado sin reentrenar en la prueba con fondo eliminado: F1 0,9963 → **0,7925** (Juanma). Opcional: reentrenar con `--segmented` (ya funciona, se corrigió el bug de rutas) |
+| E5: PlantDoc | Tomás + Juan Pablo | 🟢 E1 en 236 fotos de campo: exactitud **34,8 %**, F1 0,23, top-3 56 % (Juanma) |
 | E6: cuantización INT8 | Lee | 🟢 Q03 seleccionado: calibracion balanceada de 512 imagenes, 38/38 clases; F1 macro TEST 0,992439; 4,34 MiB; 8,56 ms; 6/6 criterios experimentales cumplidos |
 | Dataset de prueba en Hugging Face | Tomás | 🟢 Publicado: [Rocha21214/plantvillage-test-grupo4](https://huggingface.co/datasets/Rocha21214/plantvillage-test-grupo4) (8.148 imágenes) |
 
 ## En curso
 
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
-- **Juan Pablo:** E1, E2 y E3 terminados. Pendiente: E4 (`--segmented`) si da el tiempo, y las diapositivas de los puntos 4 a 6. E5 ya se puede correr sin su Drive: `python -m src.plantdoc --checkpoint models/release/e1_mnv3_ce.pt`.
+- **Juan Pablo:** E1, E2 y E3 terminados; E4 (sin reentrenar) y E5 los corrió Juanma con E1 (ver `docs/EXPERIMENTOS.md`). Pendiente: las diapositivas de los puntos 4 a 6; reentrenar E4 con `--segmented` solo si sobra tiempo.
 - **Lee:** exportación definitiva E1, benchmark TEST, validación funcional Windows, publicación y verificación remota completados. LEE-05: modelo `android.pte` INT8 Q03 entregado y recibido por Juanma. El despliegue online (LEE-02) pasa a la demostración en Colab (sección 13 del notebook 00), ya lista. Pendiente: probarla desde otro computador (LEE-06) y la diapositiva del punto 7 (LEE-07).
 - **Juanma:** app probada en gama alta y gama baja, diapositivas y guion listos. Pendiente: probar la demostración en Colab real y coordinar el ensayo del 10 de diciembre. Cada integrante revisa los números de sus diapositivas.
 
@@ -42,6 +42,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-08: E4 sin reentrenar (E1 en prueba segmentada: F1 0,7925) y E5 (E1 en PlantDoc: exactitud 34,8 %). Corregido el bug de rutas de `raw/segmented` (1.196 imágenes no se encontraban) con `to_segmented` en `src/data.py` (Juanma).
 - 2026-12-08: diapositivas de la sustentación en LaTeX Beamer con figuras de `reports/`, cronograma de 20 minutos por expositor y protocolo de la demostración. App probada en un Moto e13 (2 GB, unos 300 ms) y con fotos de internet (Juanma).
 - 2026-12-08: app Android 0.2.0-beta con E1 INT8 Q03 (`android.pte` de Lee, SHA-256 verificado dentro del APK), caché del modelo que se renueva en cada instalación y redimensionado en dos pasos como el de PIL. Notebook de entrenamiento ejecutable desde el repositorio (`src/run_fast.py`), botón de Colab en los cuatro notebooks, notebook 03 con la exportación Q03, tabla E1-E3 corregida, notebook de presentación e informe actualizados con E1 (Juanma).
 

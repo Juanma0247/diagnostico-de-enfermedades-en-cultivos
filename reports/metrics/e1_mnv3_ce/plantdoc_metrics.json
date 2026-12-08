@@ -1,0 +1,17 @@
+{
+  "all_38_classes": {
+    "accuracy": 0.3474576271186441,
+    "f1_macro": 0.23059679072742484,
+    "macro_avg_accuracy": 0.35496632996633,
+    "top3_accuracy": 0.5635593220338984
+  },
+  "restricted_to_shared": {
+    "accuracy": 0.3771186440677966,
+    "f1_macro": 0.23640779298702075,
+    "macro_avg_accuracy": 0.38500748222970443,
+    "top3_accuracy": 0.6059322033898306
+  },
+  "images": 236,
+  "shared_classes": 27,
+  "checkpoint": "models/release/e1_mnv3_ce.pt"
+}

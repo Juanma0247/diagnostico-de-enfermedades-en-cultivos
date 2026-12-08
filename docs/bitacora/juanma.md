@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-08 · E4 y E5 con el modelo E1
+- Hecho: E4 en su versión sin reentrenar (E1 evaluado en las 8.148 fotos de prueba con el fondo eliminado) y E5 (E1 en las 236 fotos de campo de PlantDoc). Se agregó `--segmented` a `src.evaluate`, los reportes de checkpoints de `models/release/` ya no caen en `reports/metrics/release/` (`experiment_name` en `src/utils.py`) y se corrigió la resolución de rutas segmentadas (`to_segmented` en `src/data.py`).
+- Archivos: `src/data.py`, `src/evaluate.py`, `src/plantdoc.py`, `src/utils.py`, `reports/metrics/e1_mnv3_ce/segmented/`, `reports/metrics/e1_mnv3_ce/plantdoc_metrics.json`, `docs/EXPERIMENTOS.md`, `docs/ESTADO.md`, `README.md`.
+- Resultados: E4: F1-macro 0,9963 → 0,7925, exactitud 0,7959, top-3 0,9525; la clase que más cae es Tomato Bacterial_spot (F1 0,05) y Tomato Late_blight absorbe muchos errores. E5: exactitud 0,3475, F1-macro 0,2306, top-3 0,5636 (0,3771 de exactitud restringiendo a las 27 clases compartidas).
+- Problemas: `segmented_path` fallaba en 1.196 imágenes (toda Corn Common_rust tiene prefijo UUID en `raw/segmented`, y 4 de entrenamiento no tienen versión segmentada); el entrenamiento E4 de Juan Pablo con `--segmented` también se habría caído. PlantDoc tiene 5 archivos de prueba con `?` en el nombre que no se pueden crear en Windows; se extrajeron con `_`.
+- Siguiente: llevar E4 y E5 a las diapositivas (límites del modelo; Juan Pablo, puntos 4 a 6). Reentrenar E4 con `--segmented` es opcional.
+
 ### 2026-12-08 · Diapositivas de la sustentación y app en gama baja
 - Hecho: diapositivas en LaTeX Beamer (tema Metropolis, 16:9): 17 diapositivas con los 8 puntos obligatorios marcados, más 5 anexos para preguntas. Las figuras se leen de `reports/` y hay QR al repositorio, a Colab y al APK. Guion reescrito con el cronograma de 20 minutos, la idea clave de cada diapositiva y el protocolo de la demostración. Registro de la prueba del grupo en un Moto e13 y con fotos de hojas descargadas de internet. Ejecución completa del notebook 00 cronometrada.
 - Archivos: `docs/presentacion/presentacion.tex`, `presentacion.pdf`, `GUION.md`, `reports/eda/segmentation_demo_3rows.png` (recorte de la figura de Tomás), `docs/EXPERIMENTOS.md`, `docs/informe/proyecto.tex`, `proyecto.pdf`, `README.md`, `docs/ESTADO.md`, `docs/DECISIONES.md`, `notebooks/00_presentacion.ipynb` (texto de la sección de la app), `.gitignore`.

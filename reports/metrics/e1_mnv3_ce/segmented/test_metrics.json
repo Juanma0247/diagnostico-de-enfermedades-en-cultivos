@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.7959008345606283,
+  "f1_macro": 0.792472023591098,
+  "macro_avg_accuracy": 0.7655523774819465,
+  "top3_accuracy": 0.9525036818851251,
+  "split": "test",
+  "segmented": true,
+  "images": 8148,
+  "checkpoint": "models/release/e1_mnv3_ce.pt",
+  "arch": "mobilenet_v3_large"
+}

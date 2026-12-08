@@ -48,6 +48,7 @@ Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Particiones fijas en `splits/` y 38 clases en español con recomendaciones en `labels/classes.json`.
 - ✅ Línea base (MobileNetV3, solo cabeza, entrenada en CPU) exportada a `.pte` en `models/release/`.
 - ✅ Experimentos E1, E2 y E3 entrenados en Colab con GPU (Juan Pablo): E1, MobileNetV3-Large con CE y *label smoothing*, es el mejor (F1-macro 0,9963 en prueba).
+- ✅ Límites de E1 medidos: sin fondo (hoja segmentada, E4) el F1-macro baja a 0,79, y en fotos de campo de PlantDoc (E5) la exactitud es del 34,8 %. El modelo sirve para fotos tipo laboratorio, no todavía para el campo.
 - ✅ Aplicación Gradio probada en local.
 - ✅ App Android probada en un Samsung S23 Ultra (diagnóstico en unos 100 ms en el teléfono) y publicada como [Release 0.1.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.1.0-beta).
 - ✅ Entornos Windows y Google Colab validados con ExecuTorch 1.5.1.

@@ -1,0 +1,95 @@
+real,predicted,count
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Late_blight,154
+Tomato___Bacterial_spot,Corn_(maize)___Common_rust_,136
+Tomato___Leaf_Mold,Tomato___Late_blight,109
+Tomato___Bacterial_spot,Tomato___Late_blight,107
+Tomato___Target_Spot,Tomato___Late_blight,88
+Tomato___healthy,Tomato___Late_blight,78
+Strawberry___Leaf_scorch,Corn_(maize)___Common_rust_,74
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Common_rust_,73
+Peach___Bacterial_spot,Corn_(maize)___Common_rust_,71
+Tomato___Septoria_leaf_spot,Corn_(maize)___Common_rust_,70
+Tomato___Septoria_leaf_spot,Tomato___Late_blight,60
+Tomato___Early_blight,Tomato___Late_blight,54
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Late_blight,48
+Tomato___Bacterial_spot,Tomato___Septoria_leaf_spot,47
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato___healthy,45
+Tomato___Tomato_mosaic_virus,Tomato___Late_blight,45
+Peach___Bacterial_spot,Tomato___Late_blight,40
+Peach___healthy,Tomato___Late_blight,24
+Cherry_(including_sour)___healthy,Apple___healthy,23
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Common_rust_,22
+Apple___Cedar_apple_rust,Corn_(maize)___Common_rust_,20
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot),Corn_(maize)___Common_rust_,16
+Cherry_(including_sour)___Powdery_mildew,Tomato___Late_blight,12
+Potato___Late_blight,Tomato___Late_blight,12
+Tomato___Target_Spot,Tomato___healthy,12
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Corn_(maize)___Common_rust_,12
+Orange___Haunglongbing_(Citrus_greening),Corn_(maize)___Common_rust_,11
+"Pepper,_bell___Bacterial_spot",Corn_(maize)___Common_rust_,10
+"Pepper,_bell___healthy",Tomato___Late_blight,9
+Soybean___healthy,Tomato___Late_blight,8
+Tomato___Bacterial_spot,Tomato___Early_blight,8
+Tomato___Bacterial_spot,Tomato___healthy,8
+Cherry_(including_sour)___healthy,Tomato___Late_blight,7
+Orange___Haunglongbing_(Citrus_greening),Tomato___Late_blight,7
+Apple___Apple_scab,Tomato___Late_blight,6
+Apple___Black_rot,Tomato___Late_blight,6
+Apple___Cedar_apple_rust,Tomato___Late_blight,6
+Potato___Early_blight,Corn_(maize)___Common_rust_,6
+Soybean___healthy,Corn_(maize)___Common_rust_,6
+Tomato___Target_Spot,Corn_(maize)___Common_rust_,6
+"Pepper,_bell___Bacterial_spot",Tomato___Late_blight,5
+Tomato___healthy,Corn_(maize)___Common_rust_,5
+Apple___healthy,Tomato___Late_blight,4
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,4
+Grape___Esca_(Black_Measles),Grape___Black_rot,4
+Peach___Bacterial_spot,Tomato___Septoria_leaf_spot,4
+Tomato___Bacterial_spot,Tomato___Target_Spot,4
+Tomato___Early_blight,Tomato___Septoria_leaf_spot,4
+Cherry_(including_sour)___Powdery_mildew,Corn_(maize)___Common_rust_,3
+Cherry_(including_sour)___healthy,Tomato___healthy,3
+Corn_(maize)___Northern_Leaf_Blight,Tomato___Late_blight,3
+"Pepper,_bell___Bacterial_spot","Pepper,_bell___healthy",3
+Raspberry___healthy,Corn_(maize)___Common_rust_,3
+Tomato___Spider_mites Two-spotted_spider_mite,Corn_(maize)___Common_rust_,3
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Orange___Haunglongbing_(Citrus_greening),3
+Tomato___healthy,Blueberry___healthy,3
+Apple___Apple_scab,Corn_(maize)___Common_rust_,2
+Apple___Black_rot,Corn_(maize)___Common_rust_,2
+Apple___healthy,Blueberry___healthy,2
+Apple___healthy,Corn_(maize)___Common_rust_,2
+Corn_(maize)___Northern_Leaf_Blight,Tomato___Early_blight,2
+Grape___Black_rot,Tomato___Late_blight,2
+Peach___healthy,Peach___Bacterial_spot,2
+Raspberry___healthy,Tomato___healthy,2
+Strawberry___Leaf_scorch,Tomato___Late_blight,2
+Tomato___Early_blight,Corn_(maize)___Common_rust_,2
+Tomato___Late_blight,Tomato___Early_blight,2
+Apple___Cedar_apple_rust,Apple___Apple_scab,1
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Northern_Leaf_Blight,1
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Tomato___Early_blight,1
+Corn_(maize)___Common_rust_,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,1
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot),Tomato___Septoria_leaf_spot,1
+Orange___Haunglongbing_(Citrus_greening),Blueberry___healthy,1
+Orange___Haunglongbing_(Citrus_greening),"Pepper,_bell___healthy",1
+Orange___Haunglongbing_(Citrus_greening),Tomato___Leaf_Mold,1
+Peach___Bacterial_spot,Orange___Haunglongbing_(Citrus_greening),1
+Peach___Bacterial_spot,"Pepper,_bell___Bacterial_spot",1
+Peach___healthy,Blueberry___healthy,1
+"Pepper,_bell___Bacterial_spot",Tomato___Early_blight,1
+"Pepper,_bell___healthy",Blueberry___healthy,1
+Potato___Late_blight,Blueberry___healthy,1
+Potato___Late_blight,Corn_(maize)___Common_rust_,1
+Raspberry___healthy,Tomato___Late_blight,1
+Soybean___healthy,Tomato___healthy,1
+Squash___Powdery_mildew,Tomato___Late_blight,1
+Squash___Powdery_mildew,Tomato___healthy,1
+Tomato___Leaf_Mold,Tomato___healthy,1
+Tomato___Septoria_leaf_spot,Tomato___Early_blight,1
+Tomato___Spider_mites Two-spotted_spider_mite,Blueberry___healthy,1
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Leaf_Mold,1
+Tomato___Target_Spot,Tomato___Early_blight,1
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Early_blight,1
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,1
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___healthy,1

@@ -17,7 +17,7 @@ from .data import IMAGE_EXTENSIONS, LeafDataset
 from .evaluate import predict_loader
 from .metrics import compute_metrics
 from .models import load_checkpoint
-from .utils import get_device, log, save_json
+from .utils import experiment_name, get_device, log, save_json
 
 PLANTDOC_REPO = "https://github.com/pratikkayal/PlantDoc-Dataset.git"
 PLANTDOC_DIR = DATA_DIR / "plantdoc"
@@ -90,7 +90,7 @@ def evaluate(checkpoint, split="test"):
     "restricted_to_shared": compute_metrics(y, restricted / restricted.sum(1, keepdims=True), len(names)),
     "images": int(len(df)), "shared_classes": len(shared), "checkpoint": str(checkpoint),
   }
-  out = REPORTS_DIR / "metrics" / Path(checkpoint).parent.name / "plantdoc_metrics.json"
+  out = REPORTS_DIR / "metrics" / experiment_name(checkpoint) / "plantdoc_metrics.json"
   save_json(metrics, out)
   log(f"PlantDoc ({len(df)} images, {len(shared)} classes): "
       f"F1 {metrics['all_38_classes']['f1_macro']:.4f} | acc {metrics['all_38_classes']['accuracy']:.4f}")

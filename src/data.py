@@ -135,11 +135,33 @@ def segmented_path(path: str) -> str:
   return f"{p.parent}/{p.stem}_final_masked.jpg"
 
 
+def to_segmented(df: pd.DataFrame) -> pd.DataFrame:
+  """Point a split to raw/segmented. Some segmented files carry a '<uuid>___' prefix the color file lacks
+  (all of Corn Common_rust); 4 images have no segmented version and are dropped."""
+  files, aliases = set(), {}
+  for class_dir in SEGMENTED_DIR.iterdir():
+    for f in class_dir.iterdir():
+      rel = f"{class_dir.name}/{f.name}"
+      files.add(rel)
+      if "___" in f.name:
+        aliases[f"{class_dir.name}/{f.name.split('___', 1)[1]}"] = rel
+
+  def resolve(path):
+    seg = segmented_path(path)
+    return seg if seg in files else aliases.get(seg)
+
+  out = df.assign(path=df["path"].map(resolve))
+  missing = int(out["path"].isna().sum())
+  if missing:
+    log(f"{missing} images without a segmented version were dropped")
+  return out.dropna(subset=["path"]).reset_index(drop=True)
+
+
 def build_loaders(batch_size=64, num_workers=2, root=COLOR_DIR, subset=None, segmented=False):
   dfs = {s: load_split(s) for s in ("train", "valid", "test")}
   if segmented:
     root = SEGMENTED_DIR
-    dfs = {s: d.assign(path=d["path"].map(segmented_path)) for s, d in dfs.items()}
+    dfs = {s: to_segmented(d) for s, d in dfs.items()}
   if subset:
     dfs = {s: d.groupby("label", group_keys=False).apply(lambda g: g.head(max(1, subset // 38))) for s, d in dfs.items()}
   pin = torch.cuda.is_available()

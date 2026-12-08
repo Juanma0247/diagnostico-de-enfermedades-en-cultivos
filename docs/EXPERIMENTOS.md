@@ -12,7 +12,7 @@ Toda métrica nueva se agrega aquí con fecha, responsable, comando y ruta de lo
 | **E2** | ResNet-18 + CE smoothing | ¿Qué arquitectura conviene? | `--name e2_resnet18_ce --arch resnet18` |
 | **E3** | MobileNetV3 + Focal Loss (γ = 2) | ¿Qué pérdida conviene? | `--name e3_mnv3_focal --loss focal` |
 | **E3** | MobileNetV3 + CE ponderada por frecuencia | ¿Qué pérdida conviene? | `--name e3_mnv3_wce --loss ce_weighted` |
-| E4 | MobileNetV3 con la hoja segmentada | ¿Cuánto depende del fondo? | `--name e4_mnv3_segmented --segmented` |
+| E4 | MobileNetV3 con la hoja segmentada | ¿Cuánto depende del fondo? | `--name e4_mnv3_segmented --segmented` (reentrenar); sin reentrenar: `python -m src.evaluate --checkpoint models/release/e1_mnv3_ce.pt --segmented` |
 | E5 | E1 y E4 evaluados en PlantDoc | ¿Cuánto cae en campo? | `python -m src.plantdoc --checkpoint ...` |
 | E6 | Cuantización INT8 al exportar | ¿Cuánto más se gana? | `python -m src.export_executorch ... --int8` |
 
@@ -28,6 +28,17 @@ Configuración común salvo que se indique: 3 épocas de cabeza (lr 1e-3) + hast
 | 2026-12-07 | E2 ResNet-18 + CE smoothing | Juan Pablo | 12 (12) | 0,9951 | 0,9957 | 0,9971 | 0,9956 | 1,0000 | 73 min (Colab GPU) | `reports/metrics/e2_resnet18_ce/` |
 | 2026-12-07 | E3 MobileNetV3-Large + CE ponderada | Juan Pablo | 8 (7) | 0,9934 | 0,9935 | 0,9946 | 0,9942 | 1,0000 | 48 min (Colab GPU) | `reports/metrics/e3_mnv3_wce/` |
 | 2026-12-07 | E3 MobileNetV3-Large + Focal (γ = 2) | Juan Pablo | 8 (7) | 0,9923 | 0,9918 | 0,9944 | 0,9909 | 1,0000 | 47 min (Colab GPU) | `reports/metrics/e3_mnv3_focal/` |
+
+## E4 y E5 con el modelo E1 (sin reentrenar)
+
+| Fecha | ID | Quién | Imágenes | Exactitud | F1-macro | Exactitud por clase | Top-3 | Comando | Archivos |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-06 | E1 en prueba normal (referencia) | Juan Pablo | 8.148 | 0,9978 | 0,9963 | 0,9964 | 1,0000 | ver arriba | `reports/metrics/e1_mnv3_ce/test_metrics.json` |
+| 2026-12-08 | **E4** E1 en prueba con fondo eliminado | Juanma | 8.148 | 0,7959 | **0,7925** | 0,7656 | 0,9525 | `python -m src.evaluate --checkpoint models/release/e1_mnv3_ce.pt --segmented` | `reports/metrics/e1_mnv3_ce/segmented/` |
+| 2026-12-08 | **E5** E1 en PlantDoc (campo), 38 clases | Juanma | 236 (27 clases) | 0,3475 | **0,2306** | 0,3550 | 0,5636 | `python -m src.plantdoc --checkpoint models/release/e1_mnv3_ce.pt` | `reports/metrics/e1_mnv3_ce/plantdoc_metrics.json` |
+| 2026-12-08 | E5 restringido a las 27 clases compartidas | Juanma | 236 | 0,3771 | 0,2364 | 0,3850 | 0,6059 | igual | igual |
+
+Máquina: laptop de Juanma, CPU, PyTorch 2.15.0+cpu, checkpoint `models/release/e1_mnv3_ce.pt` (PyTorch, no `.pte`). El E4 del plan (reentrenar con hojas segmentadas) sigue sin correr; esta versión mide cuánto depende **E1** del fondo sin entrenar nada.
 
 Comando (Colab, `notebooks/02_entrenamiento.ipynb`): `python -m src.run_fast src.train --name <ID> --arch <arq> --loss <pérdida> --epochs-head 2 --epochs-full 10 --batch-size 128` (E3 con `--epochs-full 6`), luego `python -m src.run_fast src.evaluate --checkpoint <best.pt>`. Checkpoints en el Drive de Juan Pablo (`MyDrive/diagnostico-cultivos/checkpoints/<ID>/best.pt`). Tabla consolidada: `reports/comparacion_E1_E3/tabla_comparacion_E1_E3.csv`; curvas: `reports/comparacion_E1_E3/curvas_comparativas_E1_E3.png`.
 
@@ -104,6 +115,9 @@ Prueba cualitativa (2026-12-08): fotos de hojas descargadas de internet, de cult
 - **2026-12-02, segmentación clásica E4 (Tomás):** `leaf_mask` mejorada (saturación ∪ ExG ∪ tono cálido). IoU medio vs oficial 0,72 → **0,88**; recall de la hoja 0,75 → **0,98**; IoU<0,8 de 45 % a 20 % (muestra de 73 imágenes, 2 por clase). Comando: `python -m src.segment --eval 2`. Figura: `reports/eda/segmentation_demo.png`. Nota: el entrenamiento E4 de Juan Pablo usa la segmentación **oficial** (`--segmented`); esta es la clásica nuestra para la presentación.
 - **2026-12-02, PlantDoc E5 (Tomás):** dataset descargado y mapeo `TO_PLANTVILLAGE` verificado contra las carpetas reales. test: 236 imágenes de campo, 27 de 38 clases; train: 2.342 imágenes, 28 clases. Mapeo correcto (todos los destinos existen en `labels/classes.json`). Limitación: las carpetas "sanas" de PlantDoc se mapean a `___healthy` aunque la hoja de campo pueda estar enferma; leer el número como generalización fuera del dominio, no como métrica limpia. Falta que Juan Pablo corra `python -m src.plantdoc --checkpoint <best.pt>` con E1.
 
+- **2026-12-08, E4 sin reentrenar (Juanma):** con la hoja segmentada oficial de PlantVillage (fondo negro), E1 pasa de F1 0,9963 a **0,7925** (exactitud 0,9978 → 0,7959). El modelo sí usa el fondo o la iluminación del laboratorio: al quitarlo pierde 20 puntos. El top-3 (0,95) muestra que la clase correcta sigue cerca. Lo que más cae son los tomates: Bacterial_spot (F1 0,05, la confunde con Corn Common_rust y Tomato Late_blight), mosaico (0,31), Leaf_Mold (0,38) y Late_blight (0,39), que actúa como clase "imán" (recibe 154 de Yellow_Leaf_Curl, 109 de Leaf_Mold, 107 de Bacterial_spot). Ojo: parte de la caída es cambio de dominio (fondo negro que nunca vio en entrenamiento), no solo dependencia del fondo; separar ambos efectos requiere el E4 reentrenado.
+- **2026-12-08, E5 (Juanma):** en fotos de campo de PlantDoc, E1 acierta el 34,8 % (F1-macro 0,23; top-3 0,56); restringido a las 27 clases compartidas, 37,7 %. Es la caída esperada de laboratorio a campo y el hallazgo honesto para la presentación: el 99,6 % vale para fotos tipo PlantVillage (una hoja, fondo uniforme), no para fotos reales. Recordar la limitación del mapeo de Tomás (las carpetas "sanas" de PlantDoc pueden traer hojas enfermas). PlantDoc tiene 5 archivos de prueba con `?` en el nombre que Windows no puede crear; se extrajeron con `?` cambiado por `_` (las 236 imágenes están).
+- **2026-12-08, bug de rutas segmentadas (Juanma):** `segmented_path` no encontraba 1.196 de las 54.305 imágenes: toda la clase Corn Common_rust (1.192) tiene en `raw/segmented` un prefijo `<uuid>___` que la versión a color no tiene, y 4 imágenes de entrenamiento no tienen versión segmentada. Nueva función `to_segmented` en `src/data.py` (la usan `build_loaders(segmented=True)` y `src.evaluate --segmented`) que resuelve el prefijo y descarta esas 4 con aviso. Sin esto, el entrenamiento E4 con `--segmented` se caía.
 
 ## E6 - Exportacion y optimizacion del modelo final E1
 

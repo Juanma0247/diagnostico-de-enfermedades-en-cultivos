@@ -40,3 +40,9 @@ def load_json(path: Path):
 
 def file_size_mb(path: Path) -> float:
   return Path(path).stat().st_size / (1024 * 1024)
+
+
+def experiment_name(checkpoint) -> str:
+  """checkpoints/<name>/best.pt -> <name>; release/<name>.pt -> <name>."""
+  p = Path(checkpoint)
+  return p.stem if p.parent.name == "release" else p.parent.name
