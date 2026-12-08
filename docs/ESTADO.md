@@ -15,7 +15,7 @@ Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En cur
 | d) Modelo exportado con ExecuTorch | Lee | 🟢 E1 FP32 e INT8 Q03 exportados, validados en Windows y publicados en GitHub; benchmark TEST y Tabla 4 disponibles; 35/35 archivos verificados remotamente; modelo Android entregado y recibido por Juanma |
 | e) Demostración del modelo | Juanma y Lee | 🟢 En Google Colab: sección 13 de `notebooks/00_presentacion.ipynb` (imagen de prueba al azar, por número, lote de 10 o foto propia, con `android.pte`). El Space de Hugging Face se descartó por el HTTP 402 |
 | f) Repositorio con README | Juanma | 🟢 Estructura y documentación iniciales |
-| g) Presentación | Juanma (todos) | 🟡 Guion en `docs/presentacion/GUION.md`; notebook `notebooks/00_presentacion.ipynb` ejecutado con E1, comparación E1-E3 y benchmark Q03; faltan las diapositivas |
+| g) Presentación | Juanma (todos) | 🟢 Diapositivas en Beamer: `docs/presentacion/presentacion.pdf` (17 + 5 anexos); cronograma de 20 min, quién dice qué y protocolo de la demo en `docs/presentacion/GUION.md`. Falta el ensayo del 10 de diciembre |
 
 Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
@@ -23,7 +23,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
-| App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases y juanma.cc; probada en el S23 Ultra: 3,6 ms por foto |
+| App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases y juanma.cc; probada en el S23 Ultra (3,6 ms por foto) y en un Moto e13 de 2 GB de RAM (unos 300 ms); diagnostica bien fotos de internet de las 38 clases |
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
 | E5: PlantDoc | Tomás + Juan Pablo | 🟡 Descargado y mapeo verificado (test: 236 img, 27/38 clases); falta que Juan Pablo evalúe E1 con `--checkpoint` |
 | E6: cuantización INT8 | Lee | 🟢 Q03 seleccionado: calibracion balanceada de 512 imagenes, 38/38 clases; F1 macro TEST 0,992439; 4,34 MiB; 8,56 ms; 6/6 criterios experimentales cumplidos |
@@ -34,7 +34,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
 - **Juan Pablo:** E1, E2 y E3 terminados. Pendiente: E4 (`--segmented`) si da el tiempo, y las diapositivas de los puntos 4 a 6. E5 ya se puede correr sin su Drive: `python -m src.plantdoc --checkpoint models/release/e1_mnv3_ce.pt`.
 - **Lee:** exportación definitiva E1, benchmark TEST, validación funcional Windows, publicación y verificación remota completados. LEE-05: modelo `android.pte` INT8 Q03 entregado y recibido por Juanma. El despliegue online (LEE-02) pasa a la demostración en Colab (sección 13 del notebook 00), ya lista. Pendiente: probarla desde otro computador (LEE-06) y la diapositiva del punto 7 (LEE-07).
-- **Juanma:** app 0.2.0-beta probada en el S23 Ultra y página de juanma.cc actualizada. Pendiente: probar la demostración en Colab real, fotos de hojas reales de campo, un segundo celular de gama media e integrar las diapositivas.
+- **Juanma:** app probada en gama alta y gama baja, diapositivas y guion listos. Pendiente: probar la demostración en Colab real y coordinar el ensayo del 10 de diciembre. Cada integrante revisa los números de sus diapositivas.
 
 ## Bloqueos
 
@@ -42,6 +42,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-08: diapositivas de la sustentación en LaTeX Beamer con figuras de `reports/`, cronograma de 20 minutos por expositor y protocolo de la demostración. App probada en un Moto e13 (2 GB, unos 300 ms) y con fotos de internet (Juanma).
 - 2026-12-08: app Android 0.2.0-beta con E1 INT8 Q03 (`android.pte` de Lee, SHA-256 verificado dentro del APK), caché del modelo que se renueva en cada instalación y redimensionado en dos pasos como el de PIL. Notebook de entrenamiento ejecutable desde el repositorio (`src/run_fast.py`), botón de Colab en los cuatro notebooks, notebook 03 con la exportación Q03, tabla E1-E3 corregida, notebook de presentación e informe actualizados con E1 (Juanma).
 
 - 2026-12-08: entorno independiente Windows CPU para Gradio E1 FP32 consolidado (W67.6.4.5.7).

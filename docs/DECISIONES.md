@@ -2,6 +2,11 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-08 · Juanma · Diapositivas en LaTeX Beamer y reparto del tiempo
+- Decisión: una sola presentación para el grupo en LaTeX Beamer (`docs/presentacion/presentacion.tex`, PDF en la misma carpeta), en lugar de que cada uno prepare sus diapositivas por separado. Cronograma de 20 minutos: Juanma 2:30 al inicio, Tomás 2:30, Juan Pablo 4:00, Lee 3:00, demostración 4:30 (Lee y Juanma) y Juanma 2:45 al cierre.
+- Por qué: el informe ya está en LaTeX; las figuras se leen de `reports/`, así que si cambia un número basta con recompilar. El PDF se ve igual en cualquier proyector. Un solo archivo evita estilos distintos y diapositivas que se pisan.
+- Afecta: a todos. Cada uno revisa sus diapositivas y su texto en `docs/presentacion/GUION.md`; los cambios se hacen en el `.tex` (o se le piden a Juanma).
+
 ### 2026-12-08 · Juanma · Demostración en Google Colab en lugar del Space
 - Decisión: la demostración del modelo (entregable e) se hace en Google Colab con `notebooks/00_presentacion.ipynb`, sección 13 "Prueba en vivo". Se descarta el Space de Hugging Face.
 - Cómo funciona: el profesor abre el notebook con el botón de Colab, ejecuta todo y en la sección 13 pulsa "Imagen al azar" (o escoge un número de 0 a 8.147, pide 10 al azar o sube una foto). Clasifica con `models/release/android.pte` (E1 INT8 Q03, el mismo de la app) mediante `executorch.runtime`; si ExecuTorch no se instala, usa `e1_mnv3_ce.pt` y lo avisa. Las imágenes salen de `splits/test.csv`; si PlantVillage no está en el equipo, se baja solo esa imagen del dataset público `Rocha21214/plantvillage-test-grupo4` por URL directa, sin sesión.

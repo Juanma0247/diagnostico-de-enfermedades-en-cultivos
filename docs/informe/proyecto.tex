@@ -173,7 +173,7 @@ Seguimos el flujo de la clase 12~\cite{executorch}:
   \item \texttt{to\_edge\_transform\_and\_lower} lo transforma y lo delega al backend XNNPACK (CPU).
   \item \texttt{to\_executorch} lo serializa en un archivo \texttt{.pte}.
 \end{enumerate}
-Usamos ExecuTorch 1.5.1 tanto en Python como en la librería de Android, para que el mismo \texttt{.pte} sirva en el Space y en el celular. La versión INT8 se obtiene con cuantización posentrenamiento (\texttt{XNNPACKQuantizer}). La calibración definitiva (Q03) usa 512 imágenes de entrenamiento balanceadas entre las 38 clases; frente a 256 imágenes al azar (Q02) sube el F1-macro de validación de 0,990 a 0,993 con el mismo tamaño de archivo.
+Usamos ExecuTorch 1.5.1 tanto en Python como en la librería de Android, para que el mismo \texttt{.pte} sirva en la demostración de Colab y en el celular. La versión INT8 se obtiene con cuantización posentrenamiento (\texttt{XNNPACKQuantizer}). La calibración definitiva (Q03) usa 512 imágenes de entrenamiento balanceadas entre las 38 clases; frente a 256 imágenes al azar (Q02) sube el F1-macro de validación de 0,990 a 0,993 con el mismo tamaño de archivo.
 
 \begin{table}[h]
 \centering
@@ -186,12 +186,15 @@ Usamos ExecuTorch 1.5.1 tanto en Python como en la librería de Android, para qu
 Tamaño del archivo (MiB) & 16,41 & 16,23 & 4,34 \\
 Memoria pico incremental (MiB) & 56,1 & 33,5 & 10,7 \\
 Latencia media en CPU (ms) & 22,8 $\pm$ 5,6 & 12,2 $\pm$ 3,1 & 8,6 $\pm$ 0,8 \\
-Latencia en celular (ms)$^\ddagger$ & n/a & n/a & 3,6 \\
+Latencia en S23 Ultra (ms)$^\ddagger$ & n/a & n/a & 3,6 \\
+Latencia en Moto e13 (ms)$^\ddagger$ & n/a & n/a & $\sim$300 \\
 F1-macro en prueba$^\dagger$ & 0,9963 & 0,9963 & 0,9924 \\
 Concordancia con PyTorch & 1,000 & 1,000 & 0,995 \\
 \bottomrule
-\multicolumn{4}{@{}l}{\footnotesize $^*$Calibración Q03 (experimento E6); es el modelo de la app Android. $^\dagger$Las 8.148 imágenes de prueba. $^\ddagger$Samsung S23 Ultra (Snapdragon 8 Gen 2), media de 7 fotos.}
 \end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize $^*$Calibración Q03 (experimento E6); es el modelo de la app Android. $^\dagger$Las 8.148 imágenes de prueba. $^\ddagger$En la app 0.2.0-beta: Samsung S23 Ultra (Snapdragon 8 Gen 2, 12 GB de RAM), media de 7 fotos; Motorola Moto e13 (2 GB de RAM), promedio aproximado.}
 \end{table}
 
 \paragraph{Protocolo de medición.} Misma máquina y una sola imagen por llamada ($1 \times 3 \times 224 \times 224$); 10 inferencias de calentamiento y luego el promedio y la desviación de 200 inferencias. La memoria pico se mide en un proceso independiente por motor. También comprobamos que las predicciones del \texttt{.pte} coinciden con las del modelo original en todo el conjunto de prueba.
@@ -301,7 +304,7 @@ La app Android no alcanza a estar lista. & Es valor agregado; el Space cubre la 
 
 \paragraph{Estado al 2 de diciembre de 2026.} Repositorio con el pipeline completo (descarga, particiones, entrenamiento, evaluación, exportación, benchmark, Space y app Android). PlantVillage quedó con 54.305 imágenes, 14 cultivos y 38 clases, con un desbalance de 36 a 1 (152 imágenes de papa sana frente a 5.507 de HLB en naranjo). Una línea base que solo entrena la cabeza de MobileNetV3 durante una época en CPU ya logra F1-macro de 0,914 en prueba (top-3 de 0,993). Exportada con ExecuTorch FP32 da las mismas predicciones que PyTorch, 2,7 veces más rápido y con un tercio menos de memoria pico; la versión INT8 pesa una cuarta parte pero pierde 6 puntos de F1 con la calibración actual. Los resultados de cada experimento se registran en \texttt{docs/EXPERIMENTOS.md} y se trasladan aquí.
 
-\paragraph{Estado al 8 de diciembre de 2026.} E1, E2 y E3 se entrenaron en Colab con GPU (2 épocas de cabeza y 10 de red completa, lotes de 128; E3 con 6 de red completa). El modelo principal E1 alcanza F1-macro de 0,9963 en prueba, con top-3 de 1,000 y solo 18 errores en 8.148 imágenes, muy por encima de la meta de 0,95. ResNet-18 queda a la par (0,9957) pero pesa 2,6 veces más, y MobileNetV2, más liviana, baja a 0,9941; la entropía cruzada ponderada y la Focal Loss no mejoran a la entropía cruzada con \textit{label smoothing}, porque incluso la clase más pequeña tiene 105 imágenes de entrenamiento. E1 se exportó en FP32, que reproduce exactamente las predicciones de PyTorch, y en INT8 Q03, que pierde 0,39 puntos de F1 a cambio de un archivo 3,8 veces más pequeño y 2,7 veces más rápido (tabla~\ref{tab:benchmark}). La app Android 0.2.0-beta empaqueta el INT8 Q03 y clasifica una foto en 3,6~ms de media en un Samsung S23 Ultra (19~ms la primera). La demostración en vivo se hace en Google Colab, porque Hugging Face rechazó el Space de Gradio en CPU gratuita. Quedan pendientes los experimentos E4 y E5.
+\paragraph{Estado al 8 de diciembre de 2026.} E1, E2 y E3 se entrenaron en Colab con GPU (2 épocas de cabeza y 10 de red completa, lotes de 128; E3 con 6 de red completa). El modelo principal E1 alcanza F1-macro de 0,9963 en prueba, con top-3 de 1,000 y solo 18 errores en 8.148 imágenes, muy por encima de la meta de 0,95. ResNet-18 queda a la par (0,9957) pero pesa 2,6 veces más, y MobileNetV2, más liviana, baja a 0,9941; la entropía cruzada ponderada y la Focal Loss no mejoran a la entropía cruzada con \textit{label smoothing}, porque incluso la clase más pequeña tiene 105 imágenes de entrenamiento. E1 se exportó en FP32, que reproduce exactamente las predicciones de PyTorch, y en INT8 Q03, que pierde 0,39 puntos de F1 a cambio de un archivo 3,8 veces más pequeño y 2,7 veces más rápido (tabla~\ref{tab:benchmark}). La app Android 0.2.0-beta empaqueta el INT8 Q03 y clasifica una foto en 3,6~ms de media en un Samsung S23 Ultra (19~ms la primera) y en unos 300~ms en un Motorola Moto e13 de gama baja con 2~GB de RAM; con fotos de hojas descargadas de internet de las 38 clases conocidas, el diagnóstico fue correcto. La demostración en vivo se hace en Google Colab, porque Hugging Face rechazó el Space de Gradio en CPU gratuita. Quedan pendientes los experimentos E4 y E5.
 
 \begin{table}[h]
 \centering

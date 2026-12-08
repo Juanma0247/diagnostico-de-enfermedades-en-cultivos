@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-08 · Diapositivas de la sustentación y app en gama baja
+- Hecho: diapositivas en LaTeX Beamer (tema Metropolis, 16:9): 17 diapositivas con los 8 puntos obligatorios marcados, más 5 anexos para preguntas. Las figuras se leen de `reports/` y hay QR al repositorio, a Colab y al APK. Guion reescrito con el cronograma de 20 minutos, la idea clave de cada diapositiva y el protocolo de la demostración. Registro de la prueba del grupo en un Moto e13 y con fotos de hojas descargadas de internet. Ejecución completa del notebook 00 cronometrada.
+- Archivos: `docs/presentacion/presentacion.tex`, `presentacion.pdf`, `GUION.md`, `reports/eda/segmentation_demo_3rows.png` (recorte de la figura de Tomás), `docs/EXPERIMENTOS.md`, `docs/informe/proyecto.tex`, `proyecto.pdf`, `README.md`, `docs/ESTADO.md`, `docs/DECISIONES.md`, `notebooks/00_presentacion.ipynb` (texto de la sección de la app), `.gitignore`.
+- Resultados: el notebook 00 se ejecuta completo en 111 s en local, sin entrenar (usa `models/release/`); en Colab se esperan 3 a 4 minutos más por el clon y la instalación de ExecuTorch. Moto e13 (2 GB de RAM): unos 300 ms por foto con E1 INT8. Las fotos de internet de las 38 clases se clasificaron bien (prueba cualitativa, sin conteo).
+- Problemas: la tabla del benchmark en el informe se salía del margen por la nota al pie; la nota pasó debajo de la tabla. Queda un desborde menor y anterior en la sección de la app.
+- Siguiente: probar la sección 13 en Colab real; ensayo cronometrado el 10 de diciembre; cada integrante revisa sus diapositivas.
+
 ### 2026-12-08 · App 0.2.0-beta probada en el S23 Ultra
 - Hecho: instalación de la 0.2.0-beta encima de la 0.1.0 por adb inalámbrico (la firma coincide, no hubo que desinstalar). Diagnósticos con imágenes del álbum `Pictures/PruebasCultivos` elegidas desde la galería de la app. Capturas de diagnóstico nuevas en `reports/figures/` y en la página de juanma.cc (composición `diagnostico-cultivos-resultado.png`, subida a Cloudinary). Latencia anotada en `EXPERIMENTOS.md`, README, ESTADO, informe y notebook 00.
 - Archivos: `reports/figures/app_diagnostico.png`, `app_diagnostico_2.png`, `notebooks/00_presentacion.ipynb`, `docs/EXPERIMENTOS.md`, `docs/informe/proyecto.tex`, `proyecto.pdf`, `README.md`, `docs/ESTADO.md`.

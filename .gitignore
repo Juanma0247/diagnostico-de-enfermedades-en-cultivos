@@ -38,6 +38,13 @@ docs/informe/*.toc
 docs/informe/*.synctex.gz
 docs/informe/*.fls
 docs/informe/*.fdb_latexmk
+docs/presentacion/*.aux
+docs/presentacion/*.log
+docs/presentacion/*.nav
+docs/presentacion/*.out
+docs/presentacion/*.snm
+docs/presentacion/*.toc
+docs/presentacion/*.vrb
 
 # Sistema
 .DS_Store

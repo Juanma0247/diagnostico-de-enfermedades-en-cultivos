@@ -1,0 +1,461 @@
+% Diapositivas de la sustentación (Grupo 4). Compilar desde esta carpeta:
+%   pdflatex presentacion.tex  (dos veces)
+% Las figuras se leen de reports/ en la raíz del repositorio.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,sectionpage=none,numbering=fraction]{metropolis}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{FiraSans}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{qrcode}
+\usepackage{appendixnumberbeamer}
+\usepackage{fontawesome5}
+\usetikzlibrary{arrows.meta,positioning}
+\graphicspath{{../../reports/}}
+
+\definecolor{leaf}{HTML}{2E7D32}
+\definecolor{leafdark}{HTML}{1B3A1E}
+\definecolor{soil}{HTML}{8D6E63}
+\definecolor{alert}{HTML}{C62828}
+\definecolor{mute}{HTML}{6B7280}
+\setbeamercolor{frametitle}{bg=leafdark,fg=white}
+\setbeamercolor{progress bar}{fg=leaf,bg=leafdark!20}
+\setbeamercolor{alerted text}{fg=leaf}
+\setbeamercolor{title separator}{fg=leaf}
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamertemplate{frame footer}{Grupo 4 · Diagnóstico de enfermedades en hojas}
+
+\newcommand{\repo}{https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos}
+\newcommand{\colab}{https://colab.research.google.com/github/Juanma0247/diagnostico-de-enfermedades-en-cultivos/blob/main/notebooks/00_presentacion.ipynb}
+\newcommand{\apk}{https://juanma.cc/projects/built/diagnostico-cultivos}
+\newcommand{\speaker}[1]{\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east,fill=leaf,text=white,font=\scriptsize\bfseries,inner sep=3pt,rounded corners=2pt]
+  at ([xshift=-4pt,yshift=-4pt]current page.north east) {#1};\end{tikzpicture}}
+\newcommand{\bignum}[2]{\begin{tabular}{@{}c@{}}{\Huge\bfseries\color{leaf}#1}\\[2pt]{\footnotesize\color{mute}#2}\end{tabular}}
+\newcommand{\obl}[1]{{\scriptsize\color{mute}[Obligatorio #1]}}
+
+\title{Diagnóstico de enfermedades en hojas de cultivo, dentro del celular}
+\subtitle{MobileNetV3 + ExecuTorch, de PlantVillage a una app Android sin conexión}
+\author{Grupo 4: Tomás Rocha Castaño · Juan Pablo Ocampo Santana\\George Lee Yucra Castro · Juan Manuel Díaz Gómez}
+\institute{Procesamiento Digital de Imágenes · Prof. Lucas Iturriago\\Universidad Nacional de Colombia, sede Manizales}
+\date{11 de diciembre de 2026}
+
+\begin{document}
+
+% 1 ----------------------------------------------------------------------
+{\setbeamertemplate{frame footer}{}
+\begin{frame}
+  \speaker{Juanma · 0:00}
+  \titlepage
+\end{frame}}
+
+% 2 ----------------------------------------------------------------------
+\begin{frame}{El problema: diagnosticar a tiempo, lejos del agrónomo}
+  \speaker{Juanma}
+  \obl{1}\par\medskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item Plagas y enfermedades se llevan el \alert{17 al 30\,\%} de la cosecha mundial: 30\,\% en arroz, 22,5\,\% en maíz, 17,2\,\% en papa (Savary et al., 2019).
+      \item En Colombia, unas \alert{100.000 familias} cultivan papa, casi todas pequeños productores (ICA, 2022).
+      \item Hoy el diagnóstico exige una visita técnica o un laboratorio: lento, costoso y, en el campo, \alert{sin internet}.
+    \end{itemize}
+    \column{0.40\textwidth}
+    \begin{block}{Pregunta de trabajo}
+      ¿Puede un modelo ligero, ejecutado \alert{en el teléfono}, identificar cultivo y enfermedad a partir de la foto de una hoja, y qué tanto se sostiene fuera del laboratorio?
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% 3 ----------------------------------------------------------------------
+\begin{frame}{Qué construimos y por qué es clasificación}
+  \speaker{Juanma}
+  \obl{2}\par\smallskip
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw=leaf,fill=leaf!8,rounded corners=3pt,align=center,font=\footnotesize,minimum height=1.25cm,text width=2.05cm},
+      arr/.style={-{Stealth[length=5pt]},thick,leafdark}]
+    \node[box] (a) {\faImage\\Foto de la hoja};
+    \node[box,right=0.35cm of a] (b) {\faCrop*\\Lado corto 256\\recorte 224};
+    \node[box,right=0.35cm of b] (c) {\faBrain\\MobileNetV3\\38 clases};
+    \node[box,right=0.35cm of c] (d) {\faCogs\\ExecuTorch\\INT8, 4,3 MB};
+    \node[box,right=0.35cm of d,fill=leaf!25] (e) {\faMobile*\\App Android\\sin conexión};
+    \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+  \end{tikzpicture}
+  \par\bigskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \textbf{Por qué clasificación}
+    \begin{itemize}\small
+      \item Cada foto trae una sola hoja y una etiqueta: es el uso real.
+      \item Es lo que corre rápido en un celular: sin cajas, sin máscaras, sin NMS.
+    \end{itemize}
+    \column{0.46\textwidth}
+    \textbf{Y la segmentación?}
+    \begin{itemize}\small
+      \item Se usa como \alert{preprocesamiento clásico} para medir el sesgo de fondo (E4), no como tarea final.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% 4 ----------------------------------------------------------------------
+\begin{frame}{Base de datos: PlantVillage}
+  \speaker{Tomás · 2:30}
+  \obl{3}\par\smallskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.36\textwidth}
+    \begin{tabular}{@{}ll@{}}
+      \bignum{54.305}{imágenes} & \bignum{38}{clases}\\[10pt]
+      \bignum{14}{cultivos} & \bignum{36\(\times\)}{desbalance}
+    \end{tabular}
+    \par\medskip
+    {\small Clase menor: papa sana (152). Clase mayor: naranja con HLB (5.507). Por eso la métrica es \alert{F1-macro}: cada clase pesa igual.}
+    \column{0.62\textwidth}
+    \includegraphics[width=\linewidth]{eda/samples.png}
+  \end{columns}
+\end{frame}
+
+% 5 ----------------------------------------------------------------------
+\begin{frame}{Particiones sin fuga y sesgo de fondo}
+  \speaker{Tomás}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.60\textwidth}
+    \textbf{Particiones fijas} (semilla 42, en \texttt{splits/})
+    \begin{itemize}\small
+      \item 70/15/15 estratificado por clase y agrupado por hoja: 38.010 / 8.147 / 8.148.
+      \item Búsqueda de casi duplicados con pHash de 256 bits: \alert{0 pares} entre entrenamiento y prueba.
+    \end{itemize}
+    \textbf{Sesgo de fondo}
+    \begin{itemize}\small
+      \item Fotos de laboratorio con fondo uniforme: el modelo podría aprender el fondo (Noyan, 2022).
+      \item Segmentación clásica (HSV, ExG, Otsu y morfología): IoU con la máscara oficial de 0,72 a \alert{0,88}; recall de la hoja 0,98.
+    \end{itemize}
+    \column{0.36\textwidth}
+    \centering
+    \includegraphics[height=0.74\textheight]{eda/segmentation_demo_3rows.png}
+  \end{columns}
+\end{frame}
+
+% 6 ----------------------------------------------------------------------
+\begin{frame}{Un mismo preprocesamiento en las tres plataformas}
+  \speaker{Tomás}
+  \centering
+  \begin{tikzpicture}[
+      stage/.style={draw=leaf,fill=leaf!8,rounded corners=3pt,align=center,font=\small,minimum height=1cm,text width=2.5cm},
+      arr/.style={-{Stealth[length=5pt]},thick,leafdark}]
+    \node[stage] (s1) {Redimensionar\\lado corto a 256};
+    \node[stage,right=0.4cm of s1] (s2) {Recorte\\central 224};
+    \node[stage,right=0.4cm of s2] (s3) {RGB en [0, 1]\\1\(\times\)3\(\times\)224\(\times\)224};
+    \node[stage,right=0.4cm of s3,fill=leaf!25] (s4) {Normalización\\ImageNet\\\emph{dentro} del modelo};
+    \draw[arr] (s1)--(s2); \draw[arr] (s2)--(s3); \draw[arr] (s3)--(s4);
+  \end{tikzpicture}
+  \par\bigskip
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Entrenamiento y prueba & Colab & App Android\\
+    \midrule
+    \texttt{src/data.py} (PIL) & \texttt{notebooks/00}, sección 13 & \texttt{LeafClassifier.kt}\\
+    \bottomrule
+  \end{tabular}
+  \par\medskip
+  {\small Aumento de datos solo en entrenamiento: recorte aleatorio, volteos, rotación y color.\\
+  En Android se reduce a la mitad antes del bilineal para imitar el antialias de PIL: \alert{100\,\%} de predicciones iguales (99,47\,\% sin ese paso).}
+\end{frame}
+
+% 7 ----------------------------------------------------------------------
+\begin{frame}{Arquitectura, pérdida y métrica}
+  \speaker{Juan Pablo · 5:00}
+  \obl{4}\par\smallskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.32\textwidth}
+    \textbf{MobileNetV3-Large}
+    \begin{itemize}\small
+      \item Diseñada para celulares (Howard et al., 2019).
+      \item Preentrenada en ImageNet; cabeza nueva de 38 salidas.
+      \item 2 épocas solo cabeza, luego red completa.
+    \end{itemize}
+    \column{0.32\textwidth}
+    \textbf{Entropía cruzada con label smoothing 0,1}
+    \begin{itemize}\small
+      \item Evita que el modelo se vuelva sobreconfiado.
+      \item Comparada con Focal (\(\gamma=2\)) y CE ponderada por frecuencia.
+    \end{itemize}
+    \column{0.32\textwidth}
+    \textbf{F1-macro}
+    \begin{itemize}\small
+      \item Con 36\(\times\) de desbalance, la exactitud global esconde las clases pequeñas.
+      \item Se reportan también exactitud, exactitud por clase, top-3 y la matriz de confusión.
+    \end{itemize}
+  \end{columns}
+  \par\medskip
+  {\footnotesize\color{mute}AdamW, coseno, batch 128, parada temprana (paciencia 5, F1 de validación); unos 75 min por modelo en GPU.}
+\end{frame}
+
+% 8 ----------------------------------------------------------------------
+\begin{frame}{Cinco modelos, misma partición: gana E1}
+  \speaker{Juan Pablo}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    Exp. & Configuración & MB & F1 valid & F1 prueba & Exactitud\\
+    \midrule
+    \textbf{E1} & \textbf{MobileNetV3-Large + CE smoothing} & 16,4 & \textbf{0,9963} & \textbf{0,9963} & \textbf{99,78\,\%}\\
+    E2 & MobileNetV2 + CE smoothing & 8,9 & 0,9950 & 0,9941 & 99,62\,\%\\
+    E2 & ResNet-18 + CE smoothing & 42,8 & 0,9951 & 0,9957 & 99,71\,\%\\
+    E3 & MobileNetV3-Large + CE ponderada & 16,4 & 0,9934 & 0,9935 & 99,46\,\%\\
+    E3 & MobileNetV3-Large + Focal & 16,4 & 0,9923 & 0,9918 & 99,44\,\%\\
+    \midrule
+    {\color{mute}Base} & {\color{mute}MobileNetV3, 1 época, solo cabeza} & {\color{mute}16,4} & {\color{mute}0,9184} & {\color{mute}0,9140} & {\color{mute}93,67\,\%}\\
+    \bottomrule
+  \end{tabular}
+  \par\bigskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}\small
+    \alert{Arquitectura:} E1 supera a ResNet-18 con 2,6 veces menos tamaño.
+    \column{0.48\textwidth}\small
+    \alert{Pérdida:} el smoothing gana a Focal y a la ponderada, aun con desbalance.
+  \end{columns}
+\end{frame}
+
+% 9 ----------------------------------------------------------------------
+\begin{frame}{Curvas de entrenamiento de E1}
+  \speaker{Juan Pablo}
+  \obl{5}\par\smallskip
+  \centering
+  \includegraphics[width=0.84\textwidth]{metrics/e1_mnv3_ce/curves.png}
+  \par
+  {\footnotesize Línea punteada: se descongela la red. Entrenamiento y validación terminan juntos (0,68 de pérdida, F1 0,996): \alert{sin sobreajuste}. Mejor época: 10 de 12.}
+\end{frame}
+
+% 10 ---------------------------------------------------------------------
+\begin{frame}{Rendimiento en prueba: 8.148 imágenes nunca vistas}
+  \speaker{Juan Pablo}
+  \obl{6}\par\smallskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\textwidth}
+    \begin{tabular}{@{}cc@{}}
+      \bignum{0,9963}{F1-macro} & \bignum{99,78\,\%}{exactitud}\\[10pt]
+      \bignum{100\,\%}{top-3} & \bignum{18}{errores de 8.148}
+    \end{tabular}
+    \column{0.55\textwidth}
+    \textbf{Dónde se equivoca}\par\smallskip
+    \footnotesize
+    \begin{tabular}{@{}llr@{}}
+      \toprule
+      Real & Predicha & Casos\\
+      \midrule
+      Maíz: tizón norteño & Maíz: mancha gris & 6\\
+      Maíz: mancha gris & Maíz: tizón norteño & 5\\
+      Papa: tizón tardío & Tomate: tizón tardío & 2\\
+      Otros (5 pares) & & 5\\
+      \bottomrule
+    \end{tabular}
+    \par\medskip\small
+    Los errores son entre lesiones \alert{alargadas de maíz}, parecidas a simple vista, o la misma enfermedad en otro cultivo. Peor clase: mancha gris del maíz (F1 0,93).
+  \end{columns}
+\end{frame}
+
+% 11 ---------------------------------------------------------------------
+\begin{frame}{Exportación con ExecuTorch y cuantización INT8}
+  \speaker{Lee · 9:00}
+  \obl{7}\par\smallskip
+  \centering
+  \begin{tikzpicture}[
+      stage/.style={draw=leaf,fill=leaf!8,rounded corners=3pt,align=center,font=\small,minimum height=0.9cm,text width=2.3cm},
+      arr/.style={-{Stealth[length=5pt]},thick,leafdark}]
+    \node[stage] (p1) {\texttt{best.pt}\\PyTorch};
+    \node[stage,right=0.4cm of p1] (p2) {\texttt{torch.export}};
+    \node[stage,right=0.4cm of p2] (p3) {Cuantización\\INT8 (PT2E)};
+    \node[stage,right=0.4cm of p3] (p4) {Delegado\\XNNPACK};
+    \node[stage,right=0.4cm of p4,fill=leaf!25] (p5) {\texttt{android.pte}\\4,3 MB};
+    \draw[arr] (p1)--(p2); \draw[arr] (p2)--(p3); \draw[arr] (p3)--(p4); \draw[arr] (p4)--(p5);
+  \end{tikzpicture}
+  \par\bigskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}\small
+    \textbf{Calibración elegida en validación}
+    \begin{tabular}{@{}lrr@{}}
+      \toprule
+      Variante & F1 valid & Errores\\
+      \midrule
+      FP32 & 0,9963 & 20\\
+      Q02: 256 al azar (34/38 clases) & 0,9896 & 65\\
+      \textbf{Q03: 512 balanceadas (38/38)} & \textbf{0,9928} & \textbf{43}\\
+      \bottomrule
+    \end{tabular}
+    \column{0.46\textwidth}\small
+    \begin{itemize}
+      \item Calibrar con todas las clases quitó un \alert{34\,\%} de los errores de INT8.
+      \item El conjunto de prueba no se tocó para elegir: solo para el benchmark final.
+      \item ExecuTorch 1.5.1 igual en Python y en la app.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% 12 ---------------------------------------------------------------------
+\begin{frame}{Ganancia medida: PyTorch frente a ExecuTorch}
+  \speaker{Lee}
+  \centering\small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Versión & Tamaño (MiB) & Memoria pico (MiB) & Latencia (ms) & F1 prueba\\
+    \midrule
+    PyTorch & 16,41 & 56,05 & 22,82 \(\pm\) 5,57 & 0,9963\\
+    ExecuTorch FP32 & 16,23 & 33,53 & 12,20 \(\pm\) 3,11 & 0,9963\\
+    \textbf{ExecuTorch INT8 Q03} & \textbf{4,34} & \textbf{10,68} & \textbf{8,56 \(\pm\) 0,79} & \textbf{0,9924}\\
+    \bottomrule
+  \end{tabular}
+  \par\medskip
+  {\footnotesize\color{mute}CPU de Colab, entrada 1\(\times\)3\(\times\)224\(\times\)224, 10 calentamientos y 200 inferencias por motor, F1 sobre las 8.148 imágenes de prueba.}
+  \par\bigskip
+  \begin{tabular}{@{}cccc@{}}
+    \bignum{\(-\)73,5\,\%}{tamaño} & \bignum{\(-\)81\,\%}{memoria} & \bignum{2,67\(\times\)}{más rápido} & \bignum{\(-\)0,39}{puntos de F1}
+  \end{tabular}
+  \par\medskip
+  {\small FP32 da \alert{exactamente} las mismas predicciones que PyTorch en las 8.148 imágenes.}
+\end{frame}
+
+% 13 ---------------------------------------------------------------------
+\begin{frame}{Demostración en vivo: profesor, pruebe el modelo}
+  \speaker{Lee y Juanma · 12:00}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.62\textwidth}
+    \textbf{Google Colab, sección 13 del notebook 00}
+    \begin{enumerate}\small
+      \item \textbf{Imagen al azar}: una de las 8.148 de prueba, con su etiqueta real.
+      \item \textbf{N.º imagen}: usted escoge cuál.
+      \item \textbf{10 al azar}: lote con aciertos y tiempo.
+      \item \textbf{Subir foto}: una imagen propia.
+    \end{enumerate}
+    \small
+    Clasifica el mismo \texttt{android.pte} de la app, con ExecuTorch. El marcador va sumando aciertos.
+    \par\medskip
+    {\footnotesize\color{mute}El notebook se ejecuta completo antes de empezar (unos 3 minutos); no entrena nada, usa los modelos publicados.}
+    \column{0.34\textwidth}
+    \centering
+    \qrcode[height=3.2cm]{\colab}\par\smallskip
+    {\footnotesize Abrir en Colab}
+    \par\bigskip
+    {\footnotesize\faMobile*\ Mientras tanto, el celular con la app pasa de mano en mano.}
+  \end{columns}
+\end{frame}
+
+% 14 ---------------------------------------------------------------------
+\begin{frame}{Valor agregado: la app Android, sin internet}
+  \speaker{Juanma · 16:30}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.38\textwidth}
+    \centering
+    \includegraphics[height=0.66\textheight]{figures/app_inicio.png}\hspace{2pt}%
+    \includegraphics[height=0.66\textheight]{figures/app_diagnostico.png}
+    \column{0.58\textwidth}
+    \small
+    Kotlin + Compose + ExecuTorch 1.5.1. Cámara o galería, agente causal, recomendación y aviso si la confianza es baja.
+    \par\medskip
+    \begin{tabular}{@{}llr@{}}
+      \toprule
+      Celular & RAM & Por foto\\
+      \midrule
+      Samsung S23 Ultra (gama alta) & 12 GB & \textbf{3,6 ms}\\
+      Motorola Moto e13 (gama baja) & 2 GB & \textbf{\(\sim\)300 ms}\\
+      \bottomrule
+    \end{tabular}
+    \par\medskip
+    \begin{itemize}
+      \item APK de 31 MB con el modelo de 4,3 MB adentro.
+      \item Probada con fotos de hojas sacadas de internet de las 38 clases: diagnostica bien.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% 15 ---------------------------------------------------------------------
+\begin{frame}[fragile]{Repositorio: todo reproducible}
+  \speaker{Juanma}
+  \obl{8}\par\smallskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.62\textwidth}
+    \footnotesize
+\begin{verbatim}
+pip install -r requirements-export.txt
+python -m src.download_data
+python -m src.run_fast src.train --name e1_mnv3_ce
+python -m src.export_executorch --checkpoint best.pt --int8
+\end{verbatim}
+    \footnotesize
+    \begin{itemize}\setlength\itemsep{1pt}
+      \item \texttt{src/}: datos, modelos, entrenamiento, evaluación, exportación y benchmark.
+      \item \texttt{notebooks/}: 4 notebooks con botón ``Abrir en Colab''.
+      \item \texttt{reports/}: cada número de esta presentación, con su archivo.
+      \item \texttt{docs/}: informe, experimentos, decisiones y bitácoras.
+    \end{itemize}
+    \column{0.34\textwidth}
+    \centering
+    \qrcode[height=3.2cm]{\repo}\par\smallskip
+    {\footnotesize github.com/Juanma0247/\\diagnostico-de-enfermedades-en-cultivos}
+  \end{columns}
+\end{frame}
+
+% 16 ---------------------------------------------------------------------
+\begin{frame}{Conclusiones y limitaciones}
+  \speaker{Juanma}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \textbf{Respuesta a la pregunta}
+    \begin{itemize}\small
+      \item \alert{Sí}: un MobileNetV3 de 4,3 MB clasifica 38 clases con F1-macro 0,992 dentro del teléfono.
+      \item Corre desde un gama alta (3,6 ms) hasta uno de 2 GB de RAM (\(\sim\)300 ms).
+      \item ExecuTorch INT8: 2,67\(\times\) más rápido y 73\,\% más pequeño por 0,39 puntos de F1.
+    \end{itemize}
+    \column{0.46\textwidth}
+    \textbf{Lo que falta}
+    \begin{itemize}\small
+      \item PlantVillage es de laboratorio: falta medir en campo (PlantDoc, 236 fotos) y con fondo segmentado (E4).
+      \item Solo reconoce las 38 clases: una hoja de otro cultivo recibe igual una de ellas.
+      \item Siguiente: cultivos colombianos (café, papa, plátano, cacao) y recomendaciones validadas con agrónomos.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% 17 ---------------------------------------------------------------------
+\begin{frame}{¡Gracias! Preguntas}
+  \centering
+  \vfill
+  \begin{tabular}{@{}c@{\hspace{36pt}}c@{\hspace{36pt}}c@{}}
+    \qrcode[height=2.8cm]{\repo} & \qrcode[height=2.8cm]{\colab} & \qrcode[height=2.8cm]{\apk}\\[6pt]
+    \textbf{Repositorio} & \textbf{Demo en Colab} & \textbf{App Android (APK)}
+  \end{tabular}
+  \vfill
+  {\small\color{mute}Tomás Rocha · Juan Pablo Ocampo · Lee Yucra · Juan Manuel Díaz}
+\end{frame}
+
+\appendix
+
+% Anexos para preguntas -------------------------------------------------
+\begin{frame}{Anexo A. Matriz de confusión de E1 en prueba}
+  \centering
+  \includegraphics[height=0.84\textheight]{metrics/e1_mnv3_ce/test_confusion.png}
+\end{frame}
+
+\begin{frame}{Anexo B. Distribución de clases}
+  \centering
+  \includegraphics[height=0.84\textheight]{eda/class_distribution.png}
+\end{frame}
+
+\begin{frame}{Anexo C. Curvas de los cinco experimentos}
+  \centering
+  \includegraphics[width=\textwidth]{comparacion_E1_E3/curvas_comparativas_E1_E3.png}
+\end{frame}
+
+\begin{frame}{Anexo D. Benchmark de eficiencia (Lee, E6-Q03)}
+  \centering
+  \includegraphics[height=0.84\textheight]{benchmark/E6-Q03/figures/fig_01_eficiencia.png}
+\end{frame}
+
+\begin{frame}{Anexo E. Optimización INT8: Q02 frente a Q03}
+  \centering
+  \includegraphics[width=\textwidth]{benchmark/E6-Q03/figures/fig_03_optimizacion_int8.png}
+\end{frame}
+
+\end{document}
