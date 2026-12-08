@@ -7,3 +7,12 @@
 *.pdf binary
 *.apk binary
 *.jar binary
+
+# W67 original evidence - preserve audited bytes
+reports/validation/W67/consolidated/W67.6.4.5.7_completion.json -text !eol
+reports/validation/W67/consolidated/W67.6.4_final_evidence_manifest.csv -text !eol
+reports/validation/W67/consolidated/W67.6.4_final_environment_inventory.json -text !eol
+reports/validation/W67/consolidated/W67.6.4.5.7_final_checks.json -text !eol
+reports/validation/W67/requirements/requirements-offline-lock.txt -text !eol
+reports/validation/W67/scripts/W67.6.4.5.7_consolidation_v3.ps1 -text !eol
+reports/validation/W67/publication_manifest.csv -text !eol

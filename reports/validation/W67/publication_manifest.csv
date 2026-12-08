@@ -1,0 +1,7 @@
+﻿"path","bytes","sha256","original_preserved"
+"reports/validation/W67/consolidated/W67.6.4.5.7_completion.json","3387","204e51f543edfbd5d5fb6dd6e3f1527dade16cfad6d365710da3230b48c718fe","True"
+"reports/validation/W67/consolidated/W67.6.4_final_evidence_manifest.csv","5885","fb70011de8e5962c2331c34a67c016829f349065ab20d678b2cd130e249cc468","True"
+"reports/validation/W67/consolidated/W67.6.4_final_environment_inventory.json","2408","9b605ea0925e1c0821e7f2d131ef8f61e07733b53edc012020c7f5b957d4e7f9","True"
+"reports/validation/W67/consolidated/W67.6.4.5.7_final_checks.json","2176","9609a5a2cfe4982744230136f6d8d0d36494ab8fd2eae6ee6a45f78c622c97e0","True"
+"reports/validation/W67/requirements/requirements-offline-lock.txt","8109","781a814521f958d78ddf814b988cba857cd8ecc4a0e7b430df55601df688a1e1","True"
+"reports/validation/W67/scripts/W67.6.4.5.7_consolidation_v3.ps1","27844","0815ed407721c990bcc26afdd18c66b8a4759e4645769df9a421a32eae35d153","True"

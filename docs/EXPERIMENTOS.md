@@ -373,3 +373,61 @@ La validación sintética utiliza 100 tensores RGB float32 de dimensiones
 
 El benchmark oficial E1 sobre 8.148 imágenes TEST permanece como
 referencia principal de calidad y eficiencia.
+
+## W67 - Validacion independiente de Gradio E1 FP32
+
+- Fecha: 2026-12-08.
+- Responsable: Lee.
+- Asignacion: LEE-02.
+- Modelo: E1 FP32, preparado localmente en `space/model.pte`.
+- Entorno: Windows x86_64, Python 3.10.11, CPU.
+- ExecuTorch 1.5.1+cpu, PyTorch 2.14.1+cpu y Gradio 6.33.0.
+
+| Control | Resultado |
+| --- | ---: |
+| Wheels verificados | 83/83 |
+| Distribuciones instaladas, incluido pip | 84 |
+| Controles runtime | 21/21 |
+| Controles carga del modelo | 19/19 |
+| Controles equivalencia | 16/16 |
+| Controles Gradio automatizados | 16/16 |
+| Controles Gradio manuales | 14/14 |
+| Controles finales | 16/16 |
+| Inferencias sinteticas | 100 |
+| Inferencias reales de referencia | 8 |
+| Inferencias callback Gradio | 8 |
+| Inferencias automatizadas totales | 116 |
+| Logits verificados | 4408 |
+| Comparaciones exactas de referencia | 4/4 |
+| Logits exactos callback | 304/304 |
+| Excepciones de integridad documentadas | 3 |
+| Errores de integridad pendientes | 0 |
+| Advertencias de integridad pendientes | 0 |
+| pip check | PASS |
+
+Procedimiento de instalacion, con el wheelhouse original y un entorno virtual independiente:
+
+```powershell
+python -m pip install --no-index --find-links $Wheelhouse --only-binary :all: --require-hashes -r reports/validation/W67/requirements/requirements-offline-lock.txt
+python -m pip check
+```
+
+Consolidacion historica:
+
+```powershell
+powershell.exe -NoProfile -File reports/validation/W67/scripts/W67.6.4.5.7_consolidation_v3.ps1
+```
+
+El consolidador requiere las rutas y evidencias locales originales.
+
+Estado: INDEPENDENT_ENVIRONMENT_CONSOLIDATED.
+
+Calificacion: WITH_DOCUMENTED_EXCEPTIONS.
+
+Las ocho imagenes reales se reutilizaron en referencia y Gradio.
+Los controles manuales fueron confirmados por el usuario; sus inferencias no se contabilizan.
+Se reutilizaron cuatro capturas historicas.
+No se trata de un nuevo benchmark de precision diagnostica.
+No se valida el alojamiento Linux de Hugging Face ni Android fisico.
+
+Evidencias: [W67.6.4.5.7](../reports/validation/W67/README.md).

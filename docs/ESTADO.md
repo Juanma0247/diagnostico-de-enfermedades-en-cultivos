@@ -42,6 +42,12 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-08: entorno independiente Windows CPU para Gradio E1 FP32 consolidado (W67.6.4.5.7).
+  83 dependencias bloqueadas, 116 inferencias automatizadas, 4408 logits verificados y 30/30 controles de Gradio.
+  Evidencias: [W67](../reports/validation/W67/README.md).
+  LEE-02 permanece en curso: inferencia publica pendiente por la restriccion HTTP 402 encontrada en Hugging Face (Lee).
+
+
 - 2026-12-08: publicación de modelos definitivos E1 y evidencias funcionales en el commit `114c4a74161f501724f6a848f5c9689fcbf9afbe`; verificación independiente desde GitHub de 35/35 archivos, sin diferencias SHA-256. Entrega y recepción de `android.pte` INT8 Q03 confirmadas. LEE-05 completado; actualización del APK y validación física Android pendientes (Lee).
 
 - 2026-12-08: modelos definitivos E1 incorporados localmente; `android.pte` idéntico a INT8 Q03; validación funcional Windows aprobada (432 inferencias, 16.416 logits, 19/19 criterios); 25 evidencias y metadatos definitivos verificados (Lee).

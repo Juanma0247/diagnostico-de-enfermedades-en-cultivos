@@ -9,6 +9,15 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-08 - Consolidacion del entorno independiente Gradio W67
+- Hecho: resolucion, construccion y verificacion de 83 wheels; instalacion offline en entorno independiente; auditoria de integridad; validacion del runtime, carga del modelo, equivalencia numerica y funcionamiento de Gradio. Preparacion de evidencias para GitHub.
+- Archivos: `reports/validation/W67/`, `.gitattributes`, `README.md`, `docs/ESTADO.md`, `docs/EXPERIMENTOS.md`, `docs/DECISIONES.md`, `docs/bitacora/lee.md` y `space/README.md`.
+- Resultados: 116 inferencias automatizadas, 4408 logits verificados, 4/4 comparaciones exactas, 304/304 logits exactos del callback, 30/30 controles de Gradio, 27/27 evidencias historicas y 16/16 controles finales. Entorno consolidado con tres excepciones documentadas y cero incidencias de integridad pendientes.
+- Problemas: excepciones de NumPy y ANTLR documentadas; diferencias de esquema y validadores corregidas; proteccion de finales de linea Git. El despliegue publico sigue pendiente por HTTP 402 en Hugging Face. No se modificaron los modelos ni el entorno principal.
+- Siguiente: publicar y verificar las evidencias en GitHub, resolver la inferencia publica de LEE-02, cerrar LEE-06 y preparar la diapositiva de LEE-07.
+- Evidencias: [W67.6.4.5.7](../../reports/validation/W67/README.md).
+
+
 ### 2026-12-08 · Publicación definitiva y cierre de LEE-05
 - Hecho: creación del commit definitivo de modelos E1 y evidencias funcionales, publicación fast-forward en main y verificación independiente mediante un clon desde GitHub. Entrega del modelo Android INT8 Q03 a Juanma y recepción confirmada por el usuario. Registro documental de cierre de LEE-05.
 - Archivos: `README.md`, `docs/ESTADO.md` y `docs/bitacora/lee.md`. Los modelos definitivos y las evidencias funcionales permanecen en `models/release/` y `reports/validation/E6-Q03/windows/`, publicados mediante el commit `114c4a74161f501724f6a848f5c9689fcbf9afbe`.

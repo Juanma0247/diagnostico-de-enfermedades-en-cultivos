@@ -2,6 +2,16 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-08 · Lee · Entorno independiente y reproducibilidad W67
+- Decide: Lee, dentro del alcance de LEE-02.
+- Decision: conservar un entorno independiente Windows CPU con 83 dependencias bloqueadas mediante hashes.
+- Motivo: reproducir la validacion local sin alterar el entorno principal, los modelos definitivos ni Android.
+- El lock especifico de Windows se almacena en `reports/validation/W67/requirements/`, fuera de `space/`.
+- Se preservan los bytes originales de las evidencias mediante reglas especificas en `.gitattributes`.
+- Las dependencias portables del Space permanecen sin cambios hasta validar el alojamiento objetivo.
+- No se modifica el contrato de preprocesamiento, las 38 clases ni la version de ExecuTorch.
+- Afecta: exportacion y nube; sin cambios en los contratos compartidos.
+- Evidencia: [W67.6.4.5.7](../reports/validation/W67/README.md).
 ### 2026-12-08 · Lee · Incorporación definitiva de INT8 Q03 para Android
 - Decisión: incorporar E1 PyTorch, FP32 e INT8 Q03 en `models/release/`, conservando los artefactos de la línea base.
 - Android: reemplazar `android.pte` por una copia binaria exacta de `e1_mnv3_ce_int8.pte`.

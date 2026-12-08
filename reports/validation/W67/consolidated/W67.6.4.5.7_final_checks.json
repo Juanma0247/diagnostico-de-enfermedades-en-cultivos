@@ -1,0 +1,82 @@
+[
+    {
+        "id":  "F01",
+        "status":  "PASS",
+        "description":  "Historical report hashes verified 9/9"
+    },
+    {
+        "id":  "F02",
+        "status":  "PASS",
+        "description":  "Historical approval states verified 9/9"
+    },
+    {
+        "id":  "F03",
+        "status":  "PASS",
+        "description":  "Offline dependency lock verified"
+    },
+    {
+        "id":  "F04",
+        "status":  "PASS",
+        "description":  "Installed distributions and versions verified"
+    },
+    {
+        "id":  "F05",
+        "status":  "PASS",
+        "description":  "Protected environment inventories preserved 3/3"
+    },
+    {
+        "id":  "F06",
+        "status":  "PASS",
+        "description":  "Protected artifacts verified 3/3"
+    },
+    {
+        "id":  "F07",
+        "status":  "PASS",
+        "description":  "Original Gradio application preserved"
+    },
+    {
+        "id":  "F08",
+        "status":  "PASS",
+        "description":  "Runtime, model and reference equivalence verified"
+    },
+    {
+        "id":  "F09",
+        "status":  "PASS",
+        "description":  "Gradio functional validation verified"
+    },
+    {
+        "id":  "F10",
+        "status":  "PASS",
+        "description":  "Three documented exceptions; no unresolved issues"
+    },
+    {
+        "id":  "F11",
+        "status":  "PASS",
+        "description":  "No broken dependency requirements"
+    },
+    {
+        "id":  "F12",
+        "status":  "PASS",
+        "description":  "Gradio server closed and port released"
+    },
+    {
+        "id":  "F13",
+        "status":  "PASS",
+        "description":  "Git HEAD, working tree, stash and tags preserved"
+    },
+    {
+        "id":  "F14",
+        "status":  "PASS",
+        "description":  "Secondary Gradio evidence and historical screenshots verified"
+    },
+    {
+        "id":  "F15",
+        "status":  "PASS",
+        "description":  "Consolidated evidence manifest generated"
+    },
+    {
+        "id":  "F16",
+        "status":  "PASS",
+        "description":  "Consolidated evidence manifest verified 27/27"
+    }
+]

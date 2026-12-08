@@ -212,3 +212,15 @@ El diagnóstico es una orientación inicial y **no reemplaza** a un agrónomo. E
 - Savary et al. (2019). The global burden of pathogens and pests on major food crops. Nature Ecology & Evolution 3:430-439.
 - Documentación de ExecuTorch: https://docs.pytorch.org/executorch/stable/
 - Material del curso: https://github.com/UN-GCPDS/ProcesamientoDigitalImagenes
+
+## Validacion independiente de la demo web (2026-12-08)
+
+La aplicacion Gradio con el modelo definitivo E1 FP32 fue validada en un entorno Windows CPU independiente.
+
+- 83 dependencias bloqueadas e instaladas offline.
+- 116 inferencias automatizadas y 4408 logits verificados.
+- Equivalencia exacta con las referencias W66 y W67.
+- 16/16 controles automatizados y 14/14 controles manuales de Gradio.
+- El despliegue publico en Hugging Face sigue pendiente.
+
+Evidencias y reproducibilidad: [W67.6.4.5.7](reports/validation/W67/README.md).
