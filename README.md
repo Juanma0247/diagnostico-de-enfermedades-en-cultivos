@@ -59,7 +59,7 @@ Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Modelos E1 publicados en GitHub y verificados mediante un clon independiente (35/35 archivos, sin diferencias SHA-256).
 - ✅ Modelo definitivo `android.pte` (INT8 Q03) entregado a Juanma; recepción confirmada.
 - ✅ App Android 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) publicada como [Release 0.2.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.2.0-beta).
-- 🔜 Validación del modelo definitivo en Android físico y medición de latencia en el teléfono (Juanma).
+- ✅ App 0.2.0-beta probada en un Samsung S23 Ultra: 3,6 ms de media por foto con E1 INT8 (19 ms la primera), frente a 99 ms de la línea base FP32.
 - ✅ Demostración en Google Colab (sección 13 del notebook de presentación): imagen de prueba al azar, por número, lote de 10 o foto propia, clasificada con `android.pte` (ExecuTorch INT8). Reemplaza al Space de Hugging Face.
 
 ## Resultados

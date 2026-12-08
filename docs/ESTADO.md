@@ -23,7 +23,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
-| App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases; falta probarla en el celular y medir la latencia |
+| App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases y juanma.cc; probada en el S23 Ultra: 3,6 ms por foto |
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟡 Segmentación clásica mejorada (IoU 0,72→0,88 vs oficial, ver bitácora Tomás); falta que Juan Pablo entrene con `--segmented` |
 | E5: PlantDoc | Tomás + Juan Pablo | 🟡 Descargado y mapeo verificado (test: 236 img, 27/38 clases); falta que Juan Pablo evalúe E1 con `--checkpoint` |
 | E6: cuantización INT8 | Lee | 🟢 Q03 seleccionado: calibracion balanceada de 512 imagenes, 38/38 clases; F1 macro TEST 0,992439; 4,34 MiB; 8,56 ms; 6/6 criterios experimentales cumplidos |
@@ -34,7 +34,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
 - **Juan Pablo:** E1, E2 y E3 terminados. Pendiente: E4 (`--segmented`) si da el tiempo, y las diapositivas de los puntos 4 a 6. E5 ya se puede correr sin su Drive: `python -m src.plantdoc --checkpoint models/release/e1_mnv3_ce.pt`.
 - **Lee:** exportación definitiva E1, benchmark TEST, validación funcional Windows, publicación y verificación remota completados. LEE-05: modelo `android.pte` INT8 Q03 entregado y recibido por Juanma. El despliegue online (LEE-02) pasa a la demostración en Colab (sección 13 del notebook 00), ya lista. Pendiente: probarla desde otro computador (LEE-06) y la diapositiva del punto 7 (LEE-07).
-- **Juanma:** instalar la 0.2.0-beta en el S23 Ultra, probar con hojas reales y anotar la latencia en `docs/EXPERIMENTOS.md`; actualizar la página de juanma.cc; integrar las diapositivas.
+- **Juanma:** app 0.2.0-beta probada en el S23 Ultra y página de juanma.cc actualizada. Pendiente: probar la demostración en Colab real, fotos de hojas reales de campo, un segundo celular de gama media e integrar las diapositivas.
 
 ## Bloqueos
 
