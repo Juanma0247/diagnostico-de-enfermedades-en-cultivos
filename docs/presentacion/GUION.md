@@ -4,7 +4,7 @@ Sustentación: viernes 11 de diciembre de 2026. Tiempo máximo: **20 minutos**, 
 
 ## Diapositivas
 
-- PDF para proyectar: [presentacion.pdf](presentacion.pdf) (18 diapositivas y 6 anexos para preguntas).
+- PDF para proyectar: [presentacion.pdf](presentacion.pdf) (18 diapositivas y 7 anexos para preguntas).
 - Fuente: [presentacion.tex](presentacion.tex), en LaTeX Beamer (tema Metropolis, 16:9).
 - Compilar desde esta carpeta: `pdflatex presentacion.tex` dos veces.
 - Todas las figuras se leen directamente de `reports/`. Si cambia una figura o un número, se recompila y la presentación queda al día.
@@ -40,7 +40,7 @@ Cada diapositiva lleva arriba a la derecha el nombre de quien la presenta y, en 
 | 18:45 | 0:45 | 17 | Conclusiones | Juanma | La respuesta es sí en laboratorio; en campo cae (E4 y E5) y el siguiente paso es entrenar con fotos de campo |
 | 19:30 | 0:30 | 18 | Gracias | Todos | QR finales; margen para el cierre |
 
-Los anexos (matriz de confusión, distribución de clases, curvas de los cinco experimentos, benchmark, Q02 frente a Q03 y matriz de confusión sin fondo de E4) no se presentan: se abren solo si el profesor pregunta.
+Los anexos (matriz de confusión, distribución de clases, curvas de los cinco experimentos, benchmark, Q02 frente a Q03, matriz de confusión sin fondo de E4 y capturas de velocidad en cada celular) no se presentan: se abren solo si el profesor pregunta.
 
 ## Protocolo de la demostración
 

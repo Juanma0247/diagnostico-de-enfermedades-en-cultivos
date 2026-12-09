@@ -2,6 +2,11 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-08 · Juanma · Cada actualización del repositorio se revisa para la presentación y el Colab; en celulares se mide solo velocidad
+- Decisión: la regla 6 de `AGENTS.md` (sección 4) se amplía. En cada actualización del repositorio, sea del tipo que sea, el agente revisa si el cambio va a las diapositivas y al notebook 00 y decide dónde: diapositiva principal (actualizando lo que ya existe), anexo o sección del notebook, cuidando los 20 minutos. El notebook lee los datos de `reports/`. Las pruebas en celulares miden solo velocidad, porque el modelo es el mismo en todos y la exactitud ya se mide en E1, E4 y E5. Sus datos van en `reports/dispositivos/latencias.csv`.
+- Por qué: las pruebas en celulares quedaron en `reports/` y en la tabla de la diapositiva de la app, pero no en el notebook ni en un anexo con las capturas. La regla anterior dependía de juzgar qué era "relevante".
+- Afecta: a todos y a sus agentes de IA.
+
 ### 2026-12-08 · Juanma · Todo cambio relevante se refleja en el Colab de presentación y en las diapositivas
 - Decisión: nueva regla en `AGENTS.md` (sección 4, punto 6). Cada resultado, experimento, modelo, hallazgo o decisión que cambie lo que se cuenta en la sustentación se lleva también a `notebooks/00_presentacion.ipynb` (reejecutado, con salidas guardadas) y a `docs/presentacion/presentacion.tex` (PDF recompilado y, si hace falta, el cronograma de `GUION.md`).
 - Por qué: la sustentación es en tres días y el notebook 00 y las diapositivas son lo que ve el profesor. Si un número queda solo en `EXPERIMENTOS.md`, la presentación muestra datos viejos (pasó con E4 y E5, que figuraban como pendientes).

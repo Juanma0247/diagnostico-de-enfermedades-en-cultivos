@@ -15,7 +15,7 @@ Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En cur
 | d) Modelo exportado con ExecuTorch | Lee | 🟢 E1 FP32 e INT8 Q03 exportados, validados en Windows y publicados en GitHub; benchmark TEST y Tabla 4 disponibles; 35/35 archivos verificados remotamente; modelo Android entregado y recibido por Juanma |
 | e) Demostración del modelo | Juanma y Lee | 🟢 En Google Colab: sección 13 de `notebooks/00_presentacion.ipynb` (imagen de prueba al azar, por número, lote de 10 o foto propia, con `android.pte`). El Space de Hugging Face se descartó por el HTTP 402 |
 | f) Repositorio con README | Juanma | 🟢 Estructura y documentación iniciales |
-| g) Presentación | Juanma (todos) | 🟢 Diapositivas en Beamer: `docs/presentacion/presentacion.pdf` (18 + 6 anexos; E4 y E5 incluidos en la diapositiva 11); cronograma de 20 min, quién dice qué y protocolo de la demo en `docs/presentacion/GUION.md`. Falta el ensayo del 10 de diciembre |
+| g) Presentación | Juanma (todos) | 🟢 Diapositivas en Beamer: `docs/presentacion/presentacion.pdf` (18 + 7 anexos; E4 y E5 en la diapositiva 11; velocidad en celulares en la diapositiva 15 y el anexo G); cronograma de 20 min, quién dice qué y protocolo de la demo en `docs/presentacion/GUION.md`. Falta el ensayo del 10 de diciembre |
 
 Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
@@ -42,6 +42,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-08: pruebas en celulares enfocadas en velocidad (`reports/dispositivos/latencias.csv`), anexo G con la captura de cada celular y sección "Velocidad en cada celular" en el notebook 00; regla 6 de `AGENTS.md` ampliada a toda actualización del repositorio (Juanma).
 - 2026-12-08: capturas de la app por celular en `reports/dispositivos/` (S23 Ultra, Redmi 12 y Moto e13); Redmi 12 de 4 GB: 101 ms por foto, anotado en la presentación, el informe y el notebook 00 (Juanma).
 - 2026-12-08: E4 y E5 llevados a la presentación (diapositiva 11 y anexo F), al notebook 00, al informe y al README; regla nueva en `AGENTS.md` (sección 4, punto 6): todo cambio relevante va también al Colab de presentación y a las diapositivas (Juanma).
 - 2026-12-08: E4 sin reentrenar (E1 en prueba segmentada: F1 0,7925) y E5 (E1 en PlantDoc: exactitud 34,8 %). Corregido el bug de rutas de `raw/segmented` (1.196 imágenes no se encontraban) con `to_segmented` en `src/data.py` (Juanma).

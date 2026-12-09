@@ -33,6 +33,7 @@
   \node[anchor=north east,fill=leaf,text=white,font=\scriptsize\bfseries,inner sep=3pt,rounded corners=2pt]
   at ([xshift=-4pt,yshift=-4pt]current page.north east) {#1};\end{tikzpicture}}
 \newcommand{\bignum}[2]{\begin{tabular}{@{}c@{}}{\Huge\bfseries\color{leaf}#1}\\[2pt]{\footnotesize\color{mute}#2}\end{tabular}}
+\newcommand{\shot}[3]{\begin{tabular}{@{}c@{}}\includegraphics[height=0.6\textheight]{dispositivos/#1}\\[2pt]{\small\textbf{#2}}\\{\footnotesize\color{mute}#3}\end{tabular}}
 \newcommand{\obl}[1]{{\scriptsize\color{mute}[Obligatorio #1]}}
 
 \title{Diagnóstico de enfermedades en hojas de cultivo, dentro del celular}
@@ -489,6 +490,15 @@ python -m src.export_executorch --checkpoint best.pt --int8
 \begin{frame}{Anexo F. Matriz de confusión de E1 sin fondo (E4)}
   \centering
   \includegraphics[height=0.84\textheight]{metrics/e1_mnv3_ce/segmented/test_confusion.png}
+\end{frame}
+
+\begin{frame}{Anexo G. Velocidad de la app en cada celular (mismo modelo E1 INT8)}
+  \centering
+  \shot{samsung-galaxy-s23-ultra-12gb/2026-12-08_tomate-mancha-bacteriana_2-resultado.png}{Samsung S23 Ultra · 12 GB}{3,6 ms de media (7 fotos)}\hspace{18pt}%
+  \shot{xiaomi-redmi-12-4gb/2026-12-08_manzano-sarna_2-resultado.jpeg}{Xiaomi Redmi 12 · 4 GB}{101 ms}\hspace{18pt}%
+  \shot{motorola-moto-e13-2gb/2026-12-08_maiz-tizon-norte_2-resultado.png}{Motorola Moto e13 · 2 GB}{303 ms}
+  \par\smallskip
+  {\scriptsize\color{mute}Latencia de \texttt{module.forward} que muestra la app. Datos en \texttt{reports/dispositivos/latencias.csv}.}
 \end{frame}
 
 \end{document}
