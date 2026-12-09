@@ -61,6 +61,7 @@ Actualizado el 2026-12-08. Detalle en [docs/ESTADO.md](docs/ESTADO.md).
 - ✅ Modelo definitivo `android.pte` (INT8 Q03) entregado a Juanma; recepción confirmada.
 - ✅ App Android 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) publicada como [Release 0.2.0-beta](https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos/releases/tag/v0.2.0-beta).
 - ✅ App 0.2.0-beta probada en un Samsung S23 Ultra: 3,6 ms de media por foto con E1 INT8 (19 ms la primera), frente a 99 ms de la línea base FP32.
+- ✅ App probada en un Xiaomi Redmi 12 (4 GB de RAM): 101 ms por foto. Capturas de cada celular en [reports/dispositivos/](reports/dispositivos/README.md).
 - ✅ App probada en un Motorola Moto e13 de gama baja (2 GB de RAM): unos 300 ms por foto. Con fotos de hojas descargadas de internet de las 38 clases conocidas diagnostica correctamente.
 - ✅ Diapositivas de la sustentación en LaTeX Beamer: [docs/presentacion/presentacion.pdf](docs/presentacion/presentacion.pdf) (fuente `presentacion.tex`, guion y tiempos en [GUION.md](docs/presentacion/GUION.md)).
 - ✅ Demostración en Google Colab (sección 13 del notebook de presentación): imagen de prueba al azar, por número, lote de 10 o foto propia, clasificada con `android.pte` (ExecuTorch INT8). Reemplaza al Space de Hugging Face.

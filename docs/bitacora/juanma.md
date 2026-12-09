@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-08 · Capturas de la app por celular y prueba en un Redmi 12
+- Hecho: carpeta nueva `reports/dispositivos/`, con una subcarpeta por celular y un README que explica cómo agregar pruebas nuevas (nombres de carpeta y de archivo, tablas de celulares y de pruebas). Se guardaron las capturas del Xiaomi Redmi 12 (4 GB, llegaron por WhatsApp) y del Motorola Moto e13 (2 GB), y una copia de las del S23 Ultra. El Redmi 12 se anotó en `EXPERIMENTOS.md`, en la diapositiva de la app, el guion, el informe, el notebook 00 y el README.
+- Archivos: `reports/dispositivos/`, `docs/EXPERIMENTOS.md`, `docs/presentacion/presentacion.tex`, `presentacion.pdf`, `GUION.md`, `docs/informe/proyecto.tex`, `proyecto.pdf`, `notebooks/00_presentacion.ipynb`, `README.md`, `docs/ESTADO.md`.
+- Resultados: Redmi 12: 101 ms por foto; una hoja de manzano en el árbol, con fondo real, salió como sarna del manzano con solo 14 % de confianza (la app avisa confianza baja). Moto e13: 303 ms; una hoja de maíz salió como tizón foliar del norte con 80 %. S23 Ultra: 2 ms; mancha bacteriana del tomate con 85 %.
+- Problemas: falta confirmar el procesador y la versión de Android del Redmi 12 y la versión de Android del Moto e13. La clase real de las fotos del Redmi 12 y del Moto e13 no se verificó.
+- Siguiente: guardar en `reports/dispositivos/` las pruebas de otros celulares a medida que lleguen.
+
 ### 2026-12-08 · E4 y E5 en la presentación, el Colab y el informe
 - Hecho: los resultados de E4 y E5 pasaron a todo lo que ve el profesor. Diapositiva 11 nueva, "Fuera del laboratorio", que presenta Juan Pablo; conclusiones actualizadas y anexo F con la matriz de confusión sin fondo. Cronograma del guion ajustado a 20:00. Notebook 00 con E4 y E5 en la sección 7 y en la tabla de la sección 12, reejecutado completo. Informe con un párrafo y dos filas nuevas. README con la tabla "Fuera del laboratorio". Regla nueva en `AGENTS.md` (sección 4, punto 6) para que todo cambio relevante llegue al Colab de presentación y a las diapositivas.
 - Archivos: `docs/presentacion/presentacion.tex`, `presentacion.pdf`, `GUION.md`, `notebooks/00_presentacion.ipynb`, `docs/informe/proyecto.tex`, `proyecto.pdf`, `README.md`, `AGENTS.md`, `docs/DECISIONES.md`, `docs/ESTADO.md`.

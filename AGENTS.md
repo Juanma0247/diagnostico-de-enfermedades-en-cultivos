@@ -102,6 +102,6 @@ notebooks/           00 presentación de todo el proyecto y demostración en viv
 space/               App de Gradio (validada en local; el Space se descartó, ver docs/DECISIONES.md)
 android/             App Android en Kotlin + Compose con executorch-android
 models/release/      Modelos publicados (.pt y .pte)
-reports/             Figuras, métricas y benchmarks para la presentación
+reports/             Figuras, métricas y benchmarks para la presentación; capturas de la app por celular en reports/dispositivos/
 docs/                Informe LaTeX, estado, experimentos, decisiones, bitácoras, guion de la presentación
 ```

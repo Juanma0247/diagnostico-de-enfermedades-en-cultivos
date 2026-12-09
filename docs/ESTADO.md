@@ -23,7 +23,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
-| App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases y juanma.cc; probada en el S23 Ultra (3,6 ms por foto) y en un Moto e13 de 2 GB de RAM (unos 300 ms); diagnostica bien fotos de internet de las 38 clases |
+| App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases y juanma.cc; probada en el S23 Ultra (3,6 ms por foto), en un Redmi 12 de 4 GB (101 ms) y en un Moto e13 de 2 GB de RAM (unos 300 ms); capturas en `reports/dispositivos/`; diagnostica bien fotos de internet de las 38 clases |
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟢 E1 evaluado sin reentrenar en la prueba con fondo eliminado: F1 0,9963 → **0,7925** (Juanma). Opcional: reentrenar con `--segmented` (ya funciona, se corrigió el bug de rutas) |
 | E5: PlantDoc | Tomás + Juan Pablo | 🟢 E1 en 236 fotos de campo: exactitud **34,8 %**, F1 0,23, top-3 56 % (Juanma) |
 | E6: cuantización INT8 | Lee | 🟢 Q03 seleccionado: calibracion balanceada de 512 imagenes, 38/38 clases; F1 macro TEST 0,992439; 4,34 MiB; 8,56 ms; 6/6 criterios experimentales cumplidos |
@@ -42,6 +42,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-08: capturas de la app por celular en `reports/dispositivos/` (S23 Ultra, Redmi 12 y Moto e13); Redmi 12 de 4 GB: 101 ms por foto, anotado en la presentación, el informe y el notebook 00 (Juanma).
 - 2026-12-08: E4 y E5 llevados a la presentación (diapositiva 11 y anexo F), al notebook 00, al informe y al README; regla nueva en `AGENTS.md` (sección 4, punto 6): todo cambio relevante va también al Colab de presentación y a las diapositivas (Juanma).
 - 2026-12-08: E4 sin reentrenar (E1 en prueba segmentada: F1 0,7925) y E5 (E1 en PlantDoc: exactitud 34,8 %). Corregido el bug de rutas de `raw/segmented` (1.196 imágenes no se encontraban) con `to_segmented` en `src/data.py` (Juanma).
 - 2026-12-08: diapositivas de la sustentación en LaTeX Beamer con figuras de `reports/`, cronograma de 20 minutos por expositor y protocolo de la demostración. App probada en un Moto e13 (2 GB, unos 300 ms) y con fotos de internet (Juanma).

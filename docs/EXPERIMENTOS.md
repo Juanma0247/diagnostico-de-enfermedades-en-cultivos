@@ -100,7 +100,10 @@ Limitaciones: las pruebas sintéticas verifican funcionamiento y reproducibilida
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-08 | Samsung Galaxy S23 Ultra (SM-S918B), Android 17 | Snapdragon 8 Gen 2 (SM8550) | 12 GB | E1 INT8 Q03 (`android.pte`, app 0.2.0-beta) | 3,6 de media (2 a 7) en 7 fotos; 19 la primera | Juanma |
 | 2026-12-04 | Samsung Galaxy S23 Ultra (SM-S918B), Android 17 | Snapdragon 8 Gen 2 (SM8550) | 12 GB | Línea base FP32 (app 0.1.0-beta) | 99 (una foto) | Juanma |
-| 2026-12-08 | Motorola Moto e13 (gama baja) | Unisoc T606 | 2 GB | E1 INT8 Q03 (`android.pte`, app 0.2.0-beta) | unos 300 de media | Grupo (reportado por Juanma) |
+| 2026-12-08 | Motorola Moto e13 (gama baja) | Unisoc T606 | 2 GB | E1 INT8 Q03 (`android.pte`, app 0.2.0-beta) | unos 300 de media (303 en la captura) | Grupo (reportado por Juanma) |
+| 2026-12-08 | Xiaomi Redmi 12 (gama media-baja) | Por confirmar | 4 GB | E1 INT8 Q03 (`android.pte`, app 0.2.0-beta) | 101 (una foto) | Grupo (reportado por Juanma) |
+
+Capturas de cada prueba, por celular: [reports/dispositivos/](../reports/dispositivos/README.md).
 
 Latencia = lo que muestra la app ("Analizada en el teléfono en … ms"): solo `module.forward`, sin decodificar la foto ni redimensionarla. Fotos del álbum `Pictures/PruebasCultivos` (imágenes de prueba de PlantVillage) elegidas con la galería de la app. La primera inferencia tras abrir la app es más lenta porque XNNPACK prepara los pesos.
 
