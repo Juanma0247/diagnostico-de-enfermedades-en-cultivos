@@ -15,7 +15,7 @@ Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En cur
 | d) Modelo exportado con ExecuTorch | Lee | 🟢 E1 FP32 e INT8 Q03 exportados, validados en Windows y publicados en GitHub; benchmark TEST y Tabla 4 disponibles; 35/35 archivos verificados remotamente; modelo Android entregado y recibido por Juanma |
 | e) Demostración del modelo | Juanma y Lee | 🟢 En Google Colab: sección 13 de `notebooks/00_presentacion.ipynb` (imagen de prueba al azar, por número, lote de 10 o foto propia, con `android.pte`). El Space de Hugging Face se descartó por el HTTP 402 |
 | f) Repositorio con README | Juanma | 🟢 Estructura y documentación iniciales |
-| g) Presentación | Juanma (todos) | 🟢 Diapositivas en Beamer: `docs/presentacion/presentacion.pdf` (17 + 5 anexos); cronograma de 20 min, quién dice qué y protocolo de la demo en `docs/presentacion/GUION.md`. Falta el ensayo del 10 de diciembre |
+| g) Presentación | Juanma (todos) | 🟢 Diapositivas en Beamer: `docs/presentacion/presentacion.pdf` (18 + 6 anexos; E4 y E5 incluidos en la diapositiva 11); cronograma de 20 min, quién dice qué y protocolo de la demo en `docs/presentacion/GUION.md`. Falta el ensayo del 10 de diciembre |
 
 Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
@@ -32,7 +32,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 ## En curso
 
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
-- **Juan Pablo:** E1, E2 y E3 terminados; E4 (sin reentrenar) y E5 los corrió Juanma con E1 (ver `docs/EXPERIMENTOS.md`). Pendiente: las diapositivas de los puntos 4 a 6; reentrenar E4 con `--segmented` solo si sobra tiempo.
+- **Juan Pablo:** E1, E2 y E3 terminados; E4 (sin reentrenar) y E5 los corrió Juanma con E1 (ver `docs/EXPERIMENTOS.md`). Pendiente: revisar las diapositivas de los puntos 4 a 6, incluida la nueva diapositiva 11 (E4 y E5, 1 minuto); reentrenar E4 con `--segmented` solo si sobra tiempo.
 - **Lee:** exportación definitiva E1, benchmark TEST, validación funcional Windows, publicación y verificación remota completados. LEE-05: modelo `android.pte` INT8 Q03 entregado y recibido por Juanma. El despliegue online (LEE-02) pasa a la demostración en Colab (sección 13 del notebook 00), ya lista. Pendiente: probarla desde otro computador (LEE-06) y la diapositiva del punto 7 (LEE-07).
 - **Juanma:** app probada en gama alta y gama baja, diapositivas y guion listos. Pendiente: probar la demostración en Colab real y coordinar el ensayo del 10 de diciembre. Cada integrante revisa los números de sus diapositivas.
 
@@ -42,6 +42,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-08: E4 y E5 llevados a la presentación (diapositiva 11 y anexo F), al notebook 00, al informe y al README; regla nueva en `AGENTS.md` (sección 4, punto 6): todo cambio relevante va también al Colab de presentación y a las diapositivas (Juanma).
 - 2026-12-08: E4 sin reentrenar (E1 en prueba segmentada: F1 0,7925) y E5 (E1 en PlantDoc: exactitud 34,8 %). Corregido el bug de rutas de `raw/segmented` (1.196 imágenes no se encontraban) con `to_segmented` en `src/data.py` (Juanma).
 - 2026-12-08: diapositivas de la sustentación en LaTeX Beamer con figuras de `reports/`, cronograma de 20 minutos por expositor y protocolo de la demostración. App probada en un Moto e13 (2 GB, unos 300 ms) y con fotos de internet (Juanma).
 - 2026-12-08: app Android 0.2.0-beta con E1 INT8 Q03 (`android.pte` de Lee, SHA-256 verificado dentro del APK), caché del modelo que se renueva en cada instalación y redimensionado en dos pasos como el de PIL. Notebook de entrenamiento ejecutable desde el repositorio (`src/run_fast.py`), botón de Colab en los cuatro notebooks, notebook 03 con la exportación Q03, tabla E1-E3 corregida, notebook de presentación e informe actualizados con E1 (Juanma).

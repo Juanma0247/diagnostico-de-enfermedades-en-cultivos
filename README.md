@@ -80,6 +80,16 @@ Se llenan a medida que terminan los experimentos ([docs/EXPERIMENTOS.md](docs/EX
 
 E1 a E3 en Colab con GPU (2 épocas de cabeza y 10 de red completa; E3 con 6 de red completa). Tabla consolidada en [reports/comparacion_E1_E3/](reports/comparacion_E1_E3/tabla_comparacion_E1_E3.csv) y métricas por experimento en `reports/metrics/<experimento>/`. ResNet-18 queda cerca de E1 pero pesa 2,6 veces más (42,8 MB); las pérdidas que compensan el desbalance no mejoran a la CE con *label smoothing*.
 
+**Fuera del laboratorio (E1 sin reentrenar, 2026-12-08):**
+
+| Evaluación | Imágenes | F1-macro | Exactitud | Top-3 |
+| --- | --- | --- | --- | --- |
+| Prueba normal | 8.148 | 0,996 | 0,998 | 1,000 |
+| E4: prueba con la hoja segmentada (sin fondo) | 8.148 | 0,792 | 0,796 | 0,953 |
+| E5: PlantDoc, fotos de campo (27 clases) | 236 | 0,231 | 0,348 | 0,564 |
+
+Sin fondo el modelo pierde 20 puntos de F1: se apoya en parte en el fondo o la iluminación del laboratorio. En fotos de campo acierta 1 de cada 3. El 99,8 % vale para fotos tipo PlantVillage, no todavía para el campo. Detalle en [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
+
 **ExecuTorch frente a PyTorch - linea base (referencia historica)** (misma CPU, 1 imagen por llamada, 200 inferencias):
 
 | Métrica | PyTorch | ExecuTorch FP32 | ExecuTorch INT8 |

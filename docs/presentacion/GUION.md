@@ -4,7 +4,7 @@ Sustentación: viernes 11 de diciembre de 2026. Tiempo máximo: **20 minutos**, 
 
 ## Diapositivas
 
-- PDF para proyectar: [presentacion.pdf](presentacion.pdf) (17 diapositivas y 5 anexos para preguntas).
+- PDF para proyectar: [presentacion.pdf](presentacion.pdf) (18 diapositivas y 6 anexos para preguntas).
 - Fuente: [presentacion.tex](presentacion.tex), en LaTeX Beamer (tema Metropolis, 16:9).
 - Compilar desde esta carpeta: `pdflatex presentacion.tex` dos veces.
 - Todas las figuras se leen directamente de `reports/`. Si cambia una figura o un número, se recompila y la presentación queda al día.
@@ -31,15 +31,16 @@ Cada diapositiva lleva arriba a la derecha el nombre de quien la presenta y, en 
 | 6:00 | 1:00 | 8 | E1 a E3 | Juan Pablo | Cinco modelos con la misma partición; E1 gana en arquitectura y en pérdida |
 | 7:00 | 0:45 | 9 | Curvas [Oblig. 5] | Juan Pablo | Descongelar la red dispara el F1; entrenamiento y validación terminan juntos, sin sobreajuste |
 | 7:45 | 1:15 | 10 | Prueba [Oblig. 6] | Juan Pablo | F1 0,9963, 18 errores de 8.148; los errores están entre manchas de maíz parecidas |
-| 9:00 | 1:30 | 11 | ExecuTorch e INT8 [Oblig. 7] | Lee | Flujo de exportación; calibrar con las 38 clases quitó un 34 % de los errores de INT8 |
-| 10:30 | 1:30 | 12 | Ganancia medida | Lee | 73,5 % más pequeño, 81 % menos memoria y 2,67× más rápido, perdiendo solo 0,39 puntos de F1 |
-| 12:00 | 4:30 | 13 | **Demo en vivo** | Lee y Juanma | El profesor elige imágenes en Colab; el celular con la app pasa de mano en mano |
-| 16:30 | 1:00 | 14 | App Android | Juanma | Sin internet: 3,6 ms en gama alta, unos 300 ms en un Moto e13 de 2 GB |
-| 17:30 | 0:45 | 15 | Repositorio [Oblig. 8] | Juanma | Todo reproducible: código, notebooks, cada número con su archivo |
-| 18:15 | 1:00 | 16 | Conclusiones | Juanma | La respuesta a la pregunta es sí en laboratorio; falta medir en campo |
-| 19:15 | 0:45 | 17 | Gracias | Todos | QR finales; margen para el cierre |
+| 9:00 | 1:00 | 11 | Fuera del laboratorio (E4 y E5) | Juan Pablo | Sin fondo el F1 baja a 0,79 y en fotos de campo acierta 34,8 %: el 99,8 % vale para fotos tipo laboratorio, no todavía para el campo |
+| 10:00 | 1:30 | 12 | ExecuTorch e INT8 [Oblig. 7] | Lee | Flujo de exportación; calibrar con las 38 clases quitó un 34 % de los errores de INT8 |
+| 11:30 | 1:30 | 13 | Ganancia medida | Lee | 73,5 % más pequeño, 81 % menos memoria y 2,67× más rápido, perdiendo solo 0,39 puntos de F1 |
+| 13:00 | 4:00 | 14 | **Demo en vivo** | Lee y Juanma | El profesor elige imágenes en Colab; el celular con la app pasa de mano en mano |
+| 17:00 | 1:00 | 15 | App Android | Juanma | Sin internet: 3,6 ms en gama alta, unos 300 ms en un Moto e13 de 2 GB |
+| 18:00 | 0:45 | 16 | Repositorio [Oblig. 8] | Juanma | Todo reproducible: código, notebooks, cada número con su archivo |
+| 18:45 | 0:45 | 17 | Conclusiones | Juanma | La respuesta es sí en laboratorio; en campo cae (E4 y E5) y el siguiente paso es entrenar con fotos de campo |
+| 19:30 | 0:30 | 18 | Gracias | Todos | QR finales; margen para el cierre |
 
-Los anexos (matriz de confusión, distribución de clases, curvas de los cinco experimentos, benchmark y Q02 frente a Q03) no se presentan: se abren solo si el profesor pregunta.
+Los anexos (matriz de confusión, distribución de clases, curvas de los cinco experimentos, benchmark, Q02 frente a Q03 y matriz de confusión sin fondo de E4) no se presentan: se abren solo si el profesor pregunta.
 
 ## Protocolo de la demostración
 
@@ -51,18 +52,18 @@ Los anexos (matriz de confusión, distribución de clases, curvas de los cinco e
 3. Dejar esa pestaña abierta en el computador que se proyecta.
 4. Tener los dos celulares con la app abierta y con fotos en la galería (álbum `PruebasCultivos` y algunas fotos de internet).
 
-**Durante la demostración (4:30):**
+**Durante la demostración (4:00):**
 1. Lee explica en una frase qué hace cada botón (unos 20 s).
 2. El profesor usa "Imagen al azar", escoge un número o pide "10 al azar".
 3. Si quiere, sube una foto con "Subir foto".
 4. Mientras tanto, Juanma le pasa el Moto e13 con la app: el profesor toma o elige una foto y ve el diagnóstico sin internet.
-5. A los 4:30 se cierra con el marcador de aciertos y se pasa a la diapositiva 14.
+5. A los 4:00 se cierra con el marcador de aciertos y se pasa a la diapositiva 15.
 
 **Si falla la red o Colab:** la app del celular funciona sin conexión. El notebook guardado en el repositorio también muestra las salidas de la última ejecución.
 
 ## Ensayo (10 de diciembre)
 
-- [ ] Cada uno ensaya su bloque con cronómetro: Juanma 2:30 + 3:30, Tomás 2:30, Juan Pablo 4:00, Lee 3:00, demostración 4:30.
+- [ ] Cada uno ensaya su bloque con cronómetro: Juanma 2:30 + 3:00, Tomás 2:30, Juan Pablo 5:00, Lee 3:00, demostración 4:00.
 - [ ] Ensayo completo de punta a punta, con alguien externo haciendo de profesor en la sección 13, desde un computador que no sea del grupo.
 - [ ] Revisar el PDF en el proyector o la pantalla del salón: contraste de las figuras y tamaño de los QR.
-- [ ] Cada responsable revisa los números de sus diapositivas contra `docs/EXPERIMENTOS.md`. Si algo cambia (por ejemplo, si E4 o E5 terminan), se edita `presentacion.tex` y se recompila.
+- [ ] Cada responsable revisa los números de sus diapositivas contra `docs/EXPERIMENTOS.md`. Si algo cambia se edita `presentacion.tex`, se recompila y se actualiza el notebook 00 (regla de `AGENTS.md`, sección 4).

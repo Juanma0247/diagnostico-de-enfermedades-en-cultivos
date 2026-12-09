@@ -54,6 +54,10 @@ Cada sesión de trabajo, por pequeña que sea, deja rastro. El agente lo hace an
 3. **Resultados** (`docs/EXPERIMENTOS.md`): toda métrica nueva (entrenamiento, prueba, benchmark) va a la tabla con fecha, comando y ruta del checkpoint.
 4. **Decisiones** (`docs/DECISIONES.md`): si se cambia algo que afecta a los demás (contratos de la sección 5, arquitectura final, versión de librerías), se anota con fecha, quién decidió y por qué.
 5. **README.md**: si cambia el estado del proyecto, un resultado principal o un enlace (Colab, dataset, APK), se actualiza la sección correspondiente.
+6. **Colab de presentación y diapositivas**: todo cambio relevante (resultado o métrica nueva, experimento terminado, modelo que cambia, hallazgo o limitación, decisión que cambia lo que se cuenta en la sustentación) queda también en:
+   - `notebooks/00_presentacion.ipynb`, en la sección que corresponda y en la tabla de la sección 12. Se vuelve a ejecutar completo para guardar las salidas. En Windows no uses `jupyter execute --inplace`, porque daña los acentos; ejecútalo con `nbclient` leyendo y escribiendo en UTF-8.
+   - `docs/presentacion/presentacion.tex`, recompilado (`pdflatex presentacion.tex` dos veces) para que `presentacion.pdf` quede al día. Si cambia el número de diapositivas o lo que dice cada una, se ajusta también el cronograma de `docs/presentacion/GUION.md` (el total sigue en 20 minutos).
+   - Si el cambio toca el informe, `docs/informe/proyecto.tex` y su PDF.
 
 Cada persona escribe solo en su bitácora; los archivos compartidos (`ESTADO.md`, `EXPERIMENTOS.md`) se editan con cambios mínimos para evitar conflictos.
 

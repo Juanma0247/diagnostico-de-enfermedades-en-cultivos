@@ -2,6 +2,12 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-08 · Juanma · Todo cambio relevante se refleja en el Colab de presentación y en las diapositivas
+- Decisión: nueva regla en `AGENTS.md` (sección 4, punto 6). Cada resultado, experimento, modelo, hallazgo o decisión que cambie lo que se cuenta en la sustentación se lleva también a `notebooks/00_presentacion.ipynb` (reejecutado, con salidas guardadas) y a `docs/presentacion/presentacion.tex` (PDF recompilado y, si hace falta, el cronograma de `GUION.md`).
+- Por qué: la sustentación es en tres días y el notebook 00 y las diapositivas son lo que ve el profesor. Si un número queda solo en `EXPERIMENTOS.md`, la presentación muestra datos viejos (pasó con E4 y E5, que figuraban como pendientes).
+- Afecta: a todos y a sus agentes de IA.
+- Aplicada por primera vez: E4 y E5 en la nueva diapositiva 11 (Juan Pablo, 1 minuto). Para no pasar de 20 minutos, la demostración baja de 4:30 a 4:00, las conclusiones de 1:00 a 0:45 y el cierre de 0:45 a 0:30.
+
 ### 2026-12-08 · Juanma · Diapositivas en LaTeX Beamer y reparto del tiempo
 - Decisión: una sola presentación para el grupo en LaTeX Beamer (`docs/presentacion/presentacion.tex`, PDF en la misma carpeta), en lugar de que cada uno prepare sus diapositivas por separado. Cronograma de 20 minutos: Juanma 2:30 al inicio, Tomás 2:30, Juan Pablo 4:00, Lee 3:00, demostración 4:30 (Lee y Juanma) y Juanma 2:45 al cierre.
 - Por qué: el informe ya está en LaTeX; las figuras se leen de `reports/`, así que si cambia un número basta con recompilar. El PDF se ve igual en cualquier proyector. Un solo archivo evita estilos distintos y diapositivas que se pisan.

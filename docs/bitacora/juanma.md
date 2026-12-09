@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-08 · E4 y E5 en la presentación, el Colab y el informe
+- Hecho: los resultados de E4 y E5 pasaron a todo lo que ve el profesor. Diapositiva 11 nueva, "Fuera del laboratorio", que presenta Juan Pablo; conclusiones actualizadas y anexo F con la matriz de confusión sin fondo. Cronograma del guion ajustado a 20:00. Notebook 00 con E4 y E5 en la sección 7 y en la tabla de la sección 12, reejecutado completo. Informe con un párrafo y dos filas nuevas. README con la tabla "Fuera del laboratorio". Regla nueva en `AGENTS.md` (sección 4, punto 6) para que todo cambio relevante llegue al Colab de presentación y a las diapositivas.
+- Archivos: `docs/presentacion/presentacion.tex`, `presentacion.pdf`, `GUION.md`, `notebooks/00_presentacion.ipynb`, `docs/informe/proyecto.tex`, `proyecto.pdf`, `README.md`, `AGENTS.md`, `docs/DECISIONES.md`, `docs/ESTADO.md`.
+- Resultados: presentación de 18 diapositivas y 6 anexos. Demostración de 4:30 a 4:00, conclusiones de 1:00 a 0:45 y cierre de 0:45 a 0:30, para darle 1:00 a la diapositiva 11. El notebook 00 se ejecuta sin errores.
+- Problemas: `jupyter execute --inplace` en Windows guardó el notebook con los acentos dañados (lo lee con la codificación del sistema). Se restauró y se ejecutó con `nbclient` en UTF-8; la advertencia quedó en `AGENTS.md`.
+- Siguiente: Juan Pablo revisa y ensaya la diapositiva 11; en el ensayo del 10 de diciembre comprobar que la demostración cabe en 4:00.
+
 ### 2026-12-08 · E4 y E5 con el modelo E1
 - Hecho: E4 en su versión sin reentrenar (E1 evaluado en las 8.148 fotos de prueba con el fondo eliminado) y E5 (E1 en las 236 fotos de campo de PlantDoc). Se agregó `--segmented` a `src.evaluate`, los reportes de checkpoints de `models/release/` ya no caen en `reports/metrics/release/` (`experiment_name` en `src/utils.py`) y se corrigió la resolución de rutas segmentadas (`to_segmented` en `src/data.py`).
 - Archivos: `src/data.py`, `src/evaluate.py`, `src/plantdoc.py`, `src/utils.py`, `reports/metrics/e1_mnv3_ce/segmented/`, `reports/metrics/e1_mnv3_ce/plantdoc_metrics.json`, `docs/EXPERIMENTOS.md`, `docs/ESTADO.md`, `README.md`.

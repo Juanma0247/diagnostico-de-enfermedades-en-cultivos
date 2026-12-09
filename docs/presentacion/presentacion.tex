@@ -258,8 +258,35 @@
 \end{frame}
 
 % 11 ---------------------------------------------------------------------
+\begin{frame}{Fuera del laboratorio: sin fondo (E4) y en el campo (E5)}
+  \speaker{Juan Pablo}
+  \centering
+  \begin{tabular}{@{}c@{\hspace{22pt}}c@{\hspace{22pt}}c@{\hspace{22pt}}c@{}}
+    \bignum{0,996}{F1 prueba normal} & \bignum{0,792}{F1 sin fondo (E4)} &
+    \bignum{34,8\,\%}{exactitud en campo (E5)} & \bignum{56\,\%}{top-3 en campo}
+  \end{tabular}
+  \par\medskip
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \textbf{E4: mismas 8.148 fotos, hoja segmentada}
+    \begin{itemize}\footnotesize
+      \item F1 de 0,996 a \alert{0,792}; top-3 aún 95\,\%: el modelo \alert{sí usa el fondo}.
+      \item Caen los tomates: mancha bacteriana (F1 0,05), mosaico (0,31), moho de la hoja (0,38).
+    \end{itemize}
+    \column{0.48\textwidth}
+    \textbf{E5: PlantDoc, 236 fotos reales de campo}
+    \begin{itemize}\footnotesize
+      \item Acierta \alert{1 de cada 3} (F1 0,23); 37,7\,\% contando solo las 27 clases compartidas.
+      \item El 99,8\,\% vale para fotos tipo laboratorio, \alert{no todavía para el campo}.
+    \end{itemize}
+  \end{columns}
+  \par\medskip
+  {\scriptsize\color{mute}E1 evaluado sin reentrenar. Parte de la caída de E4 se debe al fondo negro, que el modelo nunca vio al entrenar.}
+\end{frame}
+
+% 12 ---------------------------------------------------------------------
 \begin{frame}{Exportación con ExecuTorch y cuantización INT8}
-  \speaker{Lee · 9:00}
+  \speaker{Lee · 10:00}
   \obl{7}\par\smallskip
   \centering
   \begin{tikzpicture}[
@@ -294,7 +321,7 @@
   \end{columns}
 \end{frame}
 
-% 12 ---------------------------------------------------------------------
+% 13 ---------------------------------------------------------------------
 \begin{frame}{Ganancia medida: PyTorch frente a ExecuTorch}
   \speaker{Lee}
   \centering\small
@@ -317,9 +344,9 @@
   {\small FP32 da \alert{exactamente} las mismas predicciones que PyTorch en las 8.148 imágenes.}
 \end{frame}
 
-% 13 ---------------------------------------------------------------------
+% 14 ---------------------------------------------------------------------
 \begin{frame}{Demostración en vivo: profesor, pruebe el modelo}
-  \speaker{Lee y Juanma · 12:00}
+  \speaker{Lee y Juanma · 13:00}
   \begin{columns}[T,onlytextwidth]
     \column{0.62\textwidth}
     \textbf{Google Colab, sección 13 del notebook 00}
@@ -342,9 +369,9 @@
   \end{columns}
 \end{frame}
 
-% 14 ---------------------------------------------------------------------
+% 15 ---------------------------------------------------------------------
 \begin{frame}{Valor agregado: la app Android, sin internet}
-  \speaker{Juanma · 16:30}
+  \speaker{Juanma · 17:00}
   \begin{columns}[T,onlytextwidth]
     \column{0.38\textwidth}
     \centering
@@ -370,7 +397,7 @@
   \end{columns}
 \end{frame}
 
-% 15 ---------------------------------------------------------------------
+% 16 ---------------------------------------------------------------------
 \begin{frame}[fragile]{Repositorio: todo reproducible}
   \speaker{Juanma}
   \obl{8}\par\smallskip
@@ -397,7 +424,7 @@ python -m src.export_executorch --checkpoint best.pt --int8
   \end{columns}
 \end{frame}
 
-% 16 ---------------------------------------------------------------------
+% 17 ---------------------------------------------------------------------
 \begin{frame}{Conclusiones y limitaciones}
   \speaker{Juanma}
   \begin{columns}[T,onlytextwidth]
@@ -411,14 +438,14 @@ python -m src.export_executorch --checkpoint best.pt --int8
     \column{0.46\textwidth}
     \textbf{Lo que falta}
     \begin{itemize}\small
-      \item PlantVillage es de laboratorio: falta medir en campo (PlantDoc, 236 fotos) y con fondo segmentado (E4).
+      \item Fuera del laboratorio cae: sin fondo F1 0,79 (E4) y en fotos de campo 34,8\,\% de exactitud (E5). Hace falta entrenar con fotos de campo.
       \item Solo reconoce las 38 clases: una hoja de otro cultivo recibe igual una de ellas.
       \item Siguiente: cultivos colombianos (café, papa, plátano, cacao) y recomendaciones validadas con agrónomos.
     \end{itemize}
   \end{columns}
 \end{frame}
 
-% 17 ---------------------------------------------------------------------
+% 18 ---------------------------------------------------------------------
 \begin{frame}{¡Gracias! Preguntas}
   \centering
   \vfill
@@ -456,6 +483,11 @@ python -m src.export_executorch --checkpoint best.pt --int8
 \begin{frame}{Anexo E. Optimización INT8: Q02 frente a Q03}
   \centering
   \includegraphics[width=\textwidth]{benchmark/E6-Q03/figures/fig_03_optimizacion_int8.png}
+\end{frame}
+
+\begin{frame}{Anexo F. Matriz de confusión de E1 sin fondo (E4)}
+  \centering
+  \includegraphics[height=0.84\textheight]{metrics/e1_mnv3_ce/segmented/test_confusion.png}
 \end{frame}
 
 \end{document}
