@@ -57,7 +57,7 @@ def _finish(fig, path):
 def plot_curves(history: pd.DataFrame, path: Path = None, title: str = ""):
   """Train vs valid loss and train vs valid F1-macro (deliverable a)."""
   strong, soft, _ = _roles()
-  fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
+  fig, axes = plt.subplots(1, 2, figsize=(10, 3.5))
   for ax, metric, label in ((axes[0], "loss", "Pérdida"), (axes[1], "f1_macro", "F1-macro")):
     ax.plot(history["epoch"], history[f"train_{metric}"], "o-", color=soft, label="Entrenamiento")
     ax.plot(history["epoch"], history[f"valid_{metric}"], "s-", color=strong, label="Validación")

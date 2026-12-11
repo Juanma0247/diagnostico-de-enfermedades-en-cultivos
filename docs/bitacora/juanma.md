@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-11 · Curvas de E1 más grandes en la diapositiva 9
+- Hecho: la figura de curvas de E1 ocupa todo el ancho de la diapositiva 9 (antes el 84 %) y `plot_curves` la dibuja en 10 × 3,5 pulgadas en lugar de 12 × 4,5, así que ejes, números y leyendas se ven más grandes al proyectarla. Se volvió a ejecutar el notebook 00, que es el que genera `reports/metrics/e1_mnv3_ce/curves.png`.
+- Archivos: `src/plots.py`, `reports/metrics/e1_mnv3_ce/curves.png`, `notebooks/00_presentacion.ipynb`, `docs/presentacion/presentacion.tex` y `.pdf`, `docs/ESTADO.md`.
+- Resultados: diapositiva 9 revisada como imagen; la figura y el pie caben en el marco.
+- Problemas: ninguno.
+- Siguiente: sustentación.
+
 ### 2026-12-11 · Iconos sutiles en la diapositiva 2
 - Hecho: cada párrafo de la diapositiva 2 lleva a la izquierda un icono de la app en una sola tinta azul clara (hoja enferma, papa y sombrero de técnico), y la pregunta de trabajo un celular a la derecha. Cada icono está centrado en la altura de su párrafo y lo corta el borde de la diapositiva, así que se ve el 70 %. Los dibujos salen de los trazados de `android/tools/gen_icons.py` (`disease`, `crop_potato`, `hat`, `phone`) con TikZ (comandos `\edgeicon` e `\iconmark`). La columna de la pregunta se angostó un poco para dejar sitio al celular.
 - Archivos: `docs/presentacion/presentacion.tex` y `.pdf`, `docs/ESTADO.md`.
