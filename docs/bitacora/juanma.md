@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-11 · Moto e13 con 303 ms exactos
+- Hecho: la latencia del Moto e13 dejaba de ser aproximada ("unos 300", "∼300") y pasa a ser 303 ms, el valor que muestra la captura de la app. Se quitó la nota de "media según el grupo" del CSV, porque solo hay una foto medida.
+- Archivos: `reports/dispositivos/latencias.csv`, `reports/dispositivos/README.md`, `docs/EXPERIMENTOS.md`, `docs/presentacion/presentacion.tex` y `.pdf`, `docs/presentacion/GUION.md`, `docs/informe/proyecto.tex` y `.pdf`, `notebooks/00_presentacion.ipynb`, `README.md`, `docs/ESTADO.md`.
+- Resultados: diapositivas 15 (tabla de la app) y 17 (conclusiones) revisadas como imagen; caben en el marco. Notebook 00 reejecutado.
+- Problemas: ninguno.
+- Siguiente: sustentación.
+
 ### 2026-12-10 · Prueba en un Redmi 10 y sin etiquetas de gama
 - Hecho: se agregó el Xiaomi Redmi 10 (4 GB de RAM) a las pruebas en celulares. Se quitaron las etiquetas de gama (alta, media, baja) de los celulares: columna `gama` del CSV y de la tabla del notebook 00, tabla de `reports/dispositivos/README.md`, `EXPERIMENTOS.md`, diapositivas, guion, informe, README y ESTADO. Las frases sobre el público objetivo ("celulares de gama media" en GUIA, ROADMAP y la propuesta) y las entradas viejas de esta bitácora se dejaron, porque no etiquetan un celular probado.
 - Archivos: `reports/dispositivos/xiaomi-redmi-10-4gb/` (2 capturas), `reports/dispositivos/latencias.csv`, `reports/dispositivos/README.md`, `docs/EXPERIMENTOS.md`, `docs/presentacion/presentacion.tex` y `.pdf`, `docs/presentacion/GUION.md`, `docs/informe/proyecto.tex` y `.pdf`, `notebooks/00_presentacion.ipynb`, `README.md`, `docs/ESTADO.md`.

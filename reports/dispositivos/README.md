@@ -13,7 +13,7 @@ Fuente única: [latencias.csv](latencias.csv). La leen el notebook 00 (sección 
 | Samsung Galaxy S23 Ultra (SM-S918B), Android 17 | Snapdragon 8 Gen 2 | 12 GB | 0.2.0-beta, E1 INT8 Q03 | **3,6 ms** de media (2 a 7; 19 la primera) | 7 | [samsung-galaxy-s23-ultra-12gb](samsung-galaxy-s23-ultra-12gb/) |
 | Xiaomi Redmi 12 | Por confirmar | 4 GB | 0.2.0-beta, E1 INT8 Q03 | **101 ms** | 1 | [xiaomi-redmi-12-4gb](xiaomi-redmi-12-4gb/) |
 | Xiaomi Redmi 10 | Por confirmar | 4 GB | 0.2.0-beta, E1 INT8 Q03 | **136 ms** | 1 | [xiaomi-redmi-10-4gb](xiaomi-redmi-10-4gb/) |
-| Motorola Moto e13 | Unisoc T606 | 2 GB | 0.2.0-beta, E1 INT8 Q03 | **303 ms** (unos 300 de media) | 1 con captura | [motorola-moto-e13-2gb](motorola-moto-e13-2gb/) |
+| Motorola Moto e13 | Unisoc T606 | 2 GB | 0.2.0-beta, E1 INT8 Q03 | **303 ms** | 1 con captura | [motorola-moto-e13-2gb](motorola-moto-e13-2gb/) |
 
 Referencia: la línea base FP32 en la app 0.1.0-beta tardaba 99 ms en el S23 Ultra (una foto).
 

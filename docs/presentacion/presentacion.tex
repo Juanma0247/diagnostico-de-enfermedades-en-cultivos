@@ -389,7 +389,7 @@
       Samsung S23 Ultra & 12 GB & \textbf{3,6 ms}\\
       Xiaomi Redmi 12 & 4 GB & \textbf{101 ms}\\
       Xiaomi Redmi 10 & 4 GB & \textbf{136 ms}\\
-      Motorola Moto e13 & 2 GB & \textbf{\(\sim\)300 ms}\\
+      Motorola Moto e13 & 2 GB & \textbf{303 ms}\\
       \bottomrule
     \end{tabular}}
     \par\smallskip
@@ -435,7 +435,7 @@ python -m src.export_executorch --checkpoint best.pt --int8
     \textbf{Respuesta a la pregunta}
     \begin{itemize}\small
       \item \alert{Sí}: un MobileNetV3 de 4,3 MB clasifica 38 clases con F1-macro 0,992 dentro del teléfono.
-      \item Corre en cuatro celulares: de 3,6 ms (S23 Ultra, 12 GB) a \(\sim\)300 ms (Moto e13, 2 GB de RAM).
+      \item Corre en cuatro celulares: de 3,6 ms (S23 Ultra, 12 GB) a 303 ms (Moto e13, 2 GB de RAM).
       \item ExecuTorch INT8: 2,67\(\times\) más rápido y 73\,\% más pequeño por 0,39 puntos de F1.
     \end{itemize}
     \column{0.46\textwidth}
