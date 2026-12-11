@@ -1,4 +1,5 @@
-fecha,celular,gama,procesador,ram_gb,app,modelo,latencia_ms,fotos,nota,carpeta,captura
-2026-12-08,Samsung Galaxy S23 Ultra,Alta,Snapdragon 8 Gen 2,12,0.2.0-beta,E1 INT8 Q03,3.6,7,"media de 7 fotos (2 a 7 ms); 19 ms la primera",samsung-galaxy-s23-ultra-12gb,2026-12-08_tomate-mancha-bacteriana_2-resultado.png
-2026-12-08,Xiaomi Redmi 12,Media,Por confirmar,4,0.2.0-beta,E1 INT8 Q03,101,1,"una foto",xiaomi-redmi-12-4gb,2026-12-08_manzano-sarna_2-resultado.jpeg
-2026-12-08,Motorola Moto e13,Baja,Unisoc T606,2,0.2.0-beta,E1 INT8 Q03,303,1,"303 ms en la captura; unos 300 ms de media según el grupo",motorola-moto-e13-2gb,2026-12-08_maiz-tizon-norte_2-resultado.png
+fecha,celular,procesador,ram_gb,app,modelo,latencia_ms,fotos,nota,carpeta,captura
+2026-12-08,Samsung Galaxy S23 Ultra,Snapdragon 8 Gen 2,12,0.2.0-beta,E1 INT8 Q03,3.6,7,"media de 7 fotos (2 a 7 ms); 19 ms la primera",samsung-galaxy-s23-ultra-12gb,2026-12-08_tomate-mancha-bacteriana_2-resultado.png
+2026-12-08,Xiaomi Redmi 12,Por confirmar,4,0.2.0-beta,E1 INT8 Q03,101,1,"una foto",xiaomi-redmi-12-4gb,2026-12-08_manzano-sarna_2-resultado.jpeg
+2026-12-09,Xiaomi Redmi 10,Por confirmar,4,0.2.0-beta,E1 INT8 Q03,136,1,"una foto",xiaomi-redmi-10-4gb,2026-12-09_manzano-podredumbre-negra_2-resultado.jpeg
+2026-12-08,Motorola Moto e13,Unisoc T606,2,0.2.0-beta,E1 INT8 Q03,303,1,"303 ms en la captura; unos 300 ms de media según el grupo",motorola-moto-e13-2gb,2026-12-08_maiz-tizon-norte_2-resultado.png

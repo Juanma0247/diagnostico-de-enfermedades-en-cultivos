@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-10 · Prueba en un Redmi 10 y sin etiquetas de gama
+- Hecho: se agregó el Xiaomi Redmi 10 (4 GB de RAM) a las pruebas en celulares. Se quitaron las etiquetas de gama (alta, media, baja) de los celulares: columna `gama` del CSV y de la tabla del notebook 00, tabla de `reports/dispositivos/README.md`, `EXPERIMENTOS.md`, diapositivas, guion, informe, README y ESTADO. Las frases sobre el público objetivo ("celulares de gama media" en GUIA, ROADMAP y la propuesta) y las entradas viejas de esta bitácora se dejaron, porque no etiquetan un celular probado.
+- Archivos: `reports/dispositivos/xiaomi-redmi-10-4gb/` (2 capturas), `reports/dispositivos/latencias.csv`, `reports/dispositivos/README.md`, `docs/EXPERIMENTOS.md`, `docs/presentacion/presentacion.tex` y `.pdf`, `docs/presentacion/GUION.md`, `docs/informe/proyecto.tex` y `.pdf`, `notebooks/00_presentacion.ipynb`, `README.md`, `docs/ESTADO.md`.
+- Resultados: Redmi 10: 136 ms por foto (una foto); hoja de manzano con podredumbre negra, 93 % de confianza. Diapositiva de la app con cuatro celulares y anexo G con cuatro capturas (revisadas como imagen, caben en el marco).
+- Problemas: falta confirmar el procesador y la versión de Android del Redmi 10 (y del Redmi 12). Las capturas llegaron por WhatsApp. Para que la diapositiva de la app no se saliera del marco se acortaron las dos viñetas.
+- Siguiente: ensayo de la sustentación; confirmar los procesadores de los Redmi.
+
 ### 2026-12-08 · Capturas de la app por celular y prueba en un Redmi 12
 - Hecho: carpeta nueva `reports/dispositivos/`, con una subcarpeta por celular y un README que explica cómo agregar pruebas nuevas (nombres de carpeta y de archivo, tablas de celulares y de pruebas). Se guardaron las capturas del Xiaomi Redmi 12 (4 GB, llegaron por WhatsApp) y del Motorola Moto e13 (2 GB), y una copia de las del S23 Ultra. El Redmi 12 se anotó en `EXPERIMENTOS.md`, en la diapositiva de la app, el guion, el informe, el notebook 00 y el README.
 - Archivos: `reports/dispositivos/`, `docs/EXPERIMENTOS.md`, `docs/presentacion/presentacion.tex`, `presentacion.pdf`, `GUION.md`, `docs/informe/proyecto.tex`, `proyecto.pdf`, `notebooks/00_presentacion.ipynb`, `README.md`, `docs/ESTADO.md`.

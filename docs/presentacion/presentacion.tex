@@ -33,7 +33,7 @@
   \node[anchor=north east,fill=leaf,text=white,font=\scriptsize\bfseries,inner sep=3pt,rounded corners=2pt]
   at ([xshift=-4pt,yshift=-4pt]current page.north east) {#1};\end{tikzpicture}}
 \newcommand{\bignum}[2]{\begin{tabular}{@{}c@{}}{\Huge\bfseries\color{leaf}#1}\\[2pt]{\footnotesize\color{mute}#2}\end{tabular}}
-\newcommand{\shot}[3]{\begin{tabular}{@{}c@{}}\includegraphics[height=0.6\textheight]{dispositivos/#1}\\[2pt]{\small\textbf{#2}}\\{\footnotesize\color{mute}#3}\end{tabular}}
+\newcommand{\shot}[3]{\begin{tabular}{@{}c@{}}\includegraphics[height=0.6\textheight]{dispositivos/#1}\\[2pt]{\footnotesize\textbf{#2}}\\{\scriptsize\color{mute}#3}\end{tabular}}
 \newcommand{\obl}[1]{{\scriptsize\color{mute}[Obligatorio #1]}}
 
 \title{Diagnóstico de enfermedades en hojas de cultivo, dentro del celular}
@@ -381,20 +381,21 @@
     \column{0.58\textwidth}
     \small
     Kotlin + Compose + ExecuTorch 1.5.1. Cámara o galería, agente causal, recomendación y aviso si la confianza es baja.
-    \par\medskip
-    \begin{tabular}{@{}llr@{}}
+    \par\smallskip
+    {\footnotesize\begin{tabular}{@{}llr@{}}
       \toprule
       Celular & RAM & Por foto\\
       \midrule
-      Samsung S23 Ultra (gama alta) & 12 GB & \textbf{3,6 ms}\\
-      Xiaomi Redmi 12 (gama media) & 4 GB & \textbf{101 ms}\\
-      Motorola Moto e13 (gama baja) & 2 GB & \textbf{\(\sim\)300 ms}\\
+      Samsung S23 Ultra & 12 GB & \textbf{3,6 ms}\\
+      Xiaomi Redmi 12 & 4 GB & \textbf{101 ms}\\
+      Xiaomi Redmi 10 & 4 GB & \textbf{136 ms}\\
+      Motorola Moto e13 & 2 GB & \textbf{\(\sim\)300 ms}\\
       \bottomrule
-    \end{tabular}
-    \par\medskip
+    \end{tabular}}
+    \par\smallskip
     \begin{itemize}
-      \item APK de 31 MB con el modelo de 4,3 MB adentro.
-      \item Probada con fotos de hojas sacadas de internet de las 38 clases: diagnostica bien.
+      \item APK de 31 MB; modelo de 4,3 MB.
+      \item Diagnostica bien fotos de internet.
     \end{itemize}
   \end{columns}
 \end{frame}
@@ -434,7 +435,7 @@ python -m src.export_executorch --checkpoint best.pt --int8
     \textbf{Respuesta a la pregunta}
     \begin{itemize}\small
       \item \alert{Sí}: un MobileNetV3 de 4,3 MB clasifica 38 clases con F1-macro 0,992 dentro del teléfono.
-      \item Corre desde un gama alta (3,6 ms) hasta uno de 2 GB de RAM (\(\sim\)300 ms).
+      \item Corre en cuatro celulares: de 3,6 ms (S23 Ultra, 12 GB) a \(\sim\)300 ms (Moto e13, 2 GB de RAM).
       \item ExecuTorch INT8: 2,67\(\times\) más rápido y 73\,\% más pequeño por 0,39 puntos de F1.
     \end{itemize}
     \column{0.46\textwidth}
@@ -494,9 +495,11 @@ python -m src.export_executorch --checkpoint best.pt --int8
 
 \begin{frame}{Anexo G. Velocidad de la app en cada celular (mismo modelo E1 INT8)}
   \centering
-  \shot{samsung-galaxy-s23-ultra-12gb/2026-12-08_tomate-mancha-bacteriana_2-resultado.png}{Samsung S23 Ultra · 12 GB}{3,6 ms de media (7 fotos)}\hspace{18pt}%
-  \shot{xiaomi-redmi-12-4gb/2026-12-08_manzano-sarna_2-resultado.jpeg}{Xiaomi Redmi 12 · 4 GB}{101 ms}\hspace{18pt}%
-  \shot{motorola-moto-e13-2gb/2026-12-08_maiz-tizon-norte_2-resultado.png}{Motorola Moto e13 · 2 GB}{303 ms}
+  \resizebox{\linewidth}{!}{%
+  \shot{samsung-galaxy-s23-ultra-12gb/2026-12-08_tomate-mancha-bacteriana_2-resultado.png}{Samsung S23 Ultra · 12 GB}{3,6 ms de media (7 fotos)}\hspace{12pt}%
+  \shot{xiaomi-redmi-12-4gb/2026-12-08_manzano-sarna_2-resultado.jpeg}{Xiaomi Redmi 12 · 4 GB}{101 ms}\hspace{12pt}%
+  \shot{xiaomi-redmi-10-4gb/2026-12-09_manzano-podredumbre-negra_2-resultado.jpeg}{Xiaomi Redmi 10 · 4 GB}{136 ms}\hspace{12pt}%
+  \shot{motorola-moto-e13-2gb/2026-12-08_maiz-tizon-norte_2-resultado.png}{Motorola Moto e13 · 2 GB}{303 ms}}
   \par\smallskip
   {\scriptsize\color{mute}Latencia de \texttt{module.forward} que muestra la app. Datos en \texttt{reports/dispositivos/latencias.csv}.}
 \end{frame}

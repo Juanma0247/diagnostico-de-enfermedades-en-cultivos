@@ -1,7 +1,7 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-08, Juanma.
-**Entrega y sustentación:** viernes 11 de diciembre de 2026 (faltan 3 días).
+**Última actualización:** 2026-12-10, Juanma.
+**Entrega y sustentación:** viernes 11 de diciembre de 2026 (falta 1 día).
 
 Tablero compartido. Cada quien marca sus tareas y actualiza su línea de "En curso" al final de la sesión (ver `AGENTS.md`, sección 4). El detalle de cada tarea está en `GUIA.md`.
 
@@ -23,7 +23,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 | Tarea | Responsable | Estado |
 | --- | --- | --- |
-| App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases y juanma.cc; probada en el S23 Ultra (3,6 ms por foto), en un Redmi 12 de 4 GB (101 ms) y en un Moto e13 de 2 GB de RAM (unos 300 ms); capturas en `reports/dispositivos/`; diagnostica bien fotos de internet de las 38 clases |
+| App Android beta sin conexión | Juanma | 🟢 Release 0.2.0-beta con E1 INT8 Q03 (APK de 31 MB) en GitHub Releases y juanma.cc; probada en el S23 Ultra (3,6 ms por foto), en un Redmi 12 de 4 GB (101 ms), en un Redmi 10 de 4 GB (136 ms) y en un Moto e13 de 2 GB de RAM (unos 300 ms); capturas en `reports/dispositivos/`; diagnostica bien fotos de internet de las 38 clases |
 | E4: sesgo de fondo | Tomás + Juan Pablo | 🟢 E1 evaluado sin reentrenar en la prueba con fondo eliminado: F1 0,9963 → **0,7925** (Juanma). Opcional: reentrenar con `--segmented` (ya funciona, se corrigió el bug de rutas) |
 | E5: PlantDoc | Tomás + Juan Pablo | 🟢 E1 en 236 fotos de campo: exactitud **34,8 %**, F1 0,23, top-3 56 % (Juanma) |
 | E6: cuantización INT8 | Lee | 🟢 Q03 seleccionado: calibracion balanceada de 512 imagenes, 38/38 clases; F1 macro TEST 0,992439; 4,34 MiB; 8,56 ms; 6/6 criterios experimentales cumplidos |
@@ -34,7 +34,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 - **Tomás:** particiones, dedup, EDA, segmentación E4, PlantDoc E5 y dataset de prueba en Hugging Face listos. Solo quedan las diapositivas de datos (punto 3 de la presentación).
 - **Juan Pablo:** E1, E2 y E3 terminados; E4 (sin reentrenar) y E5 los corrió Juanma con E1 (ver `docs/EXPERIMENTOS.md`). Pendiente: revisar las diapositivas de los puntos 4 a 6, incluida la nueva diapositiva 11 (E4 y E5, 1 minuto); reentrenar E4 con `--segmented` solo si sobra tiempo.
 - **Lee:** exportación definitiva E1, benchmark TEST, validación funcional Windows, publicación y verificación remota completados. LEE-05: modelo `android.pte` INT8 Q03 entregado y recibido por Juanma. El despliegue online (LEE-02) pasa a la demostración en Colab (sección 13 del notebook 00), ya lista. Pendiente: probarla desde otro computador (LEE-06) y la diapositiva del punto 7 (LEE-07).
-- **Juanma:** app probada en gama alta y gama baja, diapositivas y guion listos. Pendiente: probar la demostración en Colab real y coordinar el ensayo del 10 de diciembre. Cada integrante revisa los números de sus diapositivas.
+- **Juanma:** app probada en cuatro celulares (S23 Ultra, Redmi 12, Redmi 10 y Moto e13), diapositivas y guion listos. Pendiente: probar la demostración en Colab real y coordinar el ensayo del 10 de diciembre. Cada integrante revisa los números de sus diapositivas.
 
 ## Bloqueos
 
@@ -42,6 +42,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-10: app probada en un Xiaomi Redmi 10 de 4 GB (136 ms por foto) y quitadas las etiquetas de gama de los celulares en tablas, CSV, diapositivas, informe y notebook 00 (Juanma).
 - 2026-12-08: pruebas en celulares enfocadas en velocidad (`reports/dispositivos/latencias.csv`), anexo G con la captura de cada celular y sección "Velocidad en cada celular" en el notebook 00; regla 6 de `AGENTS.md` ampliada a toda actualización del repositorio (Juanma).
 - 2026-12-08: capturas de la app por celular en `reports/dispositivos/` (S23 Ultra, Redmi 12 y Moto e13); Redmi 12 de 4 GB: 101 ms por foto, anotado en la presentación, el informe y el notebook 00 (Juanma).
 - 2026-12-08: E4 y E5 llevados a la presentación (diapositiva 11 y anexo F), al notebook 00, al informe y al README; regla nueva en `AGENTS.md` (sección 4, punto 6): todo cambio relevante va también al Colab de presentación y a las diapositivas (Juanma).

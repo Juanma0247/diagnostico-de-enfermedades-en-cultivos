@@ -35,7 +35,7 @@ Cada diapositiva lleva arriba a la derecha el nombre de quien la presenta y, en 
 | 10:00 | 1:30 | 12 | ExecuTorch e INT8 [Oblig. 7] | Lee | Flujo de exportación; calibrar con las 38 clases quitó un 34 % de los errores de INT8 |
 | 11:30 | 1:30 | 13 | Ganancia medida | Lee | 73,5 % más pequeño, 81 % menos memoria y 2,67× más rápido, perdiendo solo 0,39 puntos de F1 |
 | 13:00 | 4:00 | 14 | **Demo en vivo** | Lee y Juanma | El profesor elige imágenes en Colab; el celular con la app pasa de mano en mano |
-| 17:00 | 1:00 | 15 | App Android | Juanma | Sin internet: 3,6 ms en gama alta, 101 ms en un Redmi 12 de 4 GB y unos 300 ms en un Moto e13 de 2 GB |
+| 17:00 | 1:00 | 15 | App Android | Juanma | Sin internet: 3,6 ms en un S23 Ultra, 101 y 136 ms en un Redmi 12 y un Redmi 10 de 4 GB, y unos 300 ms en un Moto e13 de 2 GB |
 | 18:00 | 0:45 | 16 | Repositorio [Oblig. 8] | Juanma | Todo reproducible: código, notebooks, cada número con su archivo |
 | 18:45 | 0:45 | 17 | Conclusiones | Juanma | La respuesta es sí en laboratorio; en campo cae (E4 y E5) y el siguiente paso es entrenar con fotos de campo |
 | 19:30 | 0:30 | 18 | Gracias | Todos | QR finales; margen para el cierre |

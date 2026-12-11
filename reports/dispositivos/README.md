@@ -8,11 +8,12 @@ La latencia es la que muestra la app ("Analizada en el teléfono en … ms"): so
 
 Fuente única: [latencias.csv](latencias.csv). La leen el notebook 00 (sección 11) y la presentación (diapositiva de la app y anexo G).
 
-| Celular | Gama | Procesador | RAM | App y modelo | Latencia por foto | Fotos medidas | Capturas |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Samsung Galaxy S23 Ultra (SM-S918B), Android 17 | Alta | Snapdragon 8 Gen 2 | 12 GB | 0.2.0-beta, E1 INT8 Q03 | **3,6 ms** de media (2 a 7; 19 la primera) | 7 | [samsung-galaxy-s23-ultra-12gb](samsung-galaxy-s23-ultra-12gb/) |
-| Xiaomi Redmi 12 | Media | Por confirmar | 4 GB | 0.2.0-beta, E1 INT8 Q03 | **101 ms** | 1 | [xiaomi-redmi-12-4gb](xiaomi-redmi-12-4gb/) |
-| Motorola Moto e13 | Baja | Unisoc T606 | 2 GB | 0.2.0-beta, E1 INT8 Q03 | **303 ms** (unos 300 de media) | 1 con captura | [motorola-moto-e13-2gb](motorola-moto-e13-2gb/) |
+| Celular | Procesador | RAM | App y modelo | Latencia por foto | Fotos medidas | Capturas |
+| --- | --- | --- | --- | --- | --- | --- |
+| Samsung Galaxy S23 Ultra (SM-S918B), Android 17 | Snapdragon 8 Gen 2 | 12 GB | 0.2.0-beta, E1 INT8 Q03 | **3,6 ms** de media (2 a 7; 19 la primera) | 7 | [samsung-galaxy-s23-ultra-12gb](samsung-galaxy-s23-ultra-12gb/) |
+| Xiaomi Redmi 12 | Por confirmar | 4 GB | 0.2.0-beta, E1 INT8 Q03 | **101 ms** | 1 | [xiaomi-redmi-12-4gb](xiaomi-redmi-12-4gb/) |
+| Xiaomi Redmi 10 | Por confirmar | 4 GB | 0.2.0-beta, E1 INT8 Q03 | **136 ms** | 1 | [xiaomi-redmi-10-4gb](xiaomi-redmi-10-4gb/) |
+| Motorola Moto e13 | Unisoc T606 | 2 GB | 0.2.0-beta, E1 INT8 Q03 | **303 ms** (unos 300 de media) | 1 con captura | [motorola-moto-e13-2gb](motorola-moto-e13-2gb/) |
 
 Referencia: la línea base FP32 en la app 0.1.0-beta tardaba 99 ms en el S23 Ultra (una foto).
 
@@ -26,4 +27,5 @@ Referencia: la línea base FP32 en la app 0.1.0-beta tardaba 99 ms en el S23 Ult
 
 Notas:
 - Las capturas del S23 Ultra son copia de `reports/figures/app_diagnostico.png` y `app_diagnostico_2.png`, que usan la presentación y el notebook 00.
-- Las capturas del Redmi 12 llegaron por WhatsApp, que las recomprime; la latencia se lee bien.
+- Las capturas del Redmi 12 y del Redmi 10 llegaron por WhatsApp, que las recomprime; la latencia se lee bien.
+- La tabla no clasifica los celulares por gama; se identifican por modelo, procesador y RAM.
