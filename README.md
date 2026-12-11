@@ -124,7 +124,7 @@ MobileNetV3-Large con CE label smoothing, exportado mediante ExecuTorch 1.5.1 y 
 - La calibracion balanceada Q03 (512 imagenes, 38 clases) mejora el F1-macro de VALID de 0,989625 a 0,992849 respecto a Q02 (256 imagenes aleatorias).
 - Q03 cumple los seis criterios experimentales propuestos y se selecciona para integracion Android. FP32 se selecciona para la futura demo web.
 
-![Benchmark definitivo E1](reports/benchmark/E6-Q03/figures/fig_01_eficiencia.png)
+![Benchmark definitivo E1](reports/benchmark/eficiencia_E6-Q03.png)
 
 **Protocolo:** Google Colab CPU x86_64, PyTorch 2.14.1+cpu, ExecuTorch 1.5.1, 10 calentamientos y 200 inferencias por variante, batch 1. La latencia corresponde a inferencia, no al procesamiento completo de una fotografia. Los hilos efectivos de XNNPACK no se verificaron.
 

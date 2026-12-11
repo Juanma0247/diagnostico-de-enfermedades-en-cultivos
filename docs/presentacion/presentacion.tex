@@ -14,15 +14,14 @@
 \usetikzlibrary{arrows.meta,positioning}
 \graphicspath{{../../reports/}}
 
-\definecolor{leaf}{HTML}{2E7D32}
-\definecolor{leafdark}{HTML}{1B3A1E}
-\definecolor{soil}{HTML}{8D6E63}
+\definecolor{accent}{HTML}{3366CC}
+\definecolor{accentdark}{HTML}{1A3A6B}
 \definecolor{alert}{HTML}{C62828}
 \definecolor{mute}{HTML}{6B7280}
-\setbeamercolor{frametitle}{bg=leafdark,fg=white}
-\setbeamercolor{progress bar}{fg=leaf,bg=leafdark!20}
-\setbeamercolor{alerted text}{fg=leaf}
-\setbeamercolor{title separator}{fg=leaf}
+\setbeamercolor{frametitle}{bg=accentdark,fg=white}
+\setbeamercolor{progress bar}{fg=accent,bg=accentdark!20}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{title separator}{fg=accent}
 \setbeamercolor{normal text}{fg=black!85}
 \setbeamertemplate{frame footer}{Grupo 4 · Diagnóstico de enfermedades en hojas}
 
@@ -30,9 +29,9 @@
 \newcommand{\colab}{https://colab.research.google.com/github/Juanma0247/diagnostico-de-enfermedades-en-cultivos/blob/main/notebooks/00_presentacion.ipynb}
 \newcommand{\apk}{https://juanma.cc/projects/built/diagnostico-cultivos}
 \newcommand{\speaker}[1]{\begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=north east,fill=leaf,text=white,font=\scriptsize\bfseries,inner sep=3pt,rounded corners=2pt]
+  \node[anchor=north east,fill=accent,text=white,font=\scriptsize\bfseries,inner sep=3pt,rounded corners=2pt]
   at ([xshift=-4pt,yshift=-4pt]current page.north east) {#1};\end{tikzpicture}}
-\newcommand{\bignum}[2]{\begin{tabular}{@{}c@{}}{\Huge\bfseries\color{leaf}#1}\\[2pt]{\footnotesize\color{mute}#2}\end{tabular}}
+\newcommand{\bignum}[2]{\begin{tabular}{@{}c@{}}{\Huge\bfseries\color{accent}#1}\\[2pt]{\footnotesize\color{mute}#2}\end{tabular}}
 \newcommand{\shot}[3]{\begin{tabular}{@{}c@{}}\includegraphics[height=0.6\textheight]{dispositivos/#1}\\[2pt]{\footnotesize\textbf{#2}}\\{\scriptsize\color{mute}#3}\end{tabular}}
 \newcommand{\obl}[1]{{\scriptsize\color{mute}[Obligatorio #1]}}
 
@@ -47,7 +46,7 @@
 % 1 ----------------------------------------------------------------------
 {\setbeamertemplate{frame footer}{}
 \begin{frame}
-  \speaker{Juanma · 0:00}
+  \speaker{Juanma}
   \titlepage
 \end{frame}}
 
@@ -75,13 +74,13 @@
   \obl{2}\par\smallskip
   \centering
   \begin{tikzpicture}[
-      box/.style={draw=leaf,fill=leaf!8,rounded corners=3pt,align=center,font=\footnotesize,minimum height=1.25cm,text width=2.05cm},
-      arr/.style={-{Stealth[length=5pt]},thick,leafdark}]
+      box/.style={draw=accent,fill=accent!8,rounded corners=3pt,align=center,font=\footnotesize,minimum height=1.25cm,text width=2.05cm},
+      arr/.style={-{Stealth[length=5pt]},thick,accentdark}]
     \node[box] (a) {\faImage\\Foto de la hoja};
     \node[box,right=0.35cm of a] (b) {\faCrop*\\Lado corto 256\\recorte 224};
     \node[box,right=0.35cm of b] (c) {\faBrain\\MobileNetV3\\38 clases};
     \node[box,right=0.35cm of c] (d) {\faCogs\\ExecuTorch\\INT8, 4,3 MB};
-    \node[box,right=0.35cm of d,fill=leaf!25] (e) {\faMobile*\\App Android\\sin conexión};
+    \node[box,right=0.35cm of d,fill=accent!25] (e) {\faMobile*\\App Android\\sin conexión};
     \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
   \end{tikzpicture}
   \par\bigskip
@@ -102,7 +101,7 @@
 
 % 4 ----------------------------------------------------------------------
 \begin{frame}{Base de datos: PlantVillage}
-  \speaker{Tomás · 2:30}
+  \speaker{Tomás}
   \obl{3}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \column{0.36\textwidth}
@@ -143,12 +142,12 @@
   \speaker{Tomás}
   \centering
   \begin{tikzpicture}[
-      stage/.style={draw=leaf,fill=leaf!8,rounded corners=3pt,align=center,font=\small,minimum height=1cm,text width=2.5cm},
-      arr/.style={-{Stealth[length=5pt]},thick,leafdark}]
+      stage/.style={draw=accent,fill=accent!8,rounded corners=3pt,align=center,font=\small,minimum height=1cm,text width=2.5cm},
+      arr/.style={-{Stealth[length=5pt]},thick,accentdark}]
     \node[stage] (s1) {Redimensionar\\lado corto a 256};
     \node[stage,right=0.4cm of s1] (s2) {Recorte\\central 224};
     \node[stage,right=0.4cm of s2] (s3) {RGB en [0, 1]\\1\(\times\)3\(\times\)224\(\times\)224};
-    \node[stage,right=0.4cm of s3,fill=leaf!25] (s4) {Normalización\\ImageNet\\\emph{dentro} del modelo};
+    \node[stage,right=0.4cm of s3,fill=accent!25] (s4) {Normalización\\ImageNet\\\emph{dentro} del modelo};
     \draw[arr] (s1)--(s2); \draw[arr] (s2)--(s3); \draw[arr] (s3)--(s4);
   \end{tikzpicture}
   \par\bigskip
@@ -166,7 +165,7 @@
 
 % 7 ----------------------------------------------------------------------
 \begin{frame}{Arquitectura, pérdida y métrica}
-  \speaker{Juan Pablo · 5:00}
+  \speaker{Juanpa}
   \obl{4}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \column{0.32\textwidth}
@@ -195,7 +194,7 @@
 
 % 8 ----------------------------------------------------------------------
 \begin{frame}{Cinco modelos, misma partición: gana E1}
-  \speaker{Juan Pablo}
+  \speaker{Juanpa}
   \centering
   \footnotesize
   \begin{tabular}{@{}llrrrr@{}}
@@ -222,7 +221,7 @@
 
 % 9 ----------------------------------------------------------------------
 \begin{frame}{Curvas de entrenamiento de E1}
-  \speaker{Juan Pablo}
+  \speaker{Juanpa}
   \obl{5}\par\smallskip
   \centering
   \includegraphics[width=0.84\textwidth]{metrics/e1_mnv3_ce/curves.png}
@@ -232,7 +231,7 @@
 
 % 10 ---------------------------------------------------------------------
 \begin{frame}{Rendimiento en prueba: 8.148 imágenes nunca vistas}
-  \speaker{Juan Pablo}
+  \speaker{Juanpa}
   \obl{6}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \column{0.42\textwidth}
@@ -260,7 +259,7 @@
 
 % 11 ---------------------------------------------------------------------
 \begin{frame}{Fuera del laboratorio: sin fondo (E4) y en el campo (E5)}
-  \speaker{Juan Pablo}
+  \speaker{Juanpa}
   \centering
   \begin{tabular}{@{}c@{\hspace{22pt}}c@{\hspace{22pt}}c@{\hspace{22pt}}c@{}}
     \bignum{0,996}{F1 prueba normal} & \bignum{0,792}{F1 sin fondo (E4)} &
@@ -287,17 +286,17 @@
 
 % 12 ---------------------------------------------------------------------
 \begin{frame}{Exportación con ExecuTorch y cuantización INT8}
-  \speaker{Lee · 10:00}
+  \speaker{Lee}
   \obl{7}\par\smallskip
   \centering
   \begin{tikzpicture}[
-      stage/.style={draw=leaf,fill=leaf!8,rounded corners=3pt,align=center,font=\small,minimum height=0.9cm,text width=2.3cm},
-      arr/.style={-{Stealth[length=5pt]},thick,leafdark}]
+      stage/.style={draw=accent,fill=accent!8,rounded corners=3pt,align=center,font=\small,minimum height=0.9cm,text width=2.3cm},
+      arr/.style={-{Stealth[length=5pt]},thick,accentdark}]
     \node[stage] (p1) {\texttt{best.pt}\\PyTorch};
     \node[stage,right=0.4cm of p1] (p2) {\texttt{torch.export}};
     \node[stage,right=0.4cm of p2] (p3) {Cuantización\\INT8 (PT2E)};
     \node[stage,right=0.4cm of p3] (p4) {Delegado\\XNNPACK};
-    \node[stage,right=0.4cm of p4,fill=leaf!25] (p5) {\texttt{android.pte}\\4,3 MB};
+    \node[stage,right=0.4cm of p4,fill=accent!25] (p5) {\texttt{android.pte}\\4,3 MB};
     \draw[arr] (p1)--(p2); \draw[arr] (p2)--(p3); \draw[arr] (p3)--(p4); \draw[arr] (p4)--(p5);
   \end{tikzpicture}
   \par\bigskip
@@ -347,7 +346,7 @@
 
 % 14 ---------------------------------------------------------------------
 \begin{frame}{Demostración en vivo: profesor, pruebe el modelo}
-  \speaker{Lee y Juanma · 13:00}
+  \speaker{Lee y Juanma}
   \begin{columns}[T,onlytextwidth]
     \column{0.62\textwidth}
     \textbf{Google Colab, sección 13 del notebook 00}
@@ -372,7 +371,7 @@
 
 % 15 ---------------------------------------------------------------------
 \begin{frame}{Valor agregado: la app Android, sin internet}
-  \speaker{Juanma · 17:00}
+  \speaker{Juanma}
   \begin{columns}[T,onlytextwidth]
     \column{0.38\textwidth}
     \centering
@@ -480,12 +479,12 @@ python -m src.export_executorch --checkpoint best.pt --int8
 
 \begin{frame}{Anexo D. Benchmark de eficiencia (Lee, E6-Q03)}
   \centering
-  \includegraphics[height=0.84\textheight]{benchmark/E6-Q03/figures/fig_01_eficiencia.png}
+  \includegraphics[height=0.84\textheight]{benchmark/eficiencia_E6-Q03.png}
 \end{frame}
 
 \begin{frame}{Anexo E. Optimización INT8: Q02 frente a Q03}
   \centering
-  \includegraphics[width=\textwidth]{benchmark/E6-Q03/figures/fig_03_optimizacion_int8.png}
+  \includegraphics[width=\textwidth]{benchmark/optimizacion_int8_E6-Q03.png}
 \end{frame}
 
 \begin{frame}{Anexo F. Matriz de confusión de E1 sin fondo (E4)}

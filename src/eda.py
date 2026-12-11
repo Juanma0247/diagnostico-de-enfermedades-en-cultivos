@@ -3,17 +3,19 @@
 Usage:
   python -m src.eda
 """
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import pandas as pd
 from PIL import Image
 
 from .config import COLOR_DIR, REPORTS_DIR
 from .data import load_split
-from .plots import plot_class_distribution
+from .plots import plot_class_distribution, plot_samples
 from .utils import log, save_json
+
+
+def sample_items(df):
+  """First image of each class (alphabetical by class id), as (image, class id) pairs for plot_samples."""
+  first = df.groupby("class_name")["path"].first().sort_index()
+  return [(Image.open(COLOR_DIR / path), name) for name, path in first.items()]
 
 
 def main(out_dir=REPORTS_DIR / "eda"):
@@ -38,19 +40,7 @@ def main(out_dir=REPORTS_DIR / "eda"):
   }
   save_json(summary, out_dir / "summary.json")
 
-  classes = sorted(df["class_name"].unique())
-  cols = 8
-  rows = (len(classes) + cols - 1) // cols
-  fig, axes = plt.subplots(rows, cols, figsize=(cols * 2, rows * 2.2))
-  for ax in axes.flat:
-    ax.axis("off")
-  for ax, c in zip(axes.flat, classes):
-    path = df[df["class_name"] == c]["path"].iloc[0]
-    ax.imshow(Image.open(COLOR_DIR / path))
-    ax.set_title(c.replace("___", "\n").replace("_", " ")[:40], fontsize=6)
-  fig.tight_layout()
-  fig.savefig(out_dir / "samples.png", dpi=150)
-  plt.close(fig)
+  plot_samples(sample_items(df), out_dir / "samples.png")
   log(summary)
   log(f"figures in {out_dir}")
 

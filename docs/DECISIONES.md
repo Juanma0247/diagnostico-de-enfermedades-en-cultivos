@@ -2,6 +2,11 @@
 
 Registro de decisiones que afectan a más de un rol. La más reciente va primero. Formato: fecha, quién, decisión, por qué, a quién afecta.
 
+### 2026-12-11 · Juanma · Paleta azul y figuras de la presentación dibujadas por el notebook 00
+- Decisión: el notebook 00 carga al inicio el estilo de `https://juanma.cc/juanma.py` (fuente serif y paleta de azules) y vuelve a dibujar con `src/plots.py` las figuras que usa la presentación, guardándolas en `reports/` con los nombres de siempre. `src/plots.py` ya no fija colores (antes `Greens` y el ciclo por defecto): toma los del estilo activo, muestra las clases en español (`labels/classes.json`) y deja abierta la figura dentro de un notebook para que se vea. Las diapositivas cambian el verde por azul. Las figuras de E6-Q03 se redibujan con los datos de Lee en `reports/benchmark/` sin tocar `reports/benchmark/E6-Q03/figures/`.
+- Por qué: un solo diseño en diapositivas, figuras y Colab, y nombres de clase en español como en la app.
+- Afecta: a quien ejecute `src.eda`, `src.evaluate` o `src.train` (las figuras salen con los nombres en español y la paleta por defecto de matplotlib; para la paleta azul, ejecutar el notebook 00) y a Lee (sus figuras siguen en su carpeta; la presentación usa las redibujadas).
+
 ### 2026-12-08 · Juanma · Cada actualización del repositorio se revisa para la presentación y el Colab; en celulares se mide solo velocidad
 - Decisión: la regla 6 de `AGENTS.md` (sección 4) se amplía. En cada actualización del repositorio, sea del tipo que sea, el agente revisa si el cambio va a las diapositivas y al notebook 00 y decide dónde: diapositiva principal (actualizando lo que ya existe), anexo o sección del notebook, cuidando los 20 minutos. El notebook lee los datos de `reports/`. Las pruebas en celulares miden solo velocidad, porque el modelo es el mismo en todos y la exactitud ya se mide en E1, E4 y E5. Sus datos van en `reports/dispositivos/latencias.csv`.
 - Por qué: las pruebas en celulares quedaron en `reports/` y en la tabla de la diapositiva de la app, pero no en el notebook ni en un anexo con las capturas. La regla anterior dependía de juzgar qué era "relevante".

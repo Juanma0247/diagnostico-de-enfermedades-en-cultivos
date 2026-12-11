@@ -42,6 +42,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-11: figuras de la presentación con la paleta azul y fuente de `juanma.py` (cargada al inicio del notebook 00), clases en español en figuras y tablas, diapositivas en azul y sin tiempos en las etiquetas de expositor (Juanma).
 - 2026-12-11: latencia del Moto e13 fijada en 303 ms (la de la captura) en lugar de "unos 300", en diapositivas, guion, informe, notebook 00, CSV y tablas (Juanma).
 - 2026-12-10: app probada en un Xiaomi Redmi 10 de 4 GB (136 ms por foto) y quitadas las etiquetas de gama de los celulares en tablas, CSV, diapositivas, informe y notebook 00 (Juanma).
 - 2026-12-08: pruebas en celulares enfocadas en velocidad (`reports/dispositivos/latencias.csv`), anexo G con la captura de cada celular y sección "Velocidad en cada celular" en el notebook 00; regla 6 de `AGENTS.md` ampliada a toda actualización del repositorio (Juanma).
