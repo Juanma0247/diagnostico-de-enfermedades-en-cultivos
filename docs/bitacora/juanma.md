@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-11 · Portada nueva con el logo de la UNAL y el icono de la app
+- Hecho: la portada de las diapositivas pasa a un diseño propio: logo de la UNAL arriba a la izquierda, icono de la app junto al título y subtítulo, línea azul, integrantes y una línea con el curso, el profesor y "Sede Manizales". Se quitaron la fecha y "Universidad Nacional de Colombia, sede Manizales", porque el logo ya lo dice. El icono se dibuja en TikZ a partir del vector de `android/app/src/main/res/drawable/ic_launcher.xml`, con sus colores y recortado como en el celular. Además, se corrigió `juanma.py` en juanma.cc para que registre su fuente con ruta absoluta (commit `788ec10` del repositorio del sitio, ya desplegado).
+- Archivos: `docs/presentacion/presentacion.tex` y `.pdf`, `docs/presentacion/logos/unal.pdf` (logo oficial, recortado al incluirlo), `docs/ESTADO.md`.
+- Resultados: portada revisada como imagen; cabe en el marco.
+- Problemas: ninguno. La copia de `f.otf` en la celda de preparación del notebook 00 ya no hace falta con el `juanma.py` corregido, pero no estorba y se deja.
+- Siguiente: sustentación.
+
 ### 2026-12-11 · Diapositivas sin etiquetas de obligatorio ni pie de página
 - Hecho: se quitaron de las diapositivas las etiquetas "[Obligatorio N]" (comando `\obl`) y el pie de página "Grupo 4 · Diagnóstico de enfermedades en hojas"; queda el número de página. En `GUION.md` se dice en qué diapositivas está cada punto obligatorio (2, 3, 4, 7, 9, 10, 12 y 16) y que el minuto de inicio de cada bloque ya no aparece en las diapositivas.
 - Archivos: `docs/presentacion/presentacion.tex` y `.pdf`, `docs/presentacion/GUION.md`, `docs/ESTADO.md`.
