@@ -42,6 +42,7 @@ Leyenda: ⚪ sin empezar · 🟡 en curso · 🟢 listo · 🔴 bloqueado.
 
 ## Hecho
 
+- 2026-12-11: iconos sutiles de la app junto a los párrafos de la diapositiva 2 (Juanma).
 - 2026-12-11: diapositivas sin palabras cortadas con guion (Juanma).
 - 2026-12-11: portada de las diapositivas con el logo de la UNAL y el icono de la app, sin fecha (Juanma).
 - 2026-12-11: diapositivas sin etiquetas "[Obligatorio N]" ni pie de página (Juanma).

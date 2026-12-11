@@ -11,7 +11,7 @@
 \usepackage{qrcode}
 \usepackage{appendixnumberbeamer}
 \usepackage{fontawesome5}
-\usetikzlibrary{arrows.meta,positioning,svg.path}
+\usetikzlibrary{arrows.meta,calc,positioning,svg.path}
 \graphicspath{{../../reports/}}
 % No hyphenation anywhere, not even at the explicit hyphens of words like F1-macro.
 \AtBeginDocument{\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}
@@ -47,6 +47,36 @@
   \draw[appforest,line width=#1*3pt] svg {M54,30L54,84M54,46L45,39M54,56L64,48M54,66L44,58};
   \fill[appblight] (62pt,60pt) circle (4pt);
 \end{tikzpicture}}
+% Faint one-color versions of the app icons (android/tools/gen_icons.py, 24x24 grid), placed beside a
+% paragraph and cut by the page edge. \edgeicon{drawing}{west|east}{first mark}{last mark}{scale}{x of the
+% icon that sits on the edge}: the icon is centered on the paragraph between the two marks.
+\tikzset{
+  iconbody/.style={fill=accent!9,draw=accent!38,line width=1.5pt,line join=round},
+  iconline/.style={draw=accent!38,line width=1.5pt,line cap=round},
+  iconspot/.style={fill=accent!38},
+}
+\newcommand{\iconmark}[1]{\tikz[remember picture,overlay]\coordinate(#1);}
+\newcommand{\edgeicon}[6]{\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (iconc) at ($(#3)!0.5!(#4)$);
+  \begin{scope}[shift={(current page.#2 |- iconc)},yshift=3pt,scale=#5,yscale=-1,shift={(-#6pt,-12pt)}]
+    #1
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\icondisease}{%
+  \path[iconbody] svg {M5,19C4,11 9,4 20,4C20,15 13,20 5,19Z};
+  \path[iconline] svg {M5,19L15,9};
+  \fill[iconspot] (10pt,9.5pt) circle (1.6pt) (15.5pt,13pt) circle (1.3pt) (9pt,15pt) circle (1.1pt) (14.5pt,7pt) circle (0.9pt);}
+\newcommand{\iconpotato}{%
+  \path[iconbody] svg {M6,9C4,13 6,19 11,19.5C16,20 20,17 19.5,12C19,7 14,5 10,6C8,6.5 7,7.5 6,9Z};
+  \fill[iconspot] (9pt,11pt) circle (0.75pt) (14pt,9.5pt) circle (0.75pt) (15.2pt,15pt) circle (0.75pt) (10pt,16pt) circle (0.75pt);}
+\newcommand{\iconhat}{%
+  \path[iconbody] svg {M7,13.5C7,8.5 9,6 12,6C15,6 17,8.5 17,13.5Z};
+  \path[iconbody] svg {M2,15.5C2,13.8 7,13 12,13C17,13 22,13.8 22,15.5C22,17 17,17.6 12,17.6C7,17.6 2,17 2,15.5Z};
+  \fill[iconspot] svg {M7.1,11.6H16.9V13.3H7.1Z};}
+\newcommand{\iconphone}{%
+  \path[iconbody] svg {M8,2H16C17.1,2 18,2.9 18,4V20C18,21.1 17.1,22 16,22H8C6.9,22 6,21.1 6,20V4C6,2.9 6.9,2 8,2Z};
+  \fill[white] svg {M7.5,4.5H16.5V18.5H7.5Z};
+  \fill[iconspot] svg {M9,16C8.6,11 11,8 15,7.5C15,12 12.5,15.5 9,16Z};}
 \newcommand{\bignum}[2]{\begin{tabular}{@{}c@{}}{\Huge\bfseries\color{accent}#1}\\[2pt]{\footnotesize\color{mute}#2}\end{tabular}}
 \newcommand{\shot}[3]{\begin{tabular}{@{}c@{}}\includegraphics[height=0.6\textheight]{dispositivos/#1}\\[2pt]{\footnotesize\textbf{#2}}\\{\scriptsize\color{mute}#3}\end{tabular}}
 
@@ -83,13 +113,17 @@
   \begin{columns}[T,onlytextwidth]
     \column{0.55\textwidth}
     \begin{itemize}
-      \item Plagas y enfermedades se llevan el \alert{17 al 30\,\%} de la cosecha mundial: 30\,\% en arroz, 22,5\,\% en maíz, 17,2\,\% en papa (Savary et al., 2019).
-      \item En Colombia, unas \alert{100.000 familias} cultivan papa, casi todas pequeños productores (ICA, 2022).
-      \item Hoy el diagnóstico exige una visita técnica o un laboratorio: lento, costoso y, en el campo, \alert{sin internet}.
+      \item \iconmark{p2a}Plagas y enfermedades se llevan el \alert{17 al 30\,\%} de la cosecha mundial: 30\,\% en arroz, 22,5\,\% en maíz, 17,2\,\% en papa (Savary et al., 2019).\iconmark{p2b}
+      \item \iconmark{p2c}En Colombia, unas \alert{100.000 familias} cultivan papa, casi todas pequeños productores (ICA, 2022).\iconmark{p2d}
+      \item \iconmark{p2e}Hoy el diagnóstico exige una visita técnica o un laboratorio: lento, costoso y, en el campo, \alert{sin internet}.\iconmark{p2f}
     \end{itemize}
-    \column{0.40\textwidth}
+    \column{0.36\textwidth}
     \begin{block}{Pregunta de trabajo}
-      ¿Puede un modelo ligero, ejecutado \alert{en el teléfono}, identificar cultivo y enfermedad a partir de la foto de una hoja, y qué tanto se sostiene fuera del laboratorio?
+      \iconmark{p2g}¿Puede un modelo ligero, ejecutado \alert{en el teléfono}, identificar cultivo y enfermedad a partir de la foto de una hoja, y qué tanto se sostiene fuera del laboratorio?\iconmark{p2h}%
+      \edgeicon{\icondisease}{west}{p2a}{p2b}{2.5}{8.8}%
+      \edgeicon{\iconpotato}{west}{p2c}{p2d}{2.5}{8.6}%
+      \edgeicon{\iconhat}{west}{p2e}{p2f}{2.5}{8}%
+      \edgeicon{\iconphone}{east}{p2g}{p2h}{2.6}{14.4}
     \end{block}
   \end{columns}
 \end{frame}

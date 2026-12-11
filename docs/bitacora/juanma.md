@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-11 · Iconos sutiles en la diapositiva 2
+- Hecho: cada párrafo de la diapositiva 2 lleva a la izquierda un icono de la app en una sola tinta azul clara (hoja enferma, papa y sombrero de técnico), y la pregunta de trabajo un celular a la derecha. Cada icono está centrado en la altura de su párrafo y lo corta el borde de la diapositiva, así que se ve el 70 %. Los dibujos salen de los trazados de `android/tools/gen_icons.py` (`disease`, `crop_potato`, `hat`, `phone`) con TikZ (comandos `\edgeicon` e `\iconmark`). La columna de la pregunta se angostó un poco para dejar sitio al celular.
+- Archivos: `docs/presentacion/presentacion.tex` y `.pdf`, `docs/ESTADO.md`.
+- Resultados: diapositiva 2 revisada como imagen; ya no tiene avisos de desbordamiento.
+- Problemas: ninguno.
+- Siguiente: sustentación.
+
 ### 2026-12-11 · Diapositivas sin palabras cortadas
 - Hecho: se desactivó la división de palabras en toda la presentación (`\hyphenpenalty` y `\exhyphenpenalty` en 10000), también en los guiones propios de palabras como "F1-macro". Se corregían "Lado cor-to" (diapositiva 3), "lado cor-to" (diapositiva 6) y la dirección del repositorio bajo el QR de la diapositiva 16, que ahora dice "Repositorio en GitHub" como en la diapositiva final. En la 16, el bloque de comandos pasa a letra más pequeña para que no toque el QR.
 - Archivos: `docs/presentacion/presentacion.tex` y `.pdf`, `docs/ESTADO.md`.
