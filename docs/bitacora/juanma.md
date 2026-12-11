@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-11 · Diapositivas sin etiquetas de obligatorio ni pie de página
+- Hecho: se quitaron de las diapositivas las etiquetas "[Obligatorio N]" (comando `\obl`) y el pie de página "Grupo 4 · Diagnóstico de enfermedades en hojas"; queda el número de página. En `GUION.md` se dice en qué diapositivas está cada punto obligatorio (2, 3, 4, 7, 9, 10, 12 y 16) y que el minuto de inicio de cada bloque ya no aparece en las diapositivas.
+- Archivos: `docs/presentacion/presentacion.tex` y `.pdf`, `docs/presentacion/GUION.md`, `docs/ESTADO.md`.
+- Resultados: PDF recompilado; las diapositivas 2, 3, 4, 7, 9, 10, 12 y 16 se revisaron como imagen. Hay un aviso de desbordamiento menos que antes.
+- Problemas: ninguno. El notebook 00 no cambia: no tenía esas etiquetas.
+- Siguiente: sustentación.
+
 ### 2026-12-11 · Paleta azul en figuras y diapositivas, clases en español
 - Hecho: el notebook 00 empieza con `exec(__import__('requests').get('https://juanma.cc/juanma.py').text)`, que fija la fuente serif y la paleta de azules de matplotlib. Las figuras que usa la presentación ahora las dibuja el propio notebook con `src/plots.py` (que toma colores y colormap del estilo activo) y se guardan en `reports/` con su nombre de siempre: distribución de clases, muestras, curvas de E1, comparación E1-E3 y matrices de confusión (prueba normal y sin fondo). Los nombres de las clases salen en español desde `labels/classes.json` en figuras y tablas del notebook. Las dos figuras de Lee de E6-Q03 se redibujaron con sus mismos datos en `reports/benchmark/eficiencia_E6-Q03.png` y `optimizacion_int8_E6-Q03.png` (los originales de Lee no se tocaron); en la de calibración el eje de los porcentajes ya no empieza en 0, para que se vea la diferencia entre Q02 y Q03. La matriz de confusión deja en blanco las celdas vacías y usa una escala de potencia para que los errores se vean. En las diapositivas, el verde del tema pasa a los azules `3366CC` y `1A3A6B`, se quitaron los tiempos de las etiquetas de expositor (quedan los nombres) y "Juan Pablo" pasa a "Juanpa" en esas etiquetas. Verde en el notebook (barras de F1, aciertos, botón) pasa a azul; el rojo se deja solo para los errores de la demostración.
 - Archivos: `src/plots.py`, `src/eda.py`, `notebooks/00_presentacion.ipynb`, `reports/eda/{class_distribution,samples}.png`, `reports/metrics/e1_mnv3_ce/{curves,test_confusion}.png`, `reports/metrics/e1_mnv3_ce/segmented/test_confusion.png`, `reports/comparacion_E1_E3/curvas_comparativas_E1_E3.png`, `reports/benchmark/{eficiencia,optimizacion_int8}_E6-Q03.png`, `docs/presentacion/presentacion.tex` y `.pdf`, `README.md`, `docs/DECISIONES.md`, `docs/ESTADO.md`.

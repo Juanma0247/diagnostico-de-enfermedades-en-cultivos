@@ -1,6 +1,6 @@
 # Guion de la presentación
 
-Sustentación: viernes 11 de diciembre de 2026. Tiempo máximo: **20 minutos**, incluida la prueba del profesor. Los 8 puntos que el profesor pide de forma explícita aparecen en las diapositivas como "[Obligatorio N]".
+Sustentación: viernes 11 de diciembre de 2026. Tiempo máximo: **20 minutos**, incluida la prueba del profesor. Los 8 puntos que el profesor pide de forma explícita están en las diapositivas 2, 3, 4, 7, 9, 10, 12 y 16 (en ese orden), sin etiqueta en la diapositiva.
 
 ## Diapositivas
 
@@ -15,7 +15,7 @@ Sustentación: viernes 11 de diciembre de 2026. Tiempo máximo: **20 minutos**, 
 - El PDF se ve igual en cualquier computador o proyector, sin depender de fuentes instaladas ni de internet.
 - Los QR (repositorio, Colab y APK) se generan desde los enlaces reales.
 
-Cada diapositiva lleva arriba a la derecha el nombre de quien la presenta y, en la primera de cada bloque, el minuto en que debe empezar. Así, en el ensayo se ve enseguida si van atrasados.
+Cada diapositiva lleva arriba a la derecha el nombre de quien la presenta. El minuto en que empieza cada bloque está solo en el cronograma de abajo, no en las diapositivas.
 
 ## Cronograma (20:00)
 

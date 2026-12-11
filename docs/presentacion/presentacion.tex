@@ -23,7 +23,6 @@
 \setbeamercolor{alerted text}{fg=accent}
 \setbeamercolor{title separator}{fg=accent}
 \setbeamercolor{normal text}{fg=black!85}
-\setbeamertemplate{frame footer}{Grupo 4 · Diagnóstico de enfermedades en hojas}
 
 \newcommand{\repo}{https://github.com/Juanma0247/diagnostico-de-enfermedades-en-cultivos}
 \newcommand{\colab}{https://colab.research.google.com/github/Juanma0247/diagnostico-de-enfermedades-en-cultivos/blob/main/notebooks/00_presentacion.ipynb}
@@ -33,7 +32,6 @@
   at ([xshift=-4pt,yshift=-4pt]current page.north east) {#1};\end{tikzpicture}}
 \newcommand{\bignum}[2]{\begin{tabular}{@{}c@{}}{\Huge\bfseries\color{accent}#1}\\[2pt]{\footnotesize\color{mute}#2}\end{tabular}}
 \newcommand{\shot}[3]{\begin{tabular}{@{}c@{}}\includegraphics[height=0.6\textheight]{dispositivos/#1}\\[2pt]{\footnotesize\textbf{#2}}\\{\scriptsize\color{mute}#3}\end{tabular}}
-\newcommand{\obl}[1]{{\scriptsize\color{mute}[Obligatorio #1]}}
 
 \title{Diagnóstico de enfermedades en hojas de cultivo, dentro del celular}
 \subtitle{MobileNetV3 + ExecuTorch, de PlantVillage a una app Android sin conexión}
@@ -44,16 +42,14 @@
 \begin{document}
 
 % 1 ----------------------------------------------------------------------
-{\setbeamertemplate{frame footer}{}
 \begin{frame}
   \speaker{Juanma}
   \titlepage
-\end{frame}}
+\end{frame}
 
 % 2 ----------------------------------------------------------------------
 \begin{frame}{El problema: diagnosticar a tiempo, lejos del agrónomo}
   \speaker{Juanma}
-  \obl{1}\par\medskip
   \begin{columns}[T,onlytextwidth]
     \column{0.55\textwidth}
     \begin{itemize}
@@ -71,7 +67,6 @@
 % 3 ----------------------------------------------------------------------
 \begin{frame}{Qué construimos y por qué es clasificación}
   \speaker{Juanma}
-  \obl{2}\par\smallskip
   \centering
   \begin{tikzpicture}[
       box/.style={draw=accent,fill=accent!8,rounded corners=3pt,align=center,font=\footnotesize,minimum height=1.25cm,text width=2.05cm},
@@ -102,7 +97,6 @@
 % 4 ----------------------------------------------------------------------
 \begin{frame}{Base de datos: PlantVillage}
   \speaker{Tomás}
-  \obl{3}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \column{0.36\textwidth}
     \begin{tabular}{@{}ll@{}}
@@ -166,7 +160,6 @@
 % 7 ----------------------------------------------------------------------
 \begin{frame}{Arquitectura, pérdida y métrica}
   \speaker{Juanpa}
-  \obl{4}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \column{0.32\textwidth}
     \textbf{MobileNetV3-Large}
@@ -222,7 +215,6 @@
 % 9 ----------------------------------------------------------------------
 \begin{frame}{Curvas de entrenamiento de E1}
   \speaker{Juanpa}
-  \obl{5}\par\smallskip
   \centering
   \includegraphics[width=0.84\textwidth]{metrics/e1_mnv3_ce/curves.png}
   \par
@@ -232,7 +224,6 @@
 % 10 ---------------------------------------------------------------------
 \begin{frame}{Rendimiento en prueba: 8.148 imágenes nunca vistas}
   \speaker{Juanpa}
-  \obl{6}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \column{0.42\textwidth}
     \begin{tabular}{@{}cc@{}}
@@ -287,7 +278,6 @@
 % 12 ---------------------------------------------------------------------
 \begin{frame}{Exportación con ExecuTorch y cuantización INT8}
   \speaker{Lee}
-  \obl{7}\par\smallskip
   \centering
   \begin{tikzpicture}[
       stage/.style={draw=accent,fill=accent!8,rounded corners=3pt,align=center,font=\small,minimum height=0.9cm,text width=2.3cm},
@@ -402,7 +392,6 @@
 % 16 ---------------------------------------------------------------------
 \begin{frame}[fragile]{Repositorio: todo reproducible}
   \speaker{Juanma}
-  \obl{8}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \column{0.62\textwidth}
     \footnotesize
