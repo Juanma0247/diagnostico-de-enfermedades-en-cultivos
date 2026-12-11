@@ -9,6 +9,13 @@ Cada sesión de trabajo agrega una entrada **arriba** de la lista (la más recie
 
 ## Entradas
 
+### 2026-12-11 · Diapositivas sin palabras cortadas
+- Hecho: se desactivó la división de palabras en toda la presentación (`\hyphenpenalty` y `\exhyphenpenalty` en 10000), también en los guiones propios de palabras como "F1-macro". Se corregían "Lado cor-to" (diapositiva 3), "lado cor-to" (diapositiva 6) y la dirección del repositorio bajo el QR de la diapositiva 16, que ahora dice "Repositorio en GitHub" como en la diapositiva final. En la 16, el bloque de comandos pasa a letra más pequeña para que no toque el QR.
+- Archivos: `docs/presentacion/presentacion.tex` y `.pdf`, `docs/ESTADO.md`.
+- Resultados: el texto extraído del PDF no tiene ninguna línea terminada en guion; todas las diapositivas se revisaron como imagen. Los avisos de desbordamiento son los mismos de antes o menores.
+- Problemas: ninguno.
+- Siguiente: sustentación.
+
 ### 2026-12-11 · Portada nueva con el logo de la UNAL y el icono de la app
 - Hecho: la portada de las diapositivas pasa a un diseño propio: logo de la UNAL arriba a la izquierda, icono de la app junto al título y subtítulo, línea azul, integrantes y una línea con el curso, el profesor y "Sede Manizales". Se quitaron la fecha y "Universidad Nacional de Colombia, sede Manizales", porque el logo ya lo dice. El icono se dibuja en TikZ a partir del vector de `android/app/src/main/res/drawable/ic_launcher.xml`, con sus colores y recortado como en el celular. Además, se corrigió `juanma.py` en juanma.cc para que registre su fuente con ruta absoluta (commit `788ec10` del repositorio del sitio, ya desplegado).
 - Archivos: `docs/presentacion/presentacion.tex` y `.pdf`, `docs/presentacion/logos/unal.pdf` (logo oficial, recortado al incluirlo), `docs/ESTADO.md`.

@@ -13,6 +13,8 @@
 \usepackage{fontawesome5}
 \usetikzlibrary{arrows.meta,positioning,svg.path}
 \graphicspath{{../../reports/}}
+% No hyphenation anywhere, not even at the explicit hyphens of words like F1-macro.
+\AtBeginDocument{\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}
 
 \definecolor{accent}{HTML}{3366CC}
 \definecolor{accentdark}{HTML}{1A3A6B}
@@ -62,7 +64,7 @@
   \par\vspace{0.5cm}
   \begin{minipage}[c]{2.3cm}\appicon{0.85}\end{minipage}\hspace{0.45cm}%
   \begin{minipage}[c]{0.74\textwidth}
-    \raggedright\hyphenpenalty=10000
+    \raggedright
     {\LARGE\bfseries\color{accentdark}\inserttitle\par}
     \medskip
     {\large\color{mute}\insertsubtitle\par}
@@ -422,7 +424,7 @@
   \speaker{Juanma}
   \begin{columns}[T,onlytextwidth]
     \column{0.62\textwidth}
-    \footnotesize
+    \scriptsize
 \begin{verbatim}
 pip install -r requirements-export.txt
 python -m src.download_data
@@ -439,7 +441,7 @@ python -m src.export_executorch --checkpoint best.pt --int8
     \column{0.34\textwidth}
     \centering
     \qrcode[height=3.2cm]{\repo}\par\smallskip
-    {\footnotesize github.com/Juanma0247/\\diagnostico-de-enfermedades-en-cultivos}
+    {\footnotesize Repositorio en GitHub}
   \end{columns}
 \end{frame}
 
